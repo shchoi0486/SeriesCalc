@@ -38,7 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   const urls: MetadataRoute.Sitemap = [];
-  const now = new Date();
+  // Fixed date instead of the request time (crawler trust). Update when content changes in a big way.
+  const now = new Date("2026-12-09T00:00:00.000Z");
 
   for (const locale of locales) {
     for (const p of staticPaths) {
