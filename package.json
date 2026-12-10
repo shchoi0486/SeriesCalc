@@ -12,7 +12,7 @@
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "eslint",
-    "cf:build": "npx @opennextjs/cloudflare build && bash scripts/ci-export-build.sh",
+    "cf:build": "npx @opennextjs/cloudflare build",
     "cf:deploy": "npm run cf:build && npx @opennextjs/cloudflare deploy"
   },
   "dependencies": {
