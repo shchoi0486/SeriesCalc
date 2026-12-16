@@ -87,7 +87,7 @@ export default function NpshPage({
           <h4 className="font-bold text-base mb-2">{L('식의 의미 (어떻게 구하나)', 'How the formula works')}</h4>
           <ul className="list-disc pl-5 space-y-1 text-sm">
             <li>{L('표면 압력이 높을수록, 증기압이 낮을수록(온도가 낮을수록) NPSHa는 커집니다.', 'Higher surface pressure and lower vapor pressure (lower temperature) increase NPSHa.')}</li>
-            <li>{L('액면이 펌프보다 위에 있으면 +Z로 더해지고, 아래 있으면 −Z로 빼져 NPSHa가 줄어듭니다.', 'A liquid level above the pump adds +Z; below the pump subtracts −Z and reduces NPSHa.')}</li>
+            <li>{L('액면이 펌프보다 위에 있으면 +Z로 더해지고, 아래 있으면 −Z로 빼져 NPSHa가 줄어듭니다.', 'Use a positive Z above the pump and a negative Z below it. A negative Z reduces NPSHa.')}</li>
             <li>{L('흡입 배관이 길수록, 굴곡·밸브가 많을수록 H_l이 커져 NPSHa가 감소합니다.', 'Longer suction piping and more bends/valves raise H_l and lower NPSHa.')}</li>
             <li>{L('이 도구의 1.3배 기준은 예비 비교용입니다. 실제 필요 여유는 제작사와 운전 조건에 따라 달라집니다.', 'This tool uses 1.3× as a screening threshold. The required margin depends on the pump and operating conditions.')}</li>
           </ul>

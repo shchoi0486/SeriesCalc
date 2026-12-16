@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/life/color-picker", "/calculators/finance/loan-interest",
     "/calculators/finance/salary", "/calculators/engineering/npsh",
     "/guides/mortgage-repayment-types", "/guides/salary-take-home", "/guides/npsh-cavitation",
+    "/guides/salary-take-home-table", "/guides/pump-selection", "/guides/jeonse-vs-wolse",
   ]);
 
   for (const locale of locales) {

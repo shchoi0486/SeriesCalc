@@ -198,13 +198,9 @@ export default function Page({ params }: { params: { locale: string } }) {
             </li>
           </ul>
           <p>
-            {L("정확한 계산이 필요하면 ", "For a precise result, use ")}
-            <Link href={`${base}/salary-calculator`} className="text-primary underline">
-              {L("연봉 실수령액 계산기", "Take-Home Pay Calculator")}
-            </Link>
-            {L(" 또는 ", " or ")}
+            {L("본인 조건으로 추정하려면 ", "For an estimate using your own inputs, use ")}
             <Link href={`${base}/salary`} className="text-primary underline">
-              {L("월급·연봉 변환 계산기", "Monthly–Yearly Salary Converter")}
+              {L("연봉 실수령액 계산기", "South Korea Take-Home Pay Calculator")}
             </Link>
             {L("를 이용해보세요.", ".")}
           </p>
@@ -289,29 +285,33 @@ export default function Page({ params }: { params: { locale: string } }) {
               {L("– 공제구조·이직체크리스트", "– Deductions, offer comparison checklist")}
             </li>
             <li>
-              <Link href={`${base}/salary-calculator`} className="text-primary underline">
+              <Link href={`${base}/salary`} className="text-primary underline">
                 {L("연봉 실수령액 계산기", "Take-Home Pay Calculator")}
               </Link>{" "}
-              {L("– 부양가족/비과세까지 반영해 정확히 계산", "– Include dependents & tax-free items for accuracy")}
+              {L("– 부양가족과 비과세액을 반영해 추정", "– Estimate with dependents and non-taxable pay")}
             </li>
-            <li>
-              <Link href={`${base}/income-tax-calculator`} className="text-primary underline">
-                {L("근로소득세 계산기", "Income Tax Calculator")}
-              </Link>{" "}
-              {L("– 세율구간·누진공제 확인", "– Check brackets & quick deductions")}
-            </li>
+            {isKo && (
+              <li>
+                <Link href={`${base}/income-tax-calculator`} className="text-primary underline">
+                  {L("근로소득세 계산기", "Income Tax Calculator")}
+                </Link>{" "}
+                {L("– 세율구간·누진공제 확인", "– Check brackets & quick deductions")}
+              </li>
+            )}
             <li>
               <Link href={`${base}/weekly-holiday-allowance`} className="text-primary underline">
                 {L("주휴수당 계산기", "Weekly Holiday Allowance Calculator")}
               </Link>{" "}
               {L("– 주 15시간 이상 시 필수 체크", "– Important for part-time/retail workers")}
             </li>
-            <li>
-              <Link href={`${base}/retirement`} className="text-primary underline">
-                {L("퇴직금 계산기", "Severance Pay Calculator")}
-              </Link>{" "}
-              {L("– 이직 전 퇴직금 예상액 확인", "– Estimate before changing jobs")}
-            </li>
+            {isKo && (
+              <li>
+                <Link href={`${base}/retirement`} className="text-primary underline">
+                  {L("퇴직금 계산기", "Severance Pay Calculator")}
+                </Link>{" "}
+                {L("– 이직 전 퇴직금 예상액 확인", "– Estimate before changing jobs")}
+              </li>
+            )}
           </ul>
         </ProseSection>
 

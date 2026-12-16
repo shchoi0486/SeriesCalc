@@ -105,8 +105,6 @@ export default function Page({ params }: { params: { locale: string } }) {
           </p>
           <p>
             <Link href={`${base}/pump-affinity`} className="text-primary underline">{L("펌프 상사법칙 계산기", "Pump Affinity Calculator")}</Link>
-            {L(" · ", " · ")}
-            <Link href={`${base}/pump-curve`} className="text-primary underline">{L("펌프 성능곡선 계산기", "Pump Curve Calculator")}</Link>
             .
           </p>
         </ProseSection>

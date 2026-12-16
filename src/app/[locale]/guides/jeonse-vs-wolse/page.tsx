@@ -200,11 +200,6 @@ export default function Page({ params }: { params: { locale: string } }) {
                 </Link>
               </li>
             )}
-            <li>
-              <Link href={`${base}/rental-yield-calculator`} className="text-primary underline">
-                {L("임대수익률 계산기", "Rental Yield Calculator")}
-              </Link>
-            </li>
           </ul>
         </ProseSection>
 

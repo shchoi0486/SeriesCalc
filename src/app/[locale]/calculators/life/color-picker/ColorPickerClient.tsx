@@ -108,8 +108,8 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
 
   const inputSection = (
     <div className="flex flex-col space-y-4">
-      <div className="flex items-center space-x-4">
-        <label htmlFor="contrast-foreground" className="w-20">{L("전경 HEX", "Text HEX")}</label>
+      <div className="grid grid-cols-[minmax(0,1fr)_3rem] gap-x-4 gap-y-1 sm:grid-cols-[7.5rem_minmax(0,1fr)_3rem] sm:items-center">
+        <label htmlFor="contrast-foreground" className="col-span-2 break-normal sm:col-span-1">{L("전경 HEX", "Text HEX")}</label>
         <Input
           id="contrast-foreground"
           value={hexInput}
@@ -126,8 +126,8 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
         />
       </div>
 
-      <div className="flex items-center space-x-4">
-        <label htmlFor="contrast-background" className="w-20">{L("배경 HEX", "Background HEX")}</label>
+      <div className="grid grid-cols-[minmax(0,1fr)_3rem] gap-x-4 gap-y-1 sm:grid-cols-[7.5rem_minmax(0,1fr)_3rem] sm:items-center">
+        <label htmlFor="contrast-background" className="col-span-2 break-normal sm:col-span-1">{L("배경 HEX", "Background HEX")}</label>
         <Input id="contrast-background" value={background} onChange={(e) => setBackground(e.target.value)} placeholder="#ffffff" className="flex-1" />
         <input type="color" aria-label={L("배경색 선택", "Pick background color")}
           value={isValidHex(background) ? normalizeHex(background) : DEFAULT_BACKGROUND}
