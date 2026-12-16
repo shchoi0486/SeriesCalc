@@ -47,6 +47,24 @@ const HOME_GUIDES = [
   { slug: 'percentage-mastery', ko: '퍼센트 완전정복', en: 'Percentage Mastery' },
 ];
 
+const FEATURED_CALCULATORS = [
+  {
+    calculator: 'finance/loan-interest', guide: 'mortgage-repayment-types',
+    ko: '대출이자 계산기', en: 'Loan payment calculator',
+    guideKo: '대출 상환 방식 비교 가이드', guideEn: 'Guide to loan repayment methods',
+  },
+  {
+    calculator: 'finance/salary', guide: 'salary-take-home',
+    ko: '연봉 실수령액 계산기', en: 'Korean take-home pay calculator',
+    guideKo: '연봉 실수령액 가이드', guideEn: 'Guide to Korean take-home pay',
+  },
+  {
+    calculator: 'engineering/npsh', guide: 'npsh-cavitation',
+    ko: 'NPSH 계산기', en: 'NPSH calculator',
+    guideKo: 'NPSH와 캐비테이션 가이드', guideEn: 'Guide to NPSH and cavitation',
+  },
+];
+
 export default function Home({ params }: { params: { locale: string } }) {
   const locale = isLocale(params.locale) ? (params.locale as Locale) : 'en';
   const dict = locale === 'ko' ? ko : en;
@@ -82,6 +100,32 @@ export default function Home({ params }: { params: { locale: string } }) {
               ? '회원가입 없이 즉시 사용할 수 있으며, 입력하신 값은 브라우저 내에서만 처리되어 개인정보가 안전하게 보호됩니다.'
               : 'No sign-up required — your inputs are processed privately in your browser, keeping your data safe.'}
           </p>
+        </section>
+
+        <section aria-labelledby="featured-calculators" className="rounded-2xl border bg-card p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="featured-calculators" className="text-lg font-bold text-foreground sm:text-xl">
+              {locale === 'ko' ? '추천 계산기와 가이드' : 'Featured calculators and guides'}
+            </h2>
+            <Link
+              href={`/${locale}/calculators`}
+              className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {locale === 'ko' ? '모든 계산기 보기' : 'Browse all calculators'} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+            {FEATURED_CALCULATORS.map((item) => (
+              <li key={item.calculator} className="flex min-w-0 flex-col gap-1 rounded-lg border p-3">
+                <Link href={`/${locale}/calculators/${item.calculator}`} className="font-semibold text-foreground underline-offset-4 hover:underline">
+                  {locale === 'ko' ? item.ko : item.en}
+                </Link>
+                <Link href={`/${locale}/guides/${item.guide}`} className="text-sm text-primary underline underline-offset-4">
+                  {locale === 'ko' ? item.guideKo : item.guideEn}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <AllCalculators />

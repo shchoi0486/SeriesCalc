@@ -45,7 +45,7 @@ const Header: React.FC = () => {
   const dict = locale === 'ko' ? ko : en;
   const localePrefix = `/${locale}`;
 
-  const navigation = orderedCategoryNames.map(name => {
+  const categoryNavigation = orderedCategoryNames.map(name => {
     const category = calculatorCategories.find(c => c.id === name);
     if (!category) return null;
     const navKey = (name === 'ai-tools' ? 'aiTools' : name) as keyof typeof dict.nav;
@@ -54,6 +54,10 @@ const Header: React.FC = () => {
       href: category.href,
     };
   }).filter(Boolean) as { name: string; href: string }[];
+  const navigation = [
+    { name: locale === 'ko' ? '모든 계산기' : 'All calculators', href: '/calculators' },
+    ...categoryNavigation,
+  ];
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<typeof allCalculators>([]);
@@ -215,14 +219,18 @@ const Header: React.FC = () => {
       >
         <div className="overflow-hidden">
           <div className={`border-t transition-opacity duration-300 ease-in-out ${navVisible ? 'opacity-100' : 'opacity-0'}`}>
-            <nav className="container mx-auto flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 sm:gap-5 py-2.5">
+            <nav className="container mx-auto flex flex-wrap items-center justify-center gap-1 px-2 py-2.5 md:gap-2">
           {navigation.map((item) => {
-            const isActive = pathname?.startsWith(`${localePrefix}${item.href}`);
+            const href = `${localePrefix}${item.href}`;
+            const isActive = item.href === '/calculators'
+              ? pathname === href
+              : pathname === href || pathname?.startsWith(`${href}/`);
             return (
               <Link
-                key={item.name}
-                href={`${localePrefix}${item.href}`}
-                className={`relative shrink-0 text-base font-semibold tracking-tight px-3 sm:px-4 py-2 rounded-lg transition-all ${
+                key={item.href}
+                href={href}
+                aria-current={pathname === href ? 'page' : undefined}
+                className={`relative shrink-0 rounded-lg px-2.5 py-2 text-sm font-semibold tracking-tight transition-all md:px-3 md:text-base ${
                   isActive
                     ? 'bg-primary text-primary-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
