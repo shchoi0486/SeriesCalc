@@ -55,26 +55,22 @@ const META_OVERRIDES: Record<string, { ko: LocaleCopy; en: LocaleCopy }> = {
   },
   "salary-calculator": {
     ko: {
-      title: "연봉 실수령액 계산기 - 세후 월급, 4대보험·소득세 자동 계산",
-      description:
-        "2026년 기준으로 연봉별 실수령액을 계산하세요. 국민연금·건강보험·소득세·지방세를 반영한 세후 월급과 연봉→월 환산 금액을 즉시 확인할 수 있습니다.",
+      title: "세전 연봉·월급 환산 계산기",
+      description: "세전 연봉과 월급을 12개월 기준으로 환산하세요. 세금과 보험료를 빼기 전 금액을 확인할 수 있습니다.",
     },
     en: {
-      title: "Take-Home Pay Calculator - Salary After Tax & Deductions",
-      description:
-        "Estimate your net monthly and yearly take-home pay in seconds. Enter your gross salary to see after-tax income with social insurance and tax deductions applied.",
+      title: "Gross Annual and Monthly Salary Converter",
+      description: "Convert annual and monthly salary in KRW based on 12 equal payments, before taxes or insurance.",
     },
   },
   "net-salary-calculator": {
     ko: {
-      title: "세후 실수령액 계산기 - 월급·연봉 세후 금액 조회",
-      description:
-        "월급이나 연봉을 입력하면 4대보험와 소득세를 뺀 실제 손에 쥐는 금액을 계산합니다. 연봉 협상, 이직 비교 시 세후 기준으로 정확하게 비교해 보세요.",
+      title: "급여명세서 대조 계산기 | 지급합계·공제·실지급액 확인",
+      description: "급여명세서의 지급합계와 공제액을 입력해 계산한 실지급액을 명세서나 입금액과 대조하세요.",
     },
     en: {
-      title: "Net Salary Calculator - See Your Real After-Tax Income",
-      description:
-        "Find out exactly how much of your salary you keep. This free calculator applies income tax and insurance deductions to show your true net pay instantly.",
+      title: "Payslip Reconciliation Calculator | Check Net Pay",
+      description: "Enter gross pay and the deductions on your KRW payslip, then compare calculated net pay with the payslip or bank deposit.",
     },
   },
   "loan-interest": {

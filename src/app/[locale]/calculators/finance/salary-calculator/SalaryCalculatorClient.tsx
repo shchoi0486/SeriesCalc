@@ -1,146 +1,69 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
+import Link from 'next/link';
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
-import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { formatNumber, parseNumber } from '@/utils/formatNumber';
+import { convertGrossSalary } from '@/lib/salaryAmounts';
+import { formatNumber } from '@/utils/formatNumber';
 
-const INCOME_TAX_BRACKETS: { max: number; rate: number; deduction: number }[] = [
-  { max: 14000000, rate: 0.06, deduction: 0 },
-  { max: 50000000, rate: 0.15, deduction: 1260000 },
-  { max: 88000000, rate: 0.24, deduction: 5760000 },
-  { max: 150000000, rate: 0.35, deduction: 14960000 },
-  { max: 300000000, rate: 0.38, deduction: 19460000 },
-  { max: 500000000, rate: 0.40, deduction: 25460000 },
-  { max: 1000000000, rate: 0.42, deduction: 35460000 },
-  { max: Infinity, rate: 0.45, deduction: 65460000 },
-];
+type InfoSection = ComponentProps<typeof CalculatorsLayout>['infoSection'];
 
-function estimateAfterTaxMonthly(annualSalary: number): number {
-  const bracket = INCOME_TAX_BRACKETS.find((b) => annualSalary <= b.max);
-  if (!bracket) return 0;
-  const annualTax = Math.max(0, annualSalary * bracket.rate - bracket.deduction);
-  const localTax = annualTax * 0.1;
-  const monthlyTax = (annualTax + localTax) / 12;
-  return (annualSalary / 12) - monthlyTax;
-}
-
-interface InfoSection {
-  calculatorDescription: React.ReactNode;
-  calculationFormula: React.ReactNode;
-  containerSpecifications?: React.ReactNode;
-  usefulTips: React.ReactNode;
-}
-
-interface SalaryConverterCalculatorProps {
-  infoSection: InfoSection;
-}
-
-export default function SalaryConverterCalculator({ infoSection }: SalaryConverterCalculatorProps) {
+export default function SalaryConverter({ infoSection }: { infoSection: InfoSection }) {
   const { locale } = useI18n();
-  const isKo = locale === 'ko';
-
+  const L = (ko: string, en: string) => locale === 'ko' ? ko : en;
   const [mode, setMode] = useState<'annual' | 'monthly'>('annual');
-  const [inputValue, setInputValue] = useState('5000');
-  const [result, setResult] = useState<{
-    annual: number;
-    monthly: number;
-    monthlyAfterTax: number;
-    netEstimate: number;
-  } | null>(null);
-
-  const handleCalculate = () => {
-    const val = parseNumber(inputValue) * 10000;
-    let annual: number;
-    let monthly: number;
-
-    if (mode === 'annual') {
-      annual = val;
-      monthly = val / 12;
-    } else {
-      monthly = val;
-      annual = val * 12;
-    }
-
-    const monthlyAfterTax = estimateAfterTaxMonthly(annual);
-    const annualTax = (() => {
-      const bracket = INCOME_TAX_BRACKETS.find((b) => annual <= b.max);
-      if (!bracket) return 0;
-      return Math.max(0, annual * bracket.rate - bracket.deduction);
-    })();
-    const totalTax = annualTax + annualTax * 0.1;
-    const monthlyInsurance = (monthly * 0.045) + (monthly * 0.03545) + (monthly * 0.03545 * 0.1281) + (monthly * 0.009);
-    const netEstimate = monthly - monthlyInsurance - (totalTax / 12);
-
-    setResult({ annual, monthly, monthlyAfterTax, netEstimate });
-  };
+  const [input, setInput] = useState('5000');
+  const [didSubmit, setDidSubmit] = useState(false);
+  const result = didSubmit ? convertGrossSalary(input, mode) : null;
+  const formatted = (value: number) => formatNumber(value) + L('원', ' KRW');
 
   const inputSection = (
-    <div className="space-y-4">
+    <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); setDidSubmit(true); }}>
+      <ToggleGroup type="single" value={mode} aria-label={L('입력 기준', 'Input basis')}
+        onValueChange={(value) => {
+          if (value !== 'annual' && value !== 'monthly') return;
+          setMode(value);
+          setInput('');
+          setDidSubmit(false);
+        }} className="w-full">
+        <ToggleGroupItem value="annual" className="flex-1">{L('연봉', 'Annual')}</ToggleGroupItem>
+        <ToggleGroupItem value="monthly" className="flex-1">{L('월급', 'Monthly')}</ToggleGroupItem>
+      </ToggleGroup>
       <div className="space-y-2">
-        <Label>{isKo ? '입력 단위' : 'Input Unit'}</Label>
-        <ToggleGroup type="single" value={mode} onValueChange={(v: 'annual' | 'monthly') => { if (v) setMode(v); }} className="w-full">
-          <ToggleGroupItem value="annual" className="flex-1">{isKo ? '연봉 (만원)' : 'Annual Salary (10K)'}</ToggleGroupItem>
-          <ToggleGroupItem value="monthly" className="flex-1">{isKo ? '월급 (만원)' : 'Monthly Salary (10K)'}</ToggleGroupItem>
-        </ToggleGroup>
+        <Label htmlFor="salary-convert-amount">{mode === 'annual' ? L('세전 연봉 (만원)', 'Gross annual pay (10,000 KRW)') : L('세전 월급 (만원)', 'Gross monthly pay (10,000 KRW)')}</Label>
+        <Input id="salary-convert-amount" inputMode="decimal" autoComplete="off" maxLength={24} value={input}
+          onChange={(event) => { setInput(event.target.value); setDidSubmit(false); }}
+          placeholder={mode === 'annual' ? '5000' : '400'} className="text-right tabular-nums"
+          aria-invalid={didSubmit && !result} aria-describedby={didSubmit && !result ? 'salary-convert-error' : undefined} />
+        {didSubmit && !result && <p id="salary-convert-error" role="alert" className="text-sm text-destructive">{L('0원 이상 1조원 미만을 입력해 주세요. 만원 단위로 소수점 네 자리까지 입력할 수 있습니다.', 'Enter at least 0 and less than 1 trillion KRW. Use up to four decimal places in 10,000 KRW units.')}</p>}
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="inputValue">{mode === 'annual' ? (isKo ? '연봉 (만원)' : 'Annual Salary (10K KRW)') : (isKo ? '월급 (만원)' : 'Monthly Salary (10K KRW)')}</Label>
-        <Input
-          id="inputValue"
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          placeholder={mode === 'annual' ? '5000' : '417'}
-          className="text-right"
-        />
-      </div>
-      <Button onClick={handleCalculate} className="w-full">{isKo ? '계산하기' : 'Calculate'}</Button>
-    </div>
+      <Button type="submit" className="w-full">{L('환산하기', 'Convert salary')}</Button>
+    </form>
   );
 
-  const resultSection = result ? (
-    <Card>
-      <CardHeader>
-        <CardTitle>{isKo ? '환산 결과' : 'Conversion Result'}</CardTitle>
-      </CardHeader>
+  const resultSection = (
+    <Card className="h-full">
+      <CardHeader><CardTitle>{L('세전 환산 결과', 'Gross salary conversion')}</CardTitle></CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex justify-between items-center">
-          <span className="text-muted-foreground">{isKo ? '연봉 (세전)' : 'Annual Salary (Gross)'}</span>
-          <span className="font-bold">{formatNumber(Math.round(result.annual))}{isKo ? '원' : ' KRW'}</span>
+        <div aria-live="polite">
+          {result ? <dl className="space-y-3 tabular-nums">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3"><dt>{L('세전 연봉', 'Gross annual pay')}</dt><dd className="font-semibold">{formatted(result.annual)}</dd></div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3"><dt>{L('세전 월급', 'Gross monthly pay')}</dt><dd className="font-semibold">{formatted(result.monthly)}</dd></div>
+          </dl> : <p className="text-sm text-muted-foreground">{L('연봉이나 월급을 입력하면 나머지 금액이 표시됩니다.', 'Enter annual or monthly pay to get the equivalent amount.')}</p>}
         </div>
-        <div className="flex justify-between items-center">
-          <span className="text-muted-foreground">{isKo ? '월급 (세전)' : 'Monthly Salary (Gross)'}</span>
-          <span className="font-bold">{formatNumber(Math.round(result.monthly))}{isKo ? '원' : ' KRW'}</span>
-        </div>
-        <div className="flex justify-between items-center">
-          <span className="text-muted-foreground">{isKo ? '세후 월급 (추정)' : 'Monthly After Tax (Est.)'}</span>
-          <span className="font-bold text-blue-600 dark:text-blue-400">{formatNumber(Math.round(result.monthlyAfterTax))}{isKo ? '원' : ' KRW'}</span>
-        </div>
-        <div className="flex justify-between items-center border-t pt-3">
-          <span className="text-muted-foreground">{isKo ? '실수령 (추정)' : 'Net Take-home (Est.)'}</span>
-          <span className="font-bold text-lg text-primary">{formatNumber(Math.round(result.netEstimate))}{isKo ? '원' : ' KRW'}</span>
-        </div>
+        <p className="border-t pt-4 text-sm text-muted-foreground">{L('세금과 보험료는 차감하지 않습니다.', 'This conversion does not subtract taxes or insurance.')}</p>
+        <Link href={`/${locale}/calculators/finance/salary`} className="inline-block font-semibold text-primary underline underline-offset-4">{L('연봉 실수령액 추정하기', 'Estimate take-home pay')}</Link>
       </CardContent>
     </Card>
-  ) : (
-    <div className="flex items-center justify-center h-40 text-muted-foreground">
-      {isKo ? '금액 입력 후 계산하기 버튼을 눌러주세요.' : 'Enter an amount and click Calculate.'}
-    </div>
   );
 
-  return (
-    <CalculatorsLayout
-      title={isKo ? '연봉 변환 계산기' : 'Salary Converter Calculator'}
-      description={isKo ? '연봉과 월급을 서로 환산하고 세후 예상 실수령액을 확인합니다.' : 'Convert between annual and monthly salary and see estimated after-tax pay.'}
-      inputSection={inputSection}
-      resultSection={resultSection}
-      infoSection={infoSection}
-    />
-  );
+  return <CalculatorsLayout title={L('세전 연봉·월급 환산 계산기', 'Gross Annual and Monthly Salary Converter')}
+    description={L('세전 연봉과 월급을 12개월 기준으로 환산합니다.', 'Convert gross annual and monthly pay using 12 equal payments.')}
+    inputSection={inputSection} resultSection={resultSection} infoSection={infoSection} />;
 }

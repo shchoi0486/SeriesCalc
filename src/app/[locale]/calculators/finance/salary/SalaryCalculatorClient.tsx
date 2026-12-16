@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -230,7 +231,13 @@ export default function SalaryCalculatorClient({ infoSection }: SalaryCalculator
   return (
     <CalculatorsLayout
       title={isKo ? '연봉 실수령액 계산기' : 'Net Salary Calculator'}
-      description={isKo ? '4대 보험과 세금을 제외한 내 진짜 월급은 얼마일까요?' : 'What is your real monthly pay after the 4 insurances and taxes?'}
+      description={<>
+        <span>{isKo ? '비과세액과 부양가족을 반영해 한국 근로자의 월 실수령액을 추정합니다.' : 'Estimate monthly take-home pay in Korea using annual gross pay, non-taxable income, and dependents.'}</span>
+        {isKo && <span className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
+          <Link href="/ko/calculators/finance/salary-calculator" className="font-semibold text-primary underline underline-offset-4">세전 연봉·월급 환산</Link>
+          <Link href="/ko/calculators/finance/net-salary-calculator" className="font-semibold text-primary underline underline-offset-4">급여명세서 대조</Link>
+        </span>}
+      </>}
       inputSection={inputSection}
       resultSection={resultSection}
       fullWidthSection={fullWidthSection}

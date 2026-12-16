@@ -12,13 +12,6 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
     description: isKo
       ? "2026년 4대보험·근로소득세·지방소득세 기준 연봉별 실수령액 표. 연봉 3,000만원~1억원 구간, 월 실수령액·공제율·계산법과 주의사항까지 정리했습니다."
       : "Korean gross-to-net table for 2026 (pension, health, employment, income & local tax). Covers KRW 30M–100M with assumptions, notes and FAQs.",
-    alternates: {
-      canonical: `https://seriescalc.com/${params.locale}/guides/salary-take-home-table`,
-      languages: {
-        ko: "https://seriescalc.com/ko/guides/salary-take-home-table",
-        en: "https://seriescalc.com/en/guides/salary-take-home-table",
-      },
-    },
     openGraph: {
       title: isKo
         ? "연봉별 실수령액 표 2026 | 세전 연봉과 월·연 실수령액 비교"
