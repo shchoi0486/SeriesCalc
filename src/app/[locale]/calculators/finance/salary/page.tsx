@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import MethodNotes from "@/components/calculators/MethodNotes";
 import TermGlossary from "@/components/calculators/TermGlossary";
 import { en } from "@/i18n/dictionaries/en";
 import { ko } from "@/i18n/dictionaries/ko";
@@ -45,22 +46,37 @@ export default function SalaryCalculatorPage({
 }) {
   const locale = params.locale === "ko" ? "ko" : "en";
   const isKo = locale === "ko";
+  const L = (ko: string, en: string) => isKo ? ko : en;
 
   const infoSection = {
     calculatorDescription: (
       <div className="text-base leading-relaxed space-y-4">
-        <p>
-          {isKo ? "'내 통장에 찍히는 진짜 내 돈은 얼마일까?' 모든 직장인의 공통적인 궁금증일 겁니다. " : "“How much is the real money that lands in my account?” That is a common question for every worker. "}<strong>{isKo ? '연봉 계산기' : 'Annual Salary Calculator'}</strong>{isKo ? '는 계약서에 명시된 연봉(세전 금액)을 기준으로, 복잡한 4대 보험과 세금을 제외하고 매달 실제로 수령하게 될 금액(세후 금액)을 정확하게 계산해주는 스마트한 도구입니다.' : ' accurately computes the actual amount (after-tax) you receive each month, excluding the complex 4 insurances and taxes, based on the annual salary (pre-tax) stated in your contract.'}
-        </p>
-        <p>
-          {isKo ? '단순히 숫자만 확인하는 것을 넘어, 내 월급에서 어떤 항목들이 얼마나 공제되는지 명확히 파악할 수 있습니다. 이를 통해 합리적인 소비 계획을 세우고, 비과세 항목을 활용한 절세 전략을 수립하는 등 현명한 재무 관리의 첫걸음을 뗄 수 있습니다.' : 'Beyond simply checking numbers, you can clearly see which items are deducted and by how much from your monthly pay. This lets you make a reasonable spending plan and take the first step toward smart financial management, such as setting up a tax-saving strategy using non-taxable items.'}
-        </p>
+        <p>{L("한국 근로자의 연봉을 12개월로 나눠 월 급여를 구하고, 보험료와 세금을 뺀 실수령액을 추정합니다. 월 예산이나 두 연봉 제안의 차이를 살펴보는 도구이며 급여명세서를 대신하지 않습니다.", "Estimate monthly take-home from a South Korean annual salary in KRW. The model divides annual pay into 12 equal installments and subtracts estimated employee premiums and taxes. Use it to compare offers or plan a budget, not as a substitute for a payslip.")}</p>
         <TermGlossary items={[
           { term: isKo ? '4대 보험' : 'Four Insurances', desc: isKo ? '국민연금·건강보험·장기요양보험·고용보험을 묶어 이르는 말로, 근로자의 사회안전망을 위해 급여에서 공제됩니다.' : 'An umbrella term for National Pension, Health Insurance, Long-term Care Insurance, and Employment Insurance, deducted from wages to fund workers’ social safety net.' },
           { term: isKo ? '비과세 소득' : 'Non-taxable Income', desc: isKo ? '식대, 차량유지비 등 과세 대상에서 제외되는 소득으로, 이를 활용하면 4대 보험료와 소득세를 함께 절약할 수 있습니다.' : 'Income excluded from the tax base, such as meal and vehicle allowances; using it saves both insurance premiums and income tax.' },
           { term: isKo ? '지방소득세' : 'Local Income Tax', desc: isKo ? '소득세의 10%로 산출되어 함께 공제되는 세금입니다.' : 'A tax calculated as 10% of the income tax and deducted together with it.' },
         ]} />
       </div>
+    ),
+    workedExamples: (
+      <MethodNotes title={L("연봉 5,000만원과 5,500만원 비교", "Compare KRW 50 million and 55 million offers")}
+        sourcesTitle={L("2026년 적용 기준과 확인 자료", "2026 rates and official references")}
+        sources={[
+          { href: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862", label: L("국세청: 근로소득 원천징수와 간이세액표 (2026-12-16 확인)", "National Tax Service: wage withholding and the simplified table (checked December 16, 2026)") },
+          { href: "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do", label: L("국민연금공단: 기준소득월액 상·하한 (2026-07-01~2027-06-30)", "National Pension Service: standard monthly income limits (July 2026 to June 2027)") },
+          { href: "https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1487279&mid=a10503000000", label: L("보건복지부: 2026년 건강보험료율", "Ministry of Health and Welfare: 2026 health insurance rate") },
+          { href: "https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1487817&mid=a10503010100&nPage=1&tag=", label: L("보건복지부: 2026년 장기요양보험료율", "Ministry of Health and Welfare: 2026 long-term care rate") },
+        ]}
+        guide={{ href: `/${locale}/guides/salary-take-home`, label: L("연봉 실수령액 가이드: 급여명세서와 비교하기", "Take-home pay guide: compare against your payslip") }}>
+        <p>{L("두 경우 모두 연봉 안에 비과세액 240만원이 포함돼 있고, 부양가족 입력은 본인만 1명, 급여는 12번 균등 지급된다고 가정합니다. 비과세액을 연봉에 따로 더하지 않습니다.", "For both offers, enter 2.4 million in annual non-taxable pay already included in the gross figure, one person (yourself), and assume 12 equal pay periods. Do not add the allowance to gross again.")}</p>
+        <ul className="list-disc pl-5 space-y-1 tabular-nums">
+          <li>{L("5,000만원: 월 세전 약 4,166,667원 − 월 공제 약 655,187원 = 월 실수령 약 3,511,479원.", "50 million: gross about KRW 4,166,667 per month, deductions about KRW 655,187, estimated take-home KRW 3,511,479.")}</li>
+          <li>{L("5,500만원: 월 세전 약 4,583,333원 − 월 공제 약 757,723원 = 월 실수령 약 3,825,610원.", "55 million: gross about KRW 4,583,333 per month, deductions about KRW 757,723, estimated take-home KRW 3,825,610.")}</li>
+        </ul>
+        <p>{L("세전 차이는 월 약 416,667원, 이 계산기의 실수령액 차이는 약 314,131원입니다. 중간 값은 반올림 전 수치로 계산하므로 표시 숫자를 빼면 1원 차이가 날 수 있습니다.", "The gross gap is about KRW 416,667 a month. The model estimates a take-home gap of about KRW 314,131. Figures are rounded after calculation, so subtracting displayed components can differ by 1 won.")}</p>
+        <p>{L("한계: 2026년 보험료 가정을 사용한 추정치입니다. 실제 월 원천징수는 간이세액표와 선택 비율(80·100·120%), 공제대상 가족 및 상여 지급 방식에 따라 달라지며 연말정산 결과와도 다릅니다. 급여 담당자에게 고정급·변동 상여를 나눠 확인하고, 급여명세서와 국세청 표를 기준으로 맞춰 보세요.", "Limits: this is a model using 2026 premium assumptions. Actual withholding depends on the official table, your election (80%, 100% or 120%), eligible dependents and bonus timing. It is separate from annual settlement. Ask payroll to split fixed and variable pay, then check the payslip and official table.")}</p>
+      </MethodNotes>
     ),
     calculationFormula: (
       <div className="text-base leading-relaxed space-y-6">
@@ -80,7 +96,7 @@ export default function SalaryCalculatorPage({
         <div className="p-4 bg-muted rounded-lg border-l-4 border-primary">
           <h3 className="text-lg font-bold text-primary mb-3">{isKo ? '2. 소득세 및 지방소득세' : '2. Income Tax and Local Income Tax'}</h3>
           <ul className="list-disc list-inside space-y-2 text-sm">
-            <li>{isKo ? <><strong>소득세:</strong> 연간 과세소득에서 근로소득공제·기본공제(1인당 150만원)·연금보험료공제를 뺀 과세표준에 8단계 누진세율을 적용한 뒤, 근로소득세액공제를 반영해 월 원천징수액을 추정합니다. 국세청 간이세액표와는 공제 항목 차이로 ±5% 내외 차이가 날 수 있습니다.</> : <><strong>Income Tax:</strong> We estimate monthly withholding by applying the 8-bracket progressive rates to annual taxable income after the earned-income deduction, personal deduction (1.5M per dependent), and pension premium deduction, then applying the earned-income tax credit. Results may differ from the NTS table by roughly ±5%.</>}</li>
+            <li>{isKo ? <><strong>소득세:</strong> 연간 과세소득에서 근로소득공제·기본공제(1인당 150만원)·연금보험료공제를 뺀 과세표준에 8단계 누진세율을 적용한 뒤, 근로소득세액공제를 반영해 월 원천징수액을 추정합니다. 국세청 간이세액표를 직접 적용한 값은 아니며, 실제 원천징수액과의 차이는 근로자별로 달라집니다.</> : <><strong>Income Tax:</strong> We estimate monthly withholding by applying the 8-bracket progressive rates to annual taxable income after the earned-income deduction, personal deduction (1.5M per dependent), and pension premium deduction, then applying the earned-income tax credit. This does not use the official NTS withholding table. The difference from actual withholding varies by employee.</>}</li>
             <li>{isKo ? <><strong>지방소득세:</strong> 산출된 소득세의 10%를 공제합니다.</> : <><strong>Local Income Tax:</strong> 10% of the computed income tax is deducted.</>}</li>
           </ul>
         </div>

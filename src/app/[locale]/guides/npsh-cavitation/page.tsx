@@ -76,8 +76,8 @@ export default function Page({ params }: { params: { locale: string } }) {
         <ProseSection title={L("NPSH란 무엇인가", "What NPSH is")}>
           <p>
             {L(
-              "NPSH(순흡입수두)는 펌프 입구에서 액체가 기화하지 않고 빨려 들어갈 수 있는 압력 수두의 여유입니다. 시스템이 제공하는 NPSHa(Available)와 펌프가 요구하는 NPSHr(Required) 두 값이 핵심이며, NPSHa가 NPSHr보다 커야 안전합니다.",
-              "NPSH (net positive suction head) is the pressure-head margin that lets liquid enter the pump without vaporizing. Two values matter: NPSHa (Available, provided by the system) and NPSHr (Required, demanded by the pump). Safety requires NPSHa above NPSHr.",
+              "NPSH(순흡입수두)는 펌프 입구에서 액체가 기화하지 않고 빨려 들어갈 수 있는 압력 수두의 여유입니다. 시스템이 제공하는 NPSHa(Available)와 펌프가 요구하는 NPSHr(Required) 두 값이 핵심이며, NPSHa와 NPSHr을 비교하되 제작사가 요구하는 운전점별 여유까지 확인해야 합니다.",
+              "NPSH (net positive suction head) is the pressure-head margin that lets liquid enter the pump without vaporizing. Two values matter: NPSHa (Available, provided by the system) and NPSHr (Required, demanded by the pump). Check that available head exceeds required head by the margin the manufacturer specifies at the operating point.",
             )}
           </p>
           <p>
@@ -90,11 +90,11 @@ export default function Page({ params }: { params: { locale: string } }) {
             <li><strong>P₀</strong> — {L("흡입 탱크 표면 압력 (대기압 또는 가압)", "Pressure on the suction-tank surface (atmospheric or pressurized)")}</li>
             <li><strong>Pᵥ</strong> — {L("액체의 증기압 (온도 의존)", "Fluid vapor pressure (temperature-dependent)")}</li>
             <li><strong>ρg</strong> — {L("액체의 비중량", "Specific weight of the fluid")}</li>
-            <li><strong>hₛ</strong> — {L("액면에서 펌프 중심까지의 높이 (양수=양정)", "Elevation from liquid surface to pump center (positive = lift)")}</li>
+            <li><strong>hₛ</strong> — {L("액면에서 펌프 중심까지의 높이차 (액면이 펌프보다 위면 양수)", "Liquid surface elevation relative to pump center (positive when the liquid is above)")}</li>
             <li><strong>hₗ</strong> — {L("흡입 배관의 마찰·국부 손실 수두", "Friction and minor losses in the suction line")}</li>
           </ul>
           <p>
-            <Link href={`${base}/npsh`} className="text-primary underline">NPSH {L("계산기", "Calculator")}</Link>
+            <Link href={`${base}/npsh`} className="text-primary underline">NPSH {L("계산기: 액면과 대기압 비교", "Calculator: compare liquid levels and ambient pressure")}</Link>
             {L(" · ", " · ")}
             <Link href={`${base}/pipe-friction`} className="text-primary underline">{L("배관 마찰 계산기", "Pipe Friction Calculator")}</Link>
             {L(" · ", " · ")}

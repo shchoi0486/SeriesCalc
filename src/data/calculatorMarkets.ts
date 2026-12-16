@@ -21,7 +21,6 @@ export const calculatorMarkets: Record<string, Market[] | undefined> = {
   "/calculators/life/hours-calculator": ["ko"],
   "/calculators/life/sales-tax-calculator": ["ko"],
   "/calculators/life/moving-cost-calculator": ["ko"],
-  "/calculators/life/gpa-calculator": ["ko"],
   "/calculators/engineering/korean-wind-load": ["ko"],
   // 신규 국가전용 계산기
   "/calculators/finance/401k": ["en"],

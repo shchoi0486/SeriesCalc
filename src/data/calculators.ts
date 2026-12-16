@@ -1,4 +1,4 @@
-import { BarChart, Waves, Factory, Droplets, Beaker, Atom, Dna, Leaf, Brain, TestTube, Calculator as CalculatorIcon, Anchor, Wind, Sun, Cloud, Zap, Flame, DraftingCompass, Ruler, Square, Triangle, Circle, Sigma, Percent, Divide, Plus, Minus, Gamepad2, MoreHorizontal, Sparkles, Bot, FileText, Image, Wand2, Languages, Code, Mic, QrCode, Lock, Palette, GitCompare, Keyboard, Timer, Coins, Dice5, Calendar, Wifi, FileJson, FileCode, FileText as FileTextIcon, FileType, Hash, Mail, Type, Notebook, Globe, Shield, Binary, Link2, Search, Minimize2, Maximize2, ArrowLeftRight, Car, TrendingUp, Receipt, Clock, GraduationCap, Building2, Truck, HeartPulse, Scale, Activity } from 'lucide-react';
+import { BarChart, Waves, Factory, Droplets, Beaker, Atom, Dna, Leaf, Brain, TestTube, Calculator as CalculatorIcon, Anchor, Wind, Sun, Cloud, Zap, Flame, DraftingCompass, Ruler, Square, Triangle, Circle, Sigma, Percent, Divide, Plus, Minus, Gamepad2, MoreHorizontal, Sparkles, Bot, FileText, Image, Wand2, Languages, Code, Mic, QrCode, Lock, Palette, GitCompare, Keyboard, Timer, Coins, Dice5, Calendar, Wifi, FileJson, FileCode, FileText as FileTextIcon, FileType, Hash, Mail, Type, Notebook, Globe, Shield, Binary, Link2, Search, Minimize2, Maximize2, ArrowLeftRight, Car, TrendingUp, Receipt, Clock, Building2, Truck, HeartPulse, Scale, Activity } from 'lucide-react';
 
 export type Locale = 'en' | 'ko';
 
@@ -191,15 +191,6 @@ export const calculatorCategories = [
           { emoji: '🗒️',  id: 'notepad', name: '메모장', href: '/calculators/life/notepad' },
         ],
       },
-      {
-        id: 'education',
-        name: '교육',
-        icon: GraduationCap,
-        calculators: [
-          { emoji: '🎓',  id: 'gpa-calculator', name: 'GPA 계산기 (한국 4.5)', href: '/calculators/life/gpa-calculator', locales: ['ko'] },
-          { emoji: '🏗️',  id: 'concrete-calculator', name: '콘크리트 양 계산기', href: '/calculators/life/concrete-calculator' },
-        ],
-      },
     ],
   },
   {
@@ -224,8 +215,6 @@ export const calculatorCategories = [
         name: '화학 계산기',
         calculators: [
           { emoji: '🧪',  id: 'molarity-calculator', name: '몰농도 계산기', href: '/calculators/science/molarity-calculator' },
-          { emoji: '🧪',  id: 'molar-mass-calculator', name: '몰 질량 계산기', href: '/calculators/science/molar-mass-calculator' },
-          { emoji: '🧪',  id: 'solution-dilution-calculator', name: '용액 희석 계산기', href: '/calculators/science/solution-dilution-calculator' },
         ],
       },
       {
@@ -495,13 +484,6 @@ export const calculators = {
       icon: '⚡',
       popular: true,
     },
-    { emoji: '🏗️', 
-      id: 'concrete-calculator',
-      name: '콘크리트 계산기',
-      description: '슬래브, 기초, 계단 등에 필요한 콘크리트 양을 계산합니다.',
-      href: '/concrete-calculator',
-      popular: true,
-    },
     { emoji: '🪵', 
       id: 'lumber-calculator',
       name: '목재 계산기',
@@ -521,21 +503,6 @@ export const calculators = {
       description: '외팔보(Cantilever)의 하중에 따른 처짐량과 굽힘 모멘트를 계산합니다.',
       href: '/calculators/engineering/beam-deflection',
       icon: '🏗️',
-    },
-  ],
-  chemistry: [
-    { emoji: '🧪', 
-      id: 'molar-mass-calculator',
-      name: '몰 질량 계산기',
-      description: '화학식의 몰 질량을 계산합니다.',
-      href: '/molar-mass-calculator',
-      popular: true,
-    },
-    { emoji: '🧪', 
-      id: 'solution-dilution-calculator',
-      name: '용액 희석 계산기',
-      description: '원하는 농도의 용액을 만들기 위해 필요한 희석 비율을 계산합니다.',
-      href: '/solution-dilution-calculator',
     },
   ],
   finance: [

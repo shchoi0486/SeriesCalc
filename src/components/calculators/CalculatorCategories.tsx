@@ -29,16 +29,6 @@ export default function CalculatorCategories() {
             (subcategory) => subcategory.calculators
           ).filter(calculator => !calculator.locales || calculator.locales.includes(locale));
           const calculatorsToShow = allCalculators.slice(0, 5);
-          const placeholdersNeeded = 5 - calculatorsToShow.length;
-          const placeholderCalculators = Array.from({ length: placeholdersNeeded }, (_, i) => ({
-            id: `placeholder-${category.id}-${i}`,
-            name: dict.common.preparing,
-            href: '#',
-            isPlaceholder: true,
-            emoji: '',
-          }));
-
-          const itemsToDisplay = [...calculatorsToShow, ...placeholderCalculators];
 
           return (
             <div key={category.id}>
@@ -48,17 +38,7 @@ export default function CalculatorCategories() {
                 </h3>
               </LocalizedLink>
               <div className="flex flex-col gap-1">
-                {itemsToDisplay.map((calculator) =>
-                  'isPlaceholder' in calculator ? (
-                    <div
-                      key={calculator.id}
-                      aria-disabled="true"
-                      className="flex items-center gap-2.5 p-2.5 border border-dashed rounded-md border-gray-200 text-gray-400 dark:border-gray-800 cursor-not-allowed min-w-0"
-                    >
-                      <span className="text-lg leading-none shrink-0">🔜</span>
-                      <span className="text-base font-normal truncate min-w-0">{getCalculatorName(calculator.id, calculator.name)}</span>
-                    </div>
-                  ) : (
+                {calculatorsToShow.map((calculator) => (
                     <LocalizedLink
                       href={calculator.href}
                       key={calculator.id}
@@ -69,8 +49,7 @@ export default function CalculatorCategories() {
                         {getCalculatorName(calculator.id, calculator.name)}
                       </span>
                     </LocalizedLink>
-                  )
-                )}
+                ))}
                 <LocalizedLink
                   href={category.href}
                   className={`flex items-center gap-2.5 p-2.5 border rounded-md transition-colors bg-white dark:bg-gray-950 ${style.border} hover:bg-gray-50 dark:hover:bg-gray-900`}

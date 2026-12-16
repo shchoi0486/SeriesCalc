@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n/I18nProvider';
+import { DEFAULT_BACKGROUND, DEFAULT_FOREGROUND, getContrast, parseHexColor } from '@/lib/colorContrast';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -22,19 +23,11 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
   const { dict, locale } = useI18n();
   const t = dict.colorPicker;
   const isKo = locale === 'ko';
-  const [hexInput, setHexInput] = useState('#3b82f6');
+  const [hexInput, setHexInput] = useState(DEFAULT_FOREGROUND);
+  const [background, setBackground] = useState(DEFAULT_BACKGROUND);
+  const L = (ko: string, en: string) => isKo ? ko : en;
+  const contrast = getContrast(hexInput, background);
   const [copiedField, setCopiedField] = useState<string | null>(null);
-
-  const hexToRgb = (hex: string): { r: number; g: number; b: number } | null => {
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result
-      ? {
-          r: parseInt(result[1], 16),
-          g: parseInt(result[2], 16),
-          b: parseInt(result[3], 16),
-        }
-      : null;
-  };
 
   const rgbToHsl = (r: number, g: number, b: number): { h: number; s: number; l: number } => {
     r /= 255;
@@ -69,19 +62,18 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
     };
   };
 
-  const isValidHex = (hex: string): boolean => {
-    return /^#?([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(hex);
-  };
+  const isValidHex = (hex: string): boolean => parseHexColor(hex) !== null;
 
   const normalizeHex = (hex: string): string => {
-    let h = hex.replace('#', '');
+    let h = hex.trim().replace(/^#/, '');
     if (h.length === 3) {
       h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
     }
     return '#' + h.toUpperCase();
   };
 
-  const rgb = hexToRgb(hexInput);
+  const channels = parseHexColor(hexInput);
+  const rgb = channels ? { r: channels[0], g: channels[1], b: channels[2] } : null;
   const hsl = rgb ? rgbToHsl(rgb.r, rgb.g, rgb.b) : null;
 
   const handleHexChange = (value: string) => {
@@ -117,8 +109,9 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
   const inputSection = (
     <div className="flex flex-col space-y-4">
       <div className="flex items-center space-x-4">
-        <label className="w-20">{t.inputs.hex}:</label>
+        <label htmlFor="contrast-foreground" className="w-20">{L("전경 HEX", "Text HEX")}</label>
         <Input
+          id="contrast-foreground"
           value={hexInput}
           onChange={(e) => handleHexChange(e.target.value)}
           placeholder="#000000"
@@ -126,10 +119,19 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
         />
         <input
           type="color"
+          aria-label={L("전경색 선택", "Pick text color")}
           value={isValidHex(hexInput) ? normalizeHex(hexInput) : '#000000'}
           onChange={(e) => setHexInput(e.target.value.toUpperCase())}
           className="w-12 h-10 rounded cursor-pointer border"
         />
+      </div>
+
+      <div className="flex items-center space-x-4">
+        <label htmlFor="contrast-background" className="w-20">{L("배경 HEX", "Background HEX")}</label>
+        <Input id="contrast-background" value={background} onChange={(e) => setBackground(e.target.value)} placeholder="#ffffff" className="flex-1" />
+        <input type="color" aria-label={L("배경색 선택", "Pick background color")}
+          value={isValidHex(background) ? normalizeHex(background) : DEFAULT_BACKGROUND}
+          onChange={(e) => setBackground(e.target.value)} className="w-12 h-10 rounded cursor-pointer border" />
       </div>
 
       {rgb && (
@@ -181,7 +183,7 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
 
       <div className="flex space-x-2">
         <Button onClick={randomColor}>{t.inputs.randomColor}</Button>
-        <Button variant="secondary" onClick={() => setHexInput('#3B82F6')}>
+        <Button variant="secondary" onClick={() => { setHexInput(DEFAULT_FOREGROUND); setBackground(DEFAULT_BACKGROUND); }}>
           {t.inputs.reset}
         </Button>
       </div>
@@ -190,11 +192,37 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
 
   const resultSection = (
     <div className="space-y-4">
+      <Card>
+        <CardContent className="p-4 space-y-3">
+          <h2 className="font-semibold">{L("WCAG 텍스트 대비", "WCAG text contrast")}</h2>
+          <div id="contrast-results" aria-live="polite">
+            {contrast ? (
+              <>
+                <p id="contrast-ratio" className="text-xl font-semibold tabular-nums">{contrast.ratio.toFixed(4)}:1</p>
+                <ul className="text-sm space-y-1 mt-2">
+                  {([
+                    ["contrast-normal-aa", L("일반 텍스트 AA (4.5:1)", "Normal text AA (4.5:1)"), contrast.normalAA],
+                    ["contrast-large-aa", L("큰 텍스트 AA (3:1)", "Large text AA (3:1)"), contrast.largeAA],
+                    ["contrast-normal-aaa", L("일반 텍스트 AAA (7:1)", "Normal text AAA (7:1)"), contrast.normalAAA],
+                    ["contrast-large-aaa", L("큰 텍스트 AAA (4.5:1)", "Large text AAA (4.5:1)"), contrast.largeAAA],
+                  ] as const).map(([id, label, pass]) => (
+                    <li id={id} key={id}>{label}: <strong>{pass ? L("충족", "Pass") : L("미달", "Fail")}</strong></li>
+                  ))}
+                </ul>
+                <p aria-hidden="true" className="mt-3 rounded-md border p-3 font-medium"
+                  style={{ color: normalizeHex(hexInput.trim()), backgroundColor: normalizeHex(background.trim()) }}>
+                  {L("전경색과 배경색 미리보기", "Text and background preview")}
+                </p>
+              </>
+            ) : <p className="text-sm">{L("두 색상 모두 3자리 또는 6자리 HEX로 입력하세요.", "Enter both colors as 3- or 6-digit HEX values.")}</p>}
+          </div>
+        </CardContent>
+      </Card>
       {rgb && hsl ? (
         <>
           <div
             className="w-full h-32 rounded-lg border-2 border-gray-200 shadow-inner"
-            style={{ backgroundColor: hexInput }}
+            style={{ backgroundColor: normalizeHex(hexInput.trim()) }}
           />
 
           <Card>

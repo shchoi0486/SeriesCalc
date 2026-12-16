@@ -27,31 +27,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/guides/data-storage",
   ];
 
-  const calcHrefs: string[] = [];
+  const calcHrefs = new Set<string>(["/calculators/finance/salary"]);
   for (const cat of calculatorCategories) {
-    calcHrefs.push(cat.href);
+    calcHrefs.add(cat.href);
     for (const sub of cat.subcategories) {
-      for (const cal of sub.calculators) {
-        calcHrefs.push(cal.href);
-      }
+      for (const cal of sub.calculators) calcHrefs.add(cal.href);
     }
   }
 
   const urls: MetadataRoute.Sitemap = [];
-  // Fixed date instead of the request time (crawler trust). Update when content changes in a big way.
-  const now = new Date("2026-12-09T00:00:00.000Z");
+  const previous = new Date("2026-12-09T00:00:00.000Z");
+  const updated = new Date("2026-12-16T00:00:00.000Z");
+  const updatedPaths = new Set([
+    "", "/calculators", "/calculators/life", "/calculators/science",
+    "/calculators/life/color-picker", "/calculators/finance/loan-interest",
+    "/calculators/finance/salary", "/calculators/engineering/npsh",
+    "/guides/mortgage-repayment-types", "/guides/salary-take-home", "/guides/npsh-cavitation",
+  ]);
 
   for (const locale of locales) {
-    for (const p of staticPaths) {
-      urls.push({ url: `${SITE_URL}/${locale}${p}`, lastModified: now });
-    }
-    for (const href of calcHrefs) {
-      if (isMarketAllowed(href, locale)) {
-        urls.push({ url: `${SITE_URL}/${locale}${href}`, lastModified: now });
+    for (const path of new Set([...staticPaths, ...calcHrefs, ...guidePaths])) {
+      if (isMarketAllowed(path, locale)) {
+        urls.push({ url: `${SITE_URL}/${locale}${path}`, lastModified: updatedPaths.has(path) ? updated : previous });
       }
-    }
-    for (const href of guidePaths) {
-      urls.push({ url: `${SITE_URL}/${locale}${href}`, lastModified: now });
     }
   }
 

@@ -3,6 +3,7 @@ import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import { en as enDict } from "@/i18n/dictionaries/en";
 import { ko as koDict } from "@/i18n/dictionaries/ko";
 import FaqItem from "@/components/calculators/FaqItem";
+import { DEFAULT_BACKGROUND, DEFAULT_FOREGROUND, getContrast } from "@/lib/colorContrast";
 import CalculatorClient from "./ColorPickerClient";
 
 export function generateMetadata({
@@ -23,6 +24,8 @@ export default function ColorPickerPage({
   const isKo = params.locale === "ko";
   const dict = isKo ? koDict : enDict;
   const t = dict.colorPicker;
+  const blueRatio = getContrast(DEFAULT_FOREGROUND, DEFAULT_BACKGROUND)!.ratio.toFixed(2);
+  const darkRatio = getContrast("#1e293b", DEFAULT_BACKGROUND)!.ratio.toFixed(2);
   const L = (koText: string, enText: string) => (isKo ? koText : enText);
 
   const faqs: { q: string; a: string }[] = [
@@ -36,8 +39,8 @@ export default function ColorPickerPage({
     {
       q: L("접근성 대비율은 어떻게 확인하나요?", "How do I check accessibility contrast ratio?"),
       a: L(
-        "WCAG 2.1 기준 일반 텍스트는 전경-배경 대비율 4.5:1 이상, 큰 텍스트(18pt 이상)는 3:1 이상이어야 합니다. 이 도구에서 두 색상을 입력하면 대비율과 등급(AAA/AA/ Fail)을 자동 계산해 줍니다. 웹사이트·앱 디자인 시 반드시 확인하세요.",
-        "WCAG 2.1 requires ≥4.5:1 for normal text, ≥3:1 for large text (18pt+). Enter two colors here to auto-compute the ratio and grade (AAA/AA/Fail). Always verify for web/app design.",
+        "WCAG 2.2 기준 일반 텍스트는 전경-배경 대비율 4.5:1 이상, 큰 텍스트(18pt 이상 또는 14pt 이상의 굵은 글자)는 3:1 이상이어야 합니다. 이 도구에서 두 색상을 입력하면 대비율과 등급(AAA/AA/ Fail)을 자동 계산해 줍니다. 웹사이트·앱 디자인 시 반드시 확인하세요.",
+        "WCAG 2.2 requires ≥4.5:1 for normal text, ≥3:1 for large text (18 pt or 14 pt bold and above). Enter two colors here to auto-compute the ratio and grade (AAA/AA/Fail). Always verify for web/app design.",
       ),
     },
     {
@@ -108,8 +111,8 @@ export default function ColorPickerPage({
           <p className="font-semibold text-foreground mb-2">{L("예시 1 — 브랜드 메인 컬러", "Example 1 — Brand primary color")}</p>
           <p>
             {L(
-              "HEX #3b82f6 (파란색) → RGB(59, 130, 246) → HSL(217, 91%, 60%). 흰색(#ffffff) 배경 대비율 = 4.63:1 → AA 등급(일반 텍스트 4.5:1 기준 충족). 이 색상을 버튼·링크 메인 컬러로 사용할 수 있습니다.",
-              "HEX #3b82f6 → RGB(59,130,246) → HSL(217,91%,60%). Against white (#ffffff): contrast 4.63:1 → AA grade. Suitable as button/link primary color.",
+              `HEX #3b82f6 → RGB(59, 130, 246) → HSL(217, 91%, 60%). 흰색(#ffffff) 배경에서 ${blueRatio}:1로 일반 텍스트 AA(4.5:1)에 미달하고, 큰 텍스트 AA(3:1)는 충족합니다.`,
+              `HEX #3b82f6 → RGB(59, 130, 246) → HSL(217, 91%, 60%). Against white (#ffffff), ${blueRatio}:1 fails AA for normal text (4.5:1) and passes AA for large text (3:1).`,
             )}
           </p>
         </div>
@@ -117,18 +120,20 @@ export default function ColorPickerPage({
           <p className="font-semibold text-foreground mb-2">{L("예시 2 — 어두운 테마 배경색", "Example 2 — Dark theme background")}</p>
           <p>
             {L(
-              "HEX #1e293b (남색) → RGB(30, 41, 59) → HSL(215, 32%, 17%). 흰색 텍스트(#ffffff)와 대비율 = 12.7:1 → AAA 등급. 어두운 배경에 밝은 텍스트를 쓸 때 이 대비율을 확보하면 접근성이 보장됩니다.",
-              "HEX #1e293b → RGB(30,41,59) → HSL(215,32%,17%). Against white: 12.7:1 → AAA. Secure this contrast for dark-theme readability.",
+              `남색(#1e293b) 배경과 흰색 텍스트(#ffffff)의 대비율은 ${darkRatio}:1로 일반 텍스트 AAA를 충족합니다. 대비 외의 접근성 요건은 별도로 확인하세요.`,
+              `White text (#ffffff) on navy (#1e293b) has a contrast ratio of ${darkRatio}:1 and passes AAA for normal text. Contrast is only one part of accessibility.`,
             )}
           </p>
         </div>
       </div>
     ),
-    calculationFormula: `
-      <div className="space-y-4">
-        <p className="text-sm text-muted-foreground">${t.formula.hexToRgbDesc}</p>
+    calculationFormula: (
+      <div className="space-y-3 text-sm text-muted-foreground">
+        <p>{t.formula.hexToRgbDesc}</p>
+        <p>{L("대비율 = (밝은 색의 상대 휘도 + 0.05) ÷ (어두운 색의 상대 휘도 + 0.05). 판정은 반올림 전 수치로 하고, 화면에만 소수점 네 자리까지 표시합니다. 투명도·그라데이션·배경 이미지는 계산하지 않습니다.", "Contrast = (lighter relative luminance + 0.05) ÷ (darker relative luminance + 0.05). Pass/fail uses the unrounded value. Only the display is rounded to four decimals. This tool does not account for transparency, gradients or background images.")}</p>
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum" className="text-primary underline">{L("출처: W3C WCAG 2.2, 1.4.3 최소 대비", "Source: W3C WCAG 2.2, 1.4.3 Contrast (Minimum)")}</a>
       </div>
-    `,
+    ),
     usefulTips: `
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground">${t.tips.heading}</p>

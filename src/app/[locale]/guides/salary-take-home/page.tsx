@@ -36,8 +36,8 @@ export default function Page({ params }: { params: { locale: string } }) {
     {
       q: L("4대보험 중 본인이 내는 비율은 얼마인가요?", "What share of the four insurances do I pay?"),
       a: L(
-        "국민연금 약 4.5%, 건강보험 약 3.545%, 장기요양보험(건강보험료의 약 12.95%), 고용보험 약 0.9%를 본인이 부담합니다(요율은 연도별로 미세 조정됨). 나머지 절반은 회사가 부담합니다.",
-        "Roughly 4.5% national pension, 3.545% health insurance, long-term care at about 12.95% of the health premium, and 0.9% employment insurance — the employer matches about half (rates adjust slightly each year).",
+        "국민연금 약 4.5%, 건강보험 약 3.545%, 장기요양보험(건강보험료의 2026년 건강보험료의 13.14%), 고용보험 약 0.9%를 본인이 부담합니다(요율은 연도별로 미세 조정됨). 나머지 절반은 회사가 부담합니다.",
+        "Roughly 4.5% national pension, 3.545% health insurance, long-term care at 13.14% of the health premium for 2026, and 0.9% employment insurance — the employer matches about half (rates adjust slightly each year).",
       ),
     },
     {
@@ -75,25 +75,16 @@ export default function Page({ params }: { params: { locale: string } }) {
           </p>
           <p>
             {L("직접 계산해 보세요: ", "Try it yourself: ")}
-            {isKo ? (
-              <>
-                <Link href={`${base}/salary-calculator`} className="text-primary underline">
-                  {L("연봉 실수령액 계산기", "Take-Home Pay Calculator")}
-                </Link>
-                {L(" · ", " · ")}
-              </>
-            ) : null}
             <Link href={`${base}/salary`} className="text-primary underline">
-              {L("월급·연봉 변환 계산기", "Monthly–Yearly Salary Converter")}
-            </Link>
-            .
+              {L("한국 연봉 실수령액 계산기 (2026년 기준)", "South Korea Take-Home Pay Calculator (2026 assumptions)")}
+            </Link>.
           </p>
         </ProseSection>
 
         <ProseSection title={L("4대보험 공제 구조", "How the four insurances work")}>
           <ul className="list-disc pl-5 space-y-2">
-            <li>{L("국민연금: 월급의 약 4.5%를 본인이, 같은 금액을 회사가 부담합니다. 상·하한액이 있어 초고소득자는 정액에 수렴합니다.", "National pension: you pay about 4.5% of monthly wage, matched by the employer. Caps mean very high earners converge to a flat amount.")}</li>
-            <li>{L("건강보험·장기요양: 건강보험료율에 장기요양보험료(약 12.95%)가 얹힙니다. 피부양자가 있으면 본인 보험료에는 영향이 없습니다.", "Health + long-term care: the long-term-care premium (about 12.95% of the health premium) is added on top. Dependents do not change your own premium.")}</li>
+            <li>{L("국민연금: 2026년 근로자 부담률은 기준소득월액의 4.75%이며, 회사도 같은 비율을 부담합니다. 상·하한액이 있어 초고소득자는 정액에 수렴합니다.", "National pension: for 2026, employees and employers each pay 4.75% of standard monthly income. Caps mean very high earners converge to a flat amount.")}</li>
+            <li>{L("건강보험·장기요양: 건강보험료율에 장기요양보험료(2026년 건강보험료의 13.14%)가 얹힙니다. 피부양자가 있으면 본인 보험료에는 영향이 없습니다.", "Health + long-term care: the long-term-care premium (13.14% of the health premium for 2026) is added on top. Dependents do not change your own premium.")}</li>
             <li>{L("고용보험: 본인 약 0.9%. 실업급여·육아휴직급여의 재원이 되므로 체감 혜택이 큰 보험입니다.", "Employment insurance: about 0.9% from you. It funds unemployment and parental-leave benefits, so the perceived return is high.")}</li>
           </ul>
         </ProseSection>
@@ -113,7 +104,7 @@ export default function Page({ params }: { params: { locale: string } }) {
               </Link>
             ) : (
               <Link href={`${base}/salary`} className="text-primary underline">
-                {L("월급·연봉 변환 계산기", "Monthly–Yearly Salary Converter")}
+                {L("한국 연봉 실수령액 계산기", "South Korea Take-Home Pay Calculator")}
               </Link>
             )}
             .
@@ -138,7 +129,7 @@ export default function Page({ params }: { params: { locale: string } }) {
               </>
             ) : (
               <>
-                <Link href={`${base}/salary`} className="text-primary underline">Monthly–Yearly Salary Converter</Link>
+                <Link href={`${base}/salary`} className="text-primary underline">South Korea Take-Home Pay Calculator</Link>
                 {L(" · ", " · ")}
                 <Link href={`${base}/weekly-holiday-allowance`} className="text-primary underline">Weekly Holiday Allowance Calculator</Link>
               </>

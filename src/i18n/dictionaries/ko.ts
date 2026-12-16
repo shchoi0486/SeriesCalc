@@ -19,7 +19,6 @@ export const ko: Dictionary = {
     unitSystemMetric: '미터법 (SI)',
     unitSystemImperial: '야드·파운드 (Imperial)',
     categories: '카테고리',
-    preparing: '준비중',
     moreTopics: '더 많은 토픽',
     basicUnits: '기본 단위',
     engineeringUnits: '공학 단위',

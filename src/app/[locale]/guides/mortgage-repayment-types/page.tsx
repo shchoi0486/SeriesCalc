@@ -176,6 +176,11 @@ export default function Page({ params }: { params: { locale: string } }) {
         <ProseSection title={L("계산기로 직접 확인하기", "Check with our calculators")}>
           <ul className="list-disc pl-5 space-y-2">
             <li>
+              <Link href={`${base}/loan-interest`} className="text-primary underline">
+                {L("대출 이자 계산기: 세 가지 상환 방식 비교", "Loan Interest Calculator: compare three repayment methods")}
+              </Link>
+            </li>
+            <li>
               <Link href={`${base}/principal-and-interest-equal-repayment`} className="text-primary underline">
                 {L("원리금 균등상환 계산기", "Equal Payment Calculator")}
               </Link>

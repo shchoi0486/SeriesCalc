@@ -833,7 +833,13 @@ export default function NPSHCalculator({ dict }: { dict?: any }) {
                   </p>
                   <p className={`text-sm ${result.safetyStatus === 'Safe' ? 'text-green-600 dark:text-green-400' : 
                     result.safetyStatus === 'Caution' ? 'text-yellow-600 dark:text-yellow-400' : 'text-red-600 dark:text-red-400'}`}>
-                    {result.safetyStatus === 'Safe' ? (dict?.results?.safe || "Safe") : result.safetyStatus === 'Caution' ? (dict?.results?.caution || "Caution") : (dict?.results?.danger || "Danger")}
+                    {!(Number(npshr) > 0)
+                      ? (isKo ? "제작사 NPSHr을 입력해 여유를 확인하세요." : "Enter the manufacturer’s NPSHr to check the margin.")
+                      : result.safetyStatus === 'Safe'
+                        ? (isKo ? "예비 기준 충족" : "Screening threshold met")
+                        : result.safetyStatus === 'Caution'
+                          ? (isKo ? "예비 기준보다 여유 부족" : "Below screening margin")
+                          : (isKo ? "가용 수두가 필요 수두보다 낮음" : "Available head below required head")}
                   </p>
                 </div>
                 

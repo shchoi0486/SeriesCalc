@@ -1,3 +1,4 @@
+import MethodNotes from "@/components/calculators/MethodNotes";
 
 import type { Metadata } from "next";
 import { BlockMath } from "react-katex";
@@ -42,8 +43,8 @@ export default function NpshPage({
           <h4 className="font-bold text-base mb-2">{L('이 계산기가 구하는 것', 'What this calculator finds')}</h4>
           <p>
             {L(
-              '시스템이 제공하는 NPSHa(가용 순흡입수두, Available)를 계산하고, 펌프 데이터시트의 NPSHr(필요 순흡입수두, Required)과 비교하여 캐비테이션 안전 여부를 평가합니다. 탱크 위치(펌프 위/아래), 개방/밀폐 탱크, 유체 종류, 온도, 거리, 마찰 손실을 모두 반영합니다.',
-              'It computes NPSHa (Net Positive Suction Head Available) provided by the system and compares it with the pump datasheet value NPSHr (Required) to judge cavitation safety. It accounts for tank position (above/below pump), open/closed tank, fluid, temperature, suction distance and friction loss.',
+              '시스템이 제공하는 NPSHa(가용 순흡입수두, Available)를 계산하고, 펌프 데이터시트의 NPSHr(필요 순흡입수두, Required)과 비교해 흡입 여유를 1차로 확인합니다. 탱크 위치(펌프 위/아래), 개방/밀폐 탱크, 유체 종류, 온도, 거리, 마찰 손실을 모두 반영합니다.',
+              'It computes NPSHa (Net Positive Suction Head Available) provided by the system and compares it with the pump datasheet value NPSHr (Required) as a first check on suction margin. It accounts for tank position (above/below pump), open/closed tank, fluid, temperature, suction distance and friction loss.',
             )}
           </p>
         </div>
@@ -70,7 +71,7 @@ export default function NpshPage({
             )}
           </p>
           <div className="p-4 bg-muted rounded-lg flex flex-col items-center space-y-2">
-            <BlockMath math="\text{NPSHa} = \frac{P_{surf} - P_{vap}}{\rho \cdot g} \pm Z - H_l" />
+            <BlockMath math="\text{NPSHa} = \frac{P_{surf} - P_{vap}}{\rho \cdot g} + Z - H_l" />
             <p className="font-mono text-sm text-muted-foreground">Z: + above pump, − below pump</p>
           </div>
         </div>
@@ -88,7 +89,7 @@ export default function NpshPage({
             <li>{L('표면 압력이 높을수록, 증기압이 낮을수록(온도가 낮을수록) NPSHa는 커집니다.', 'Higher surface pressure and lower vapor pressure (lower temperature) increase NPSHa.')}</li>
             <li>{L('액면이 펌프보다 위에 있으면 +Z로 더해지고, 아래 있으면 −Z로 빼져 NPSHa가 줄어듭니다.', 'A liquid level above the pump adds +Z; below the pump subtracts −Z and reduces NPSHa.')}</li>
             <li>{L('흡입 배관이 길수록, 굴곡·밸브가 많을수록 H_l이 커져 NPSHa가 감소합니다.', 'Longer suction piping and more bends/valves raise H_l and lower NPSHa.')}</li>
-            <li>{L('안전 판정: NPSHa ≥ NPSHr(권장 1.3배 이상)이면 캐비테이션 안전.', 'Safety rule: NPSHa ≥ NPSHr (ideally ≥ 1.3×) means cavitation-safe.')}</li>
+            <li>{L('이 도구의 1.3배 기준은 예비 비교용입니다. 실제 필요 여유는 제작사와 운전 조건에 따라 달라집니다.', 'This tool uses 1.3× as a screening threshold. The required margin depends on the pump and operating conditions.')}</li>
           </ul>
         </div>
         <div>
@@ -104,6 +105,18 @@ export default function NpshPage({
     ),
     usefulTips: (
       <div className="space-y-4 leading-relaxed">
+        <MethodNotes title={L("액면이 낮아질 때 NPSH 여유 비교", "Compare NPSH margin as the liquid level falls")}
+          sourcesTitle={L("출처", "Source")}
+          sources={[{ href: "https://www.energy.gov/sites/default/files/2014/05/f16/pump.pdf", label: L("미국 에너지부, 펌프 시스템 성능 개선 자료집 2판 (2006년 5월), NPSH 항목", "U.S. Department of Energy: Improving Pumping System Performance, 2nd ed. (May 2006), Net Positive Suction Head") }]}
+          guide={{ href: `/${params.locale}/guides/npsh-cavitation`, label: L("NPSH·캐비테이션 가이드", "NPSH and cavitation guide") }}>
+          <p>{L("재현하려면 SI 단위에서 개방 탱크, 20°C 물, 대기압 101.3 kPa, 증기압 2.34 kPa, 밀도 998 kg/m³, 흡입 손실 1.5 m, NPSHr 6.5 m를 넣습니다. kPa 대신 Pa를 쓰면 각각 101,300 Pa와 2,340 Pa입니다. 압력차를 수두로 바꾸면 약 10.11 m입니다.", "To reproduce in SI units, enter an open tank, water at 20°C, 101.3 kPa ambient pressure, 2.34 kPa vapor pressure, 998 kg/m³ density, 1.5 m suction loss and 6.5 m NPSHr. In Pa, enter 101,300 Pa and 2,340 Pa. The pressure difference gives about 10.11 m of head.")}</p>
+          <ul className="list-disc pl-5 space-y-1 tabular-nums">
+            <li>{L("액면이 펌프보다 2 m 위: 10.11 + 2.00 − 1.50 ≈ 10.61 m, NPSHr 대비 약 1.63배.", "Liquid level 2 m above the pump: 10.11 + 2.00 − 1.50 ≈ 10.61 m, about 1.63× NPSHr.")}</li>
+            <li>{L("액면이 펌프보다 2 m 아래: 10.11 − 2.00 − 1.50 ≈ 6.61 m, 약 1.02배. 이 도구의 예비 기준 1.3배보다 낮습니다.", "Liquid level 2 m below: 10.11 − 2.00 − 1.50 ≈ 6.61 m, about 1.02×. This is below the tool's 1.3× screening threshold.")}</li>
+            <li>{L("같은 낮은 액면에서 대기압을 85 kPa로 낮추면 약 4.94 m로, NPSHr 6.5 m보다 작습니다.", "Keep the low liquid level and drop ambient pressure to 85 kPa: NPSHa falls to about 4.94 m, below the 6.5 m NPSHr.")}</li>
+          </ul>
+          <p>{L("한계: 세 예 모두 동일 유량에서 정상 상태를 가정합니다. 밀폐 탱크의 입력은 현지 대기압에 더하는 게이지압이며, 증기압은 절대압입니다. 1.3배는 캐비테이션 방지 보장이 아닙니다. 최소 액면·최대 온도·유량별 손실을 검토하고 제작사 곡선과 권장 여유를 확인하세요.", "Limits: these scenarios assume steady flow and hold the flow rate constant. For a closed tank, enter gauge pressure relative to local atmosphere; enter vapor pressure as absolute. A 1.3× ratio does not guarantee cavitation-free operation. Check the minimum liquid level, maximum temperature, flow-dependent losses and manufacturer margin guidance.")}</p>
+        </MethodNotes>
         <div>
           <h4 className="font-bold text-base mb-2">{L('실무 팁', 'Practical tips')}</h4>
           <ul className="list-disc pl-5 space-y-1 text-sm">
@@ -115,7 +128,7 @@ export default function NpshPage({
         <div>
           <h4 className="font-bold text-base mb-2">{L('한계와 주의사항', 'Limitations & cautions')}</h4>
           <ul className="list-disc pl-5 space-y-1 text-sm">
-            <li>{L('NPSHr은 펌프 회전수·유량에 따라 변하므로, 운전점(최대 유량) 데이터시트 값을 사용해야 합니다.', 'NPSHr varies with pump speed and flow, so use the value at the operating (maximum-flow) point.')}</li>
+            <li>{L('NPSHr은 펌프 회전수·유량에 따라 변하므로, 검토하는 유량과 회전수에 해당하는 제작사 곡선 값을 사용하세요.', 'NPSHr varies with pump speed and flow, so use the manufacturer curve at the flow and speed being evaluated.')}</li>
             <li>{L('이 계산은 정상 상태 정상 흐름을 가정합니다. 기동·정지 시 과도 압력 변동은 고려하지 않습니다.', 'This calculation assumes steady-state, uniform flow; transient pressure swings at start-up/shut-down are not included.')}</li>
             <li>{L('증기압은 Antoine 식으로 추정되며 유체별 유효 온도 범위를 벗어나면 오차가 큽니다.', 'Vapor pressure is estimated from the Antoine equation; outside each fluid\'s valid temperature range the error grows.')}</li>
           </ul>

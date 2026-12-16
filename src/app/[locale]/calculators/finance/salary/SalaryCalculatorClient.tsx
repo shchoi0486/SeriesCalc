@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 interface InfoSection {
   calculatorDescription: React.ReactNode;
   calculationFormula: React.ReactNode;
+  workedExamples?: React.ReactNode;
   containerSpecifications?: React.ReactNode;
   usefulTips: React.ReactNode;
 }
@@ -140,11 +141,11 @@ export default function SalaryCalculatorClient({ infoSection }: SalaryCalculator
   const inputSection = (
     <div className="space-y-4">
       <div>
-        <Label htmlFor="annualSalary">{isKo ? '연봉 (세전)' : 'Annual Salary (Gross)'}</Label>
+        <Label htmlFor="annualSalary">{isKo ? '연봉 (세전)' : 'Annual Salary (Gross, KRW)'}</Label>
         <Input id="annualSalary" value={annualSalary} onChange={e => setAnnualSalary(formatNumber(e.target.value))} className="text-right" />
       </div>
       <div>
-        <Label htmlFor="nonTaxableAmount">{isKo ? '연간 비과세액 (식대, 차량유지비 등)' : 'Annual Non-taxable Amount (meal, vehicle, etc.)'}</Label>
+        <Label htmlFor="nonTaxableAmount">{isKo ? '연간 비과세액 (식대, 차량유지비 등)' : 'Annual Non-taxable Amount (KRW)'}</Label>
         <Input id="nonTaxableAmount" value={nonTaxableAmount} onChange={e => setNonTaxableAmount(formatNumber(e.target.value))} className="text-right" />
       </div>
       <div>

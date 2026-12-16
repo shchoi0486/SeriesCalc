@@ -36,6 +36,7 @@ interface ResultData {
 interface InfoSection {
   calculatorDescription: React.ReactNode;
   calculationFormula: React.ReactNode;
+  workedExamples?: React.ReactNode;
   containerSpecifications?: React.ReactNode;
   usefulTips: React.ReactNode;
 }

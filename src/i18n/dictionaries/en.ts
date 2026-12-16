@@ -17,7 +17,6 @@
     unitSystemMetric: 'Metric (SI)',
     unitSystemImperial: 'Imperial (US)',
     categories: 'Categories',
-    preparing: 'Coming Soon',
     moreTopics: 'More Topics',
     basicUnits: 'Basic Units',
     engineeringUnits: 'Engineering Units',
