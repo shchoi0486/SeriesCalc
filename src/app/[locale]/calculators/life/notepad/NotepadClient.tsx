@@ -21,7 +21,7 @@ interface NotepadProps {
 }
 
 const Notepad = ({ infoSection }: NotepadProps) => {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   const t = dict.notepad;
   const [content, setContent] = useState('');
   const [savedAt, setSavedAt] = useState<string | null>(null);
@@ -38,7 +38,9 @@ const Notepad = ({ infoSection }: NotepadProps) => {
   const saveToStorage = useCallback(() => {
     localStorage.setItem(STORAGE_KEY, content);
     setIsSaved(true);
-    setSavedAt(new Date().toLocaleTimeString('ko-KR'));
+    setSavedAt(new Date().toLocaleTimeString(
+      locale === 'ja' ? 'ja-JP' : locale === 'es' ? 'es-ES' : locale === 'ko' ? 'ko-KR' : 'en-US'
+    ));
   }, [content]);
 
   useEffect(() => {
