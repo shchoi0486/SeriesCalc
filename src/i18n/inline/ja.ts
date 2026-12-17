@@ -2,12 +2,15 @@
 // 페이지 JSX 안에 직접 박힌 문구를 영어 원문 키로 찾는다(없으면 영어 폴백).
 const jaInline: Record<string, Record<string, string>> = {
   'compound-interest': {
+    'Monthly compound savings calculation complete.': '複利の計算が完了しました。',
     ' KRW': ' 円',
   },
   'deposit-interest': {
     ' KRW': ' 円',
   },
   'loan-interest': {
+    'Calculation complete.': '計算が完了しました。',
+    'Please check your input values.': '入力値を確認してください。',
     'Repayment type': '返済方式',
     'First month': '初回',
     'Last month': '最終回',

@@ -14,6 +14,7 @@ import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { formatNumber } from '@/utils/formatNumber';
 import { useI18n } from '@/i18n/I18nProvider';
+import { localizeText } from '@/i18n/inline';
 
 interface RepaymentDetail {
   month: number;
@@ -46,7 +47,7 @@ interface LoanInterestCalculatorProps {
 }
 
 const LoanInterestCalculator = ({ infoSection }: LoanInterestCalculatorProps) => {
-  const { dict, formatCurrency, currency } = useI18n();
+  const { dict, formatCurrency, currency, locale } = useI18n();
   const t = dict.loanInterest;
 
   const [loanAmount, setLoanAmount] = useState<number>(100000000);
@@ -154,9 +155,9 @@ const LoanInterestCalculator = ({ infoSection }: LoanInterestCalculatorProps) =>
   const handleCalculate = () => {
     if (calculationResults) {
       setResults(calculationResults);
-      toast.success('Calculation complete.');
+      toast.success(localizeText(locale, 'loan-interest', 'Calculation complete.'));
     } else {
-      toast.error('Please check your input values.');
+      toast.error(localizeText(locale, 'loan-interest', 'Please check your input values.'));
     }
   };
 

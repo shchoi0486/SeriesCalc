@@ -31,5 +31,14 @@ export function makeL(locale: string, id: string) {
   };
 }
 
+/**
+ * 삼항식 없이 코드에 직접 박힌 영어 문장(토스트·알림 등)용.
+ * ja·es 는 번역을 찾아 쓰고, 그 밖의 언어는 원문을 그대로 돌려준다.
+ */
+export function localizeText(locale: string, id: string, en: string): string {
+  if (locale !== 'ja' && locale !== 'es') return en;
+  return maps[locale]?.[id]?.[en] ?? en;
+}
+
 /** 파일에 정의된 기존 L(ko, en) 헬퍼를 그대로 쓰고 싶을 때(문서화 목적). */
 export type LocalizeFn = (ko: string, en: string) => string;

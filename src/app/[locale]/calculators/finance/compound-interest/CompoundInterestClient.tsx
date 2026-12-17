@@ -22,7 +22,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout'
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
-import { makeL } from '@/i18n/inline';
+import { makeL, localizeText } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -118,7 +118,7 @@ const MonthlyCompoundSavingsCalculator = ({ infoSection }: MonthlyCompoundSaving
       if (error) {
         toast.error(error);
       } else if (!error) {
-        toast.success('Monthly compound savings calculation complete.');
+        toast.success(localizeText(locale, 'compound-interest', 'Monthly compound savings calculation complete.'));
       }
     }
   }, [hasCalculated, futureValue, error]);

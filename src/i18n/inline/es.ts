@@ -2,12 +2,15 @@
 // Textos escritos directamente en el JSX de cada página, indexados por el original en inglés.
 const esInline: Record<string, Record<string, string>> = {
   'compound-interest': {
+    'Monthly compound savings calculation complete.': 'Cálculo de interés compuesto completado.',
     ' KRW': ' €',
   },
   'deposit-interest': {
     ' KRW': ' €',
   },
   'loan-interest': {
+    'Calculation complete.': 'Cálculo completado.',
+    'Please check your input values.': 'Revisa los valores introducidos.',
     'Repayment type': 'Sistema de amortización',
     'First month': 'Primera cuota',
     'Last month': 'Última cuota',
