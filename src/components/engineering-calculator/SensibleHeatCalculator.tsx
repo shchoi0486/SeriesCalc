@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -256,7 +257,7 @@ export default function SensibleHeatCalculator() {
                   aria-label={playing ? 'Pause animation' : 'Play animation'}
                   className="text-xs px-2 py-1 rounded border border-gray-300 dark:border-gray-600 text-muted-foreground hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
-                  {playing ? '⏸ ' + (locale === 'ko' ? '일시정지' : 'Pause') : '▶ ' + (locale === 'ko' ? '재생' : 'Play')}
+                  {playing ? '⏸ ' + uiText(locale, 'Pause') : '▶ ' + uiText(locale, 'Play')}
                 </button>
               )}
             </div>

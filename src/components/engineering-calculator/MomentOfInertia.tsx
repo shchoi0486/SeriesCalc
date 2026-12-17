@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -316,7 +317,7 @@ const MomentOfInertia = () => {
               onClick={handleCalculate}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2"
             >
-              {locale === 'ko' ? '계산하기' : 'Calculate'}
+              {uiText(locale, 'Calculate')}
             </button>
           </CardContent>
         </Card>

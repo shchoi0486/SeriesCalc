@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./MeetingNotesClient";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
@@ -20,11 +22,9 @@ function MeetingNotesPage({
   params,
 }: {
   params: { locale: string };
-}) {
-  const isKo = params.locale === "ko";
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+}) {  const L = makeL(params.locale, 'meeting-notes');
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'meeting-notes') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground leading-relaxed">

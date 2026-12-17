@@ -5,6 +5,8 @@ import CalculatorClient from "./HeatTransferClient";
 import { BlockMath } from "react-katex";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -26,14 +28,14 @@ function HeatTransferPage({
   const d = getDictionary(params.locale);
   const unitSystem: string = "metric";
   const imperial = unitSystem === "imperial";
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(params.locale, 'heat-transfer');
   const qUnit = imperial ? 'BTU/hr' : 'W';
   const kUnit = imperial ? 'BTU/(hr·ft·°F)' : 'W/(m·K)';
   const aUnit = imperial ? 'ft²' : 'm²';
   const dUnit = imperial ? 'in' : 'm';
   const tUnit = imperial ? '°F' : '°C';
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'heat-transfer') ?? {
     calculatorDescription: (
       <div className="space-y-4 leading-relaxed">
         <p>

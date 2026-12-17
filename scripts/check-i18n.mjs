@@ -38,12 +38,12 @@ const SHELL_COMMON = new Set(['searchPlaceholder', 'language', 'selectLanguage',
 // 1차 배치 + 2차 배치 파일을 합쳐서 본다(배치는 파일만 나뉘고 형식은 같다).
 const readAll = (...paths) => paths.filter((p) => fs.existsSync(path.join(root, p))).map(read).join('\n');
 
-const jaSections = readAll('src/i18n/dictionaries/ja.calculators.ts', 'src/i18n/dictionaries/ja.calculators.batch2.ts');
-const esSections = readAll('src/i18n/dictionaries/es.calculators.ts', 'src/i18n/dictionaries/es.calculators.batch2.ts');
-const jaInline = readAll('src/i18n/inline/ja.ts', 'src/i18n/inline/ja.batch2.ts');
-const esInline = readAll('src/i18n/inline/es.ts', 'src/i18n/inline/es.batch2.ts');
+const jaSections = readAll('src/i18n/dictionaries/ja.calculators.ts', 'src/i18n/dictionaries/ja.calculators.batch2.ts', 'src/i18n/dictionaries/ja.calculators.batch3.ts');
+const esSections = readAll('src/i18n/dictionaries/es.calculators.ts', 'src/i18n/dictionaries/es.calculators.batch2.ts', 'src/i18n/dictionaries/es.calculators.batch3.ts');
+const jaInline = readAll('src/i18n/inline/ja.ts', 'src/i18n/inline/ja.batch2.ts', 'src/i18n/inline/ja.batch3.ts');
+const esInline = readAll('src/i18n/inline/es.ts', 'src/i18n/inline/es.batch2.ts', 'src/i18n/inline/es.batch3.ts');
 
-const hasSection = (src, key) => new RegExp(`^  ${key}: \\{`, 'm').test(src);
+const hasSection = (src, key) => new RegExp(`\\n\\s*${key}: \\{`, 'm').test(src);
 const hasInline = (src, en) => {
   const escaped = en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(['"\`])${escaped}\\1\\s*:`, 'm').test(src) || new RegExp(`^\\s*${escaped}\\s*:`, 'm').test(src);

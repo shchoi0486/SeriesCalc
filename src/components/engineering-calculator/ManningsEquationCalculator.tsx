@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -181,7 +182,7 @@ const ManningsEquationCalculator = () => {
               </div>
             </div>
 
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -189,7 +190,7 @@ const ManningsEquationCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
 
               <div className="grid gap-3">
                 <div className="bg-white dark:bg-gray-800 p-3 rounded-lg border border-primary/20 shadow-sm flex justify-between items-center">
@@ -239,15 +240,15 @@ const ManningsEquationCalculator = () => {
 
                   {/* Wetted Perimeter Highlight */}
                   <path d="M 80 80 L 100 130 L 300 130 L 320 80" fill="none" stroke="#ef4444" strokeWidth="4" />
-                  <text x="200" y="145" fill="#ef4444" fontSize="12" textAnchor="middle" fontWeight="bold">Wetted Perimeter (P)</text>
+                  <text x="200" y="145" fill="#ef4444" fontSize="12" textAnchor="middle" fontWeight="bold">{uiText(locale, 'Wetted Perimeter (P)')}</text>
 
                   {/* Area Label */}
-                  <text x="200" y="110" fill="#1e3a8a" fontSize="16" textAnchor="middle" fontWeight="bold">Area (A)</text>
+                  <text x="200" y="110" fill="#1e3a8a" fontSize="16" textAnchor="middle" fontWeight="bold">{uiText(locale, 'Area (A)')}</text>
 
                   {/* Flow arrow */}
                   <circle cx="200" cy="105" r="15" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.5" />
                   <circle cx="200" cy="105" r="3" fill="#ffffff" />
-                  <text x="225" y="110" fill="#ffffff" fontSize="12" opacity="0.8">Flow (V)</text>
+                  <text x="225" y="110" fill="#ffffff" fontSize="12" opacity="0.8">{uiText(locale, 'Flow (V)')}</text>
                 </svg>
               </div>
             </CardContent>

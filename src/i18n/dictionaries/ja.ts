@@ -2,6 +2,7 @@ import { en, type Dictionary } from './en';
 import { deepMerge } from './merge';
 import { jaCalculatorSections } from './ja.calculators';
 import { jaCalculatorSectionsBatch2 } from './ja.calculators.batch2';
+import { jaCalculatorSectionsBatch3 } from './ja.calculators.batch3';
 
 /**
  * 日本語 辞書（1차 롤아웃）
@@ -31,6 +32,15 @@ const overrides: Record<string, unknown> = {
     moreTopics: 'その他のテーマ',
     basicUnits: '基本単位',
     engineeringUnits: '工学単位',
+    // 計算機の入力・結果パネルで共通に使う見出し（各コンポーネントが参照する）
+    calcUi: {
+      inputs: '入力',
+      results: '計算結果',
+      calculate: '計算する',
+      reset: 'リセット',
+      details: '詳細',
+      note: 'メモ',
+    },
     unitCategories: {
       length: '長さ',
       area: '面積',
@@ -72,7 +82,7 @@ const overrides: Record<string, unknown> = {
     affiliate: 'アフィリエイト',
     contact: 'お問い合わせ',
     blog: 'ブログ',
-    copyright: 'All rights reserved.',
+    copyright: '無断転載を禁じます。',
   },
   categories: {
     searchPlaceholder: '計算機を検索…',
@@ -171,6 +181,12 @@ const overrides: Record<string, unknown> = {
   },
 };
 
-const jaSections = deepMerge(jaCalculatorSections, jaCalculatorSectionsBatch2) as Record<string, unknown>;
+const jaSections = deepMerge(
+  deepMerge(jaCalculatorSections, jaCalculatorSectionsBatch2),
+  jaCalculatorSectionsBatch3,
+) as Record<string, unknown>;
 
-export const ja: Dictionary = deepMerge(en, { ...overrides, ...jaSections }) as Dictionary;
+// 계산기 섹션(배치 1~3)을 먼저 얹고, 셸 공통 UI(overrides)를 마지막에 덮는다.
+// 순서를 뒤집으면 batch3 의 common 이 overrides.common 을 통째로 가려
+// 검색창·버튼 같은 공통 문구가 영어로 새어 나간다.
+export const ja: Dictionary = deepMerge(deepMerge(en, jaSections), overrides) as Dictionary;

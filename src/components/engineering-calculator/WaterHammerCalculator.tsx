@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -90,7 +91,7 @@ const WaterHammerCalculator = () => {
         <Card>
           <CardContent className="p-4 space-y-4">
             <div className="flex justify-between items-center mb-4 gap-3 flex-wrap border-b pb-2">
-              <h3 className="font-semibold text-lg shrink-0">Inputs</h3>
+              <h3 className="font-semibold text-lg shrink-0">{uiText(locale, 'Inputs')}</h3>
               <UnitSystemToggle className="shrink-0" />
             </div>
 
@@ -164,7 +165,7 @@ const WaterHammerCalculator = () => {
               </div>
             </div>
 
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -172,7 +173,7 @@ const WaterHammerCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
 
               <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-primary/20 shadow-sm flex flex-col items-center justify-center">
                 <span className="text-sm font-medium text-muted-foreground mb-2">
@@ -221,7 +222,7 @@ const WaterHammerCalculator = () => {
                   <rect x="320" y="60" width="10" height="80" fill="#ef4444" />
                   <path d="M 325 60 L 325 40" stroke="#ef4444" strokeWidth="4" />
                   <circle cx="325" cy="40" r="10" fill="#ef4444" />
-                  <text x="325" y="25" fill="#ef4444" fontSize="12" textAnchor="middle" fontWeight="bold">Valve</text>
+                  <text x="325" y="25" fill="#ef4444" fontSize="12" textAnchor="middle" fontWeight="bold">{uiText(locale, 'Valve')}</text>
 
                   {/* Shockwave representation */}
                   <path d="M 280 85 Q 260 100, 280 115" fill="none" stroke="#ef4444" strokeWidth="3" />
@@ -231,7 +232,7 @@ const WaterHammerCalculator = () => {
                   {/* Shockwave direction */}
                   <path d="M 280 140 L 220 140" stroke="#ef4444" strokeWidth="2" />
                   <polygon points="225,135 215,140 225,145" fill="#ef4444" />
-                  <text x="250" y="155" fill="#ef4444" fontSize="12" textAnchor="middle" fontWeight="bold">Wave (a)</text>
+                  <text x="250" y="155" fill="#ef4444" fontSize="12" textAnchor="middle" fontWeight="bold">{uiText(locale, 'Wave (a)')}</text>
 
                   {/* Pressure Surge Area */}
                   <rect x="220" y="82" width="100" height="36" fill="#ef4444" opacity="0.2" />

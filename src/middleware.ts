@@ -17,6 +17,52 @@ function detectLocale(req: NextRequest): string {
   return defaultLocale;
 }
 
+// 예전에 홍보·외부 링크로 퍼진 레거시 경로.
+// 지금은 /<locale>/<slug> 로 가면 404 가 나므로, 실제 페이지로 301 영구 이동시킨다.
+const LEGACY_PATHS: Record<string, string> = {
+  '/dti-dsr': '/guides/dti-dsr',
+  '/pump-selection': '/guides/pump-selection',
+  '/salary-take-home': '/guides/salary-take-home',
+  '/salary-take-home-table': '/guides/salary-take-home-table',
+  '/jeonse-vs-wolse': '/guides/jeonse-vs-wolse',
+  '/mortgage-repayment-types': '/guides/mortgage-repayment-types',
+  '/compound-interest-power': '/guides/compound-interest-power',
+  '/deposit-savings': '/guides/deposit-savings',
+  '/npsh-cavitation': '/guides/npsh-cavitation',
+  '/bmi-weight': '/guides/bmi-weight',
+  '/date-math': '/guides/date-math',
+  '/metric-imperial': '/guides/metric-imperial',
+  '/percentage-mastery': '/guides/percentage-mastery',
+  '/heat-insulation': '/guides/heat-insulation',
+  '/electrical-basics': '/guides/electrical-basics',
+  '/data-storage': '/guides/data-storage',
+  // 카테고리 없이 들어오던 계산기 주소
+  '/calculators/npsh': '/calculators/engineering/npsh',
+  '/calculators/tank': '/calculators/engineering/tank',
+  '/calculators/pump-power': '/calculators/engineering/pump-power',
+  '/calculators/bmi-calculator': '/calculators/life/bmi-calculator',
+  '/calculators/percentage-calculator': '/calculators/science/percentage-calculator',
+  '/calculators/unit-converter': '/calculators/conversion/unit-converter',
+};
+
+// 301 응답: 레거시 URL 은 영구 이동(검색엔진이 새 주소로 색인을 옮긴다).
+function permanentRedirect(req: NextRequest, pathname: string): NextResponse {
+  const url = req.nextUrl.clone();
+  url.pathname = pathname;
+  url.hash = '';
+  return NextResponse.redirect(url, 301);
+}
+
+// 레거시 경로의 착지 로케일: 사용자의 언어가 그 페이지를 지원하면 그 언어, 아니면 en.
+function legacyTarget(path: string, locale: string): string {
+  const target = LEGACY_PATHS[path];
+  if (!target) return '';
+  if (locale !== 'en' && locale !== 'ko') {
+    return isAvailable(target, locale as Locale) ? `/${locale}${target}` : `/en${target}`;
+  }
+  return `/${locale}${target}`;
+}
+
 // 307 응답: 언어 협상 결과가 CDN·브라우저 캐시에 섞이지 않도록 Vary/no-store 를 붙인다.
 function redirect(req: NextRequest, pathname: string, hash?: string): NextResponse {
   const url = req.nextUrl.clone();
@@ -44,6 +90,12 @@ export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const segments = pathname.split('/');
   const maybeLocale = segments[1];
+
+  // 레거시 경로 → 실제 페이지로 301
+  const legacy = LEGACY_PATHS[pathname];
+  if (legacy) {
+    return permanentRedirect(req, legacyTarget(pathname, detectLocale(req)));
+  }
 
   // 이미 로케일 접두사가 있으면 통과
   if (maybeLocale && isLocale(maybeLocale)) {

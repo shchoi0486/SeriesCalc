@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -65,7 +66,7 @@ const ApiGravityCalculator = () => {
         {/* Inputs */}
         <Card>
           <CardContent className="p-4 space-y-4">
-            <h3 className="font-semibold mb-4 text-lg border-b pb-2">Inputs</h3>
+            <h3 className="font-semibold mb-4 text-lg border-b pb-2">{uiText(locale, 'Inputs')}</h3>
             
             <div className="space-y-2">
               <Label>{t?.inputs?.inputType || 'Input Type'}</Label>
@@ -75,7 +76,7 @@ const ApiGravityCalculator = () => {
                 onChange={(e) => setInputType(e.target.value as 'api' | 'sg')}
               >
                 <option value="api">API Gravity (°API)</option>
-                <option value="sg">Specific Gravity (SG)</option>
+                <option value="sg">{uiText(locale, 'Specific Gravity (SG)')}</option>
               </select>
             </div>
 
@@ -95,7 +96,7 @@ const ApiGravityCalculator = () => {
               </div>
             )}
 
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -103,7 +104,7 @@ const ApiGravityCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
               
               <div className="grid gap-3">
                 <div className="grid grid-cols-2 gap-3">
@@ -178,9 +179,9 @@ const ApiGravityCalculator = () => {
                   <text x="215" y={sgResult > 0 ? (sgResult >= 1 ? 114 : 74) : 74} fill="#f97316" fontSize="12" fontWeight="bold">Oil (SG={sgResult.toFixed(2)})</text>
                   
                   {sgResult < 1 ? (
-                    <text x="70" y="74" fill="#f97316" fontSize="10" textAnchor="end">Floats on water</text>
+                    <text x="70" y="74" fill="#f97316" fontSize="10" textAnchor="end">{uiText(locale, 'Floats on water')}</text>
                   ) : (
-                    <text x="70" y="114" fill="#f97316" fontSize="10" textAnchor="end">Sinks in water</text>
+                    <text x="70" y="114" fill="#f97316" fontSize="10" textAnchor="end">{uiText(locale, 'Sinks in water')}</text>
                   )}
                 </svg>
               </div>

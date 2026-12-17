@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface AgendaItem {
   topic: string;
@@ -22,14 +23,14 @@ interface ActionItem {
 }
 
 function generateMeetingNotes(
-  isKo: boolean,
+  locale: string,
   title: string,
   date: string,
   attendees: string,
   agendaItems: AgendaItem[],
   actionItems: ActionItem[]
 ): string {
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'meeting-notes');
   const lines: string[] = [];
 
   lines.push(`# ${title || L('제목 없음', 'Untitled')}`);
@@ -90,8 +91,6 @@ interface MeetingNotesProps {
 const MeetingNotes = ({ infoSection }: MeetingNotesProps) => {
   const { dict, locale } = useI18n();
   const t = dict.meetingNotes;
-  const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
   const [title, setTitle] = useState('');
   const [date, setDate] = useState('');
   const [attendees, setAttendees] = useState('');
@@ -136,7 +135,7 @@ const MeetingNotes = ({ infoSection }: MeetingNotesProps) => {
   };
 
   const generate = () => {
-    setResult(generateMeetingNotes(isKo, title, date, attendees, agendaItems, actionItems));
+    setResult(generateMeetingNotes(locale, title, date, attendees, agendaItems, actionItems));
   };
 
   const copyToClipboard = () => {

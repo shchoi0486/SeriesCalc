@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useI18n } from '@/i18n/I18nProvider';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import { BlockMath } from "react-katex";
 
 import { toast } from 'sonner';
@@ -280,7 +281,7 @@ const infoSection = {
       description={t.description}
       inputSection={inputSection}
       resultSection={resultSection}
-      infoSection={infoSection}
+      infoSection={buildLocalizedInfo(locale, 'torque-calculator') ?? infoSection}
       variant="split"
     />
   );

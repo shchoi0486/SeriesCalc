@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -125,7 +126,7 @@ const BernoulliCalculator = () => {
         <Card>
           <CardContent className="p-4 space-y-4">
             <div className="flex justify-between items-center mb-4 gap-3 flex-wrap border-b pb-2">
-              <h3 className="font-semibold text-lg shrink-0">Inputs</h3>
+              <h3 className="font-semibold text-lg shrink-0">{uiText(locale, 'Inputs')}</h3>
               <UnitSystemToggle className="shrink-0" />
             </div>
 
@@ -153,7 +154,7 @@ const BernoulliCalculator = () => {
             </div>
 
             <div className="pt-4 pb-2 border-t">
-              <h4 className="font-medium text-blue-600 dark:text-blue-400">Point 1</h4>
+              <h4 className="font-medium text-blue-600 dark:text-blue-400">{uiText(locale, 'Point 1')}</h4>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -208,7 +209,7 @@ const BernoulliCalculator = () => {
             </div>
 
             <div className="pt-4 pb-2 border-t">
-              <h4 className="font-medium text-green-600 dark:text-green-400">Point 2</h4>
+              <h4 className="font-medium text-green-600 dark:text-green-400">{uiText(locale, 'Point 2')}</h4>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -246,7 +247,7 @@ const BernoulliCalculator = () => {
               </div>
             </div>
 
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -254,7 +255,7 @@ const BernoulliCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
 
               <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-primary/20 shadow-sm flex flex-col justify-center items-center">
                 <span className="text-sm font-medium text-muted-foreground mb-2">
@@ -281,7 +282,7 @@ const BernoulliCalculator = () => {
                     aria-label={playing ? 'Pause animation' : 'Play animation'}
                     className="text-xs px-2 py-1 rounded border border-gray-300 dark:border-gray-600 text-muted-foreground hover:bg-gray-100 dark:hover:bg-gray-800"
                   >
-                    {playing ? '⏸ ' + (locale === 'ko' ? '일시정지' : 'Pause') : '▶ ' + (locale === 'ko' ? '재생' : 'Play')}
+                    {playing ? '⏸ ' + uiText(locale, 'Pause') : '▶ ' + uiText(locale, 'Play')}
                   </button>
                 )}
               </div>
@@ -296,12 +297,12 @@ const BernoulliCalculator = () => {
 
                   {/* Point 1 */}
                   <circle cx="50" cy="50" r="6" fill="#2563eb" />
-                  <text x="50" y="30" fontSize="12" fill="#2563eb" textAnchor="middle">Point 1</text>
+                  <text x="50" y="30" fontSize="12" fill="#2563eb" textAnchor="middle">{uiText(locale, 'Point 1')}</text>
                   <text x="50" y="80" fontSize="10" fill="#64748b" textAnchor="middle">v₁: {v1}{velocityUnit}</text>
 
                   {/* Point 2 */}
                   <circle cx="350" cy="120" r="6" fill="#16a34a" />
-                  <text x="350" y="100" fontSize="12" fill="#16a34a" textAnchor="middle">Point 2</text>
+                  <text x="350" y="100" fontSize="12" fill="#16a34a" textAnchor="middle">{uiText(locale, 'Point 2')}</text>
                   <text x="350" y="150" fontSize="10" fill="#64748b" textAnchor="middle">v₂: {v2.toFixed(1)}{velocityUnit}</text>
 
                   {/* Elevation line */}

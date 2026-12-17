@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -106,7 +107,7 @@ const LMTDCalculator = () => {
         <Card>
           <CardContent className="p-4 space-y-4">
             <div className="flex justify-between items-center mb-4 border-b pb-2">
-              <h3 className="font-semibold text-lg">Inputs</h3>
+              <h3 className="font-semibold text-lg">{uiText(locale, 'Inputs')}</h3>
               <UnitSystemToggle className="shrink-0" />
             </div>
 
@@ -117,8 +118,8 @@ const LMTDCalculator = () => {
                 value={flowType}
                 onChange={(e) => setFlowType(e.target.value)}
               >
-                <option value="counter">{locale === 'ko' ? 'Counter Flow (대향류)' : 'Counter Flow'}</option>
-                <option value="parallel">{locale === 'ko' ? 'Parallel Flow (평행류)' : 'Parallel Flow'}</option>
+                <option value="counter">{uiText(locale, 'Counter Flow')}</option>
+                <option value="parallel">{uiText(locale, 'Parallel Flow')}</option>
               </select>
             </div>
 
@@ -191,11 +192,11 @@ const LMTDCalculator = () => {
 
             {(deltaT1 <= 0 || deltaT2 <= 0) && (
               <div className="text-xs text-red-500 bg-red-50 p-2 rounded border border-red-200">
-                Invalid temperature differences. Ensure Hot &gt; Cold at all points.
+                {uiText(locale, 'Invalid temperature differences. Ensure Hot > Cold at all points.')}
               </div>
             )}
 
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -203,7 +204,7 @@ const LMTDCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
 
               <div className="grid gap-3">
                 <div className="grid grid-cols-2 gap-3">
@@ -244,8 +245,8 @@ const LMTDCalculator = () => {
                   {/* Axis */}
                   <line x1="40" y1="180" x2="360" y2="180" stroke="#94a3b8" strokeWidth="2" />
                   <line x1="40" y1="180" x2="40" y2="20" stroke="#94a3b8" strokeWidth="2" />
-                  <text x="200" y="195" fill="#64748b" fontSize="12" textAnchor="middle">Position along Heat Exchanger</text>
-                  <text x="25" y="100" fill="#64748b" fontSize="12" textAnchor="middle" transform="rotate(-90 25,100)">Temperature</text>
+                  <text x="200" y="195" fill="#64748b" fontSize="12" textAnchor="middle">{uiText(locale, 'Position along Heat Exchanger')}</text>
+                  <text x="25" y="100" fill="#64748b" fontSize="12" textAnchor="middle" transform="rotate(-90 25,100)">{uiText(locale, 'Temperature')}</text>
 
                   {(() => {
                     const minTemp = Math.min(parseFloat(coldIn), parseFloat(coldOut));

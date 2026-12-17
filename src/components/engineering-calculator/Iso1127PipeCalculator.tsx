@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -17,7 +18,7 @@ const LENGTH_TO_MM: Record<string, number> = {
 const LENGTH_UNITS = ['mm', 'cm', 'm', 'in', 'ft'];
 
 const Iso1127PipeCalculator = () => {
-  const { dict, unitSystem } = useI18n();
+  const { dict, unitSystem, locale } = useI18n();
   const t = dict?.common?.iso1127Pipe;
   const isImperial = unitSystem === 'imperial';
 
@@ -146,7 +147,7 @@ const Iso1127PipeCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
 
               <div className="grid gap-3">
                 <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-teal-200 shadow-sm flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/20">

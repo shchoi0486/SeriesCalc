@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -32,7 +33,7 @@ const RcCircuitCalculator = () => {
         {/* Inputs */}
         <Card>
           <CardContent className="p-4 space-y-4">
-            <h3 className="font-semibold mb-4 text-lg border-b pb-2">Inputs</h3>
+            <h3 className="font-semibold mb-4 text-lg border-b pb-2">{uiText(locale, 'Inputs')}</h3>
             
             <div className="space-y-2">
               <Label>{t?.inputs?.resistance || 'Resistance (R)'}</Label>
@@ -59,7 +60,7 @@ const RcCircuitCalculator = () => {
               </div>
             </div>
 
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -67,7 +68,7 @@ const RcCircuitCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
               
               <div className="grid gap-4">
                 <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-primary/20 shadow-sm flex justify-between items-center">
@@ -105,8 +106,8 @@ const RcCircuitCalculator = () => {
                   <line x1="30" y1="170" x2="380" y2="170" stroke="#94a3b8" strokeWidth="2" />
                   <line x1="30" y1="170" x2="30" y2="20" stroke="#94a3b8" strokeWidth="2" />
                   
-                  <text x="380" y="190" fill="#64748b" fontSize="12" textAnchor="end">Time (t)</text>
-                  <text x="10" y="30" fill="#64748b" fontSize="12" transform="rotate(-90 20,30)">Voltage (Vc)</text>
+                  <text x="380" y="190" fill="#64748b" fontSize="12" textAnchor="end">{uiText(locale, 'Time (t)')}</text>
+                  <text x="10" y="30" fill="#64748b" fontSize="12" transform="rotate(-90 20,30)">{uiText(locale, 'Voltage (Vc)')}</text>
 
                   {/* Max Voltage Line */}
                   <line x1="30" y1="40" x2="380" y2="40" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="5,5" />

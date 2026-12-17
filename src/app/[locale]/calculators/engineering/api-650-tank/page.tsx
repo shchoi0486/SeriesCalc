@@ -4,6 +4,8 @@ import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./Api650TankClient";
 import { BlockMath } from "react-katex";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
@@ -23,9 +25,9 @@ function Api650TankPage({
 }) {
   const isKo = params.locale === "ko";
   const ko = isKo;
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(params.locale, 'api-650-tank');
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'api-650-tank') ?? {
     calculatorDescription: (
       <div className="space-y-4 leading-relaxed">
         <p>

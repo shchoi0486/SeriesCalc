@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -29,7 +30,7 @@ const CarnotEfficiencyCalculator = () => {
         {/* Inputs */}
         <Card>
           <CardContent className="p-4 space-y-4">
-            <h3 className="font-semibold mb-4 text-lg border-b pb-2">Inputs</h3>
+            <h3 className="font-semibold mb-4 text-lg border-b pb-2">{uiText(locale, 'Inputs')}</h3>
             <div className="space-y-2">
               <Label>{t?.inputs?.th || 'Hot Reservoir Temp (T_H)'}</Label>
               <div className="flex gap-2">
@@ -44,7 +45,7 @@ const CarnotEfficiencyCalculator = () => {
                   {tempUnit}
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground mt-1">Must be absolute temperature</p>
+              <p className="text-xs text-muted-foreground mt-1">{uiText(locale, 'Must be absolute temperature')}</p>
             </div>
             <div className="space-y-2">
               <Label>{t?.inputs?.tc || 'Cold Reservoir Temp (T_C)'}</Label>
@@ -60,9 +61,9 @@ const CarnotEfficiencyCalculator = () => {
                   {tempUnit}
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground mt-1">Must be absolute temperature</p>
+              <p className="text-xs text-muted-foreground mt-1">{uiText(locale, 'Must be absolute temperature')}</p>
             </div>
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -70,7 +71,7 @@ const CarnotEfficiencyCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
               
               <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-primary/20 shadow-sm flex flex-col justify-center items-center">
                 <span className="text-sm font-medium text-muted-foreground mb-2">

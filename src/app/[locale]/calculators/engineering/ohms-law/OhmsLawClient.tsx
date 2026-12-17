@@ -4,6 +4,7 @@ import React from 'react';
 import OhmsLawCalculator from '@/components/engineering-calculator/OhmsLawCalculator';
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -20,7 +21,7 @@ export default function OhmsLawCalculatorPage({ infoSection }: OhmsLawCalculator
   const { dict, locale } = useI18n();
   const t = dict?.common?.ohmsLaw;
   const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'ohms-law');
 
   return (
     <CalculatorLayout

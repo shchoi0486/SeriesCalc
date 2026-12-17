@@ -14,6 +14,7 @@ import HrefLangTags from "@/components/seo/HrefLangTags";
 import CookieConsent from "@/components/layout/CookieConsent";
 import FooterSection from "@/components/sections/FooterSection";
 import LocaleSuggestionBanner from "@/components/layout/LocaleSuggestionBanner";
+import { CALCULATOR_COUNT } from "@/data/siteStats";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-DRNNY830QB";
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-7279511347629270";
@@ -31,23 +32,19 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   const SITE_COPY: Record<Locale, { title: string; description: string }> = {
     en: {
       title: "SeriesCalc - Engineering, Finance & Life Calculators",
-      description:
-        "SeriesCalc offers free calculators for engineering, finance, daily life and unit conversion in one place.",
+      description: `SeriesCalc offers ${CALCULATOR_COUNT} free calculators for engineering, finance, daily life and unit conversion in one place.`,
     },
     ko: {
       title: "SeriesCalc - 공학·금융·생활 계산기 모음",
-      description:
-        "SeriesCalc는 공학·금융·생활·단위 변환 등 180여 개의 계산기를 한곳에서 무료로 제공합니다.",
+      description: `SeriesCalc는 공학·금융·생활·단위 변환 등 ${CALCULATOR_COUNT}개의 계산기를 한곳에서 무료로 제공합니다.`,
     },
     ja: {
       title: "SeriesCalc - 工学・金融・暮らしの計算機まとめ",
-      description:
-        "SeriesCalc は工学・金融・暮らし・単位変換などの計算機を無料でまとめて提供しています。",
+      description: `SeriesCalc は工学・金融・暮らし・単位変換などの計算機 ${CALCULATOR_COUNT} 件を無料でまとめて提供しています。`,
     },
     es: {
       title: "SeriesCalc - Calculadoras de ingeniería, finanzas y vida diaria",
-      description:
-        "SeriesCalc reúne calculadoras gratuitas de ingeniería, finanzas, vida diaria y conversión de unidades.",
+      description: `SeriesCalc reúne ${CALCULATOR_COUNT} calculadoras gratuitas de ingeniería, finanzas, vida diaria y conversión de unidades.`,
     },
   };
   const copy = SITE_COPY[(isLocale(locale) ? locale : defaultLocale) as Locale];

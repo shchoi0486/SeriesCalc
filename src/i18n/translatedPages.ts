@@ -94,6 +94,34 @@ export const TRANSLATED_CALCULATOR_PATHS: string[] = [
   '/calculators/others/internet-speed-test',
   '/calculators/others/invoice-generator',
   '/calculators/others/random-email-generator',
+
+  // 3차 배치 — 공학(기본)
+  '/calculators/engineering/ohms-law',
+  '/calculators/engineering/reynolds-number',
+  '/calculators/engineering/lmtd',
+  '/calculators/engineering/pipe-friction',
+  '/calculators/engineering/voltage-drop',
+  '/calculators/engineering/heat-transfer',
+  '/calculators/engineering/bernoulli',
+  '/calculators/engineering/ideal-gas',
+
+  // 3차 배치 — 공학(전기·압력용기)
+  '/calculators/engineering/ac-power',
+  '/calculators/engineering/api-650-tank',
+  '/calculators/engineering/api-gravity',
+  '/calculators/engineering/asce7-wind-load',
+  '/calculators/engineering/asme-b313',
+  '/calculators/engineering/asme-section-viii',
+  '/calculators/engineering/barlows-formula',
+
+  // 3차 배치 — 과학(물리 기본)
+  '/calculators/science/force-calculator',
+  '/calculators/science/torque-calculator',
+  '/calculators/science/velocity-calculator',
+
+  // 3차 배치 — AI 도구
+  '/calculators/ai-tools/prompt-generator',
+  '/calculators/ai-tools/meeting-notes',
 ];
 
 const translatedPathSet: Record<TranslatedLocale, Set<string>> = {

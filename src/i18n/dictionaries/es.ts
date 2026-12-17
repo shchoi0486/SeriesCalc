@@ -2,6 +2,7 @@ import { en, type Dictionary } from './en';
 import { deepMerge } from './merge';
 import { esCalculatorSections } from './es.calculators';
 import { esCalculatorSectionsBatch2 } from './es.calculators.batch2';
+import { esCalculatorSectionsBatch3 } from './es.calculators.batch3';
 
 /**
  * Diccionario en español (primera etapa)
@@ -31,6 +32,15 @@ const overrides: Record<string, unknown> = {
     moreTopics: 'Más temas',
     basicUnits: 'Unidades básicas',
     engineeringUnits: 'Unidades de ingeniería',
+    // Encabezados compartidos por los paneles de entrada y resultado
+    calcUi: {
+      inputs: 'Entrada',
+      results: 'Resultado',
+      calculate: 'Calcular',
+      reset: 'Restablecer',
+      details: 'Detalles',
+      note: 'Nota',
+    },
     unitCategories: {
       length: 'Longitud',
       area: 'Área',
@@ -171,6 +181,12 @@ const overrides: Record<string, unknown> = {
   },
 };
 
-const esSections = deepMerge(esCalculatorSections, esCalculatorSectionsBatch2) as Record<string, unknown>;
+const esSections = deepMerge(
+  deepMerge(esCalculatorSections, esCalculatorSectionsBatch2),
+  esCalculatorSectionsBatch3,
+) as Record<string, unknown>;
 
-export const es: Dictionary = deepMerge(en, { ...overrides, ...esSections }) as Dictionary;
+// 계산기 섹션(배치 1~3)을 먼저 얹고, 셸 공통 UI(overrides)를 마지막에 덮는다.
+// 순서를 뒤집으면 batch3 의 common 이 overrides.common 을 통째로 가려
+// 검색창·버튼 같은 공통 문구가 영어로 새어 나간다.
+export const es: Dictionary = deepMerge(deepMerge(en, esSections), overrides) as Dictionary;

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -66,7 +67,7 @@ const TorquePowerCalculator = () => {
         <Card>
           <CardContent className="p-4 space-y-4">
             <div className="flex items-center justify-between mb-4 border-b pb-2">
-              <h3 className="font-semibold text-lg">Inputs</h3>
+              <h3 className="font-semibold text-lg">{uiText(locale, 'Inputs')}</h3>
               <UnitSystemToggle className="shrink-0" />
             </div>
 
@@ -95,7 +96,7 @@ const TorquePowerCalculator = () => {
               </div>
             </div>
 
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -103,7 +104,7 @@ const TorquePowerCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
 
               <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-green-200 shadow-sm flex flex-col items-center justify-center bg-green-50 dark:bg-green-900/20">
                 <span className="text-sm font-medium text-green-800 dark:text-green-300 mb-2">

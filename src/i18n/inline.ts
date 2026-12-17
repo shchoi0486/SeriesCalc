@@ -2,6 +2,8 @@ import jaInline from './inline/ja';
 import esInline from './inline/es';
 import jaInlineBatch2 from './inline/ja.batch2';
 import esInlineBatch2 from './inline/es.batch2';
+import jaInlineBatch3 from './inline/ja.batch3';
+import esInlineBatch3 from './inline/es.batch3';
 
 /**
  * 페이지 JSX 안에 직접 박혀 있는 문자열(`isKo ? '…' : '…'`)을 다국어로 바꾸는 도구.
@@ -17,8 +19,8 @@ import esInlineBatch2 from './inline/es.batch2';
 type InlineMap = Record<string, Record<string, string>>;
 
 const maps: Record<string, InlineMap> = {
-  ja: { ...jaInline, ...jaInlineBatch2 } as InlineMap,
-  es: { ...esInline, ...esInlineBatch2 } as InlineMap,
+  ja: { ...jaInline, ...jaInlineBatch2, ...jaInlineBatch3 } as InlineMap,
+  es: { ...esInline, ...esInlineBatch2, ...esInlineBatch3 } as InlineMap,
 };
 
 export function makeL(locale: string, id: string) {

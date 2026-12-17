@@ -7,6 +7,7 @@ import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { Label } from '@/components/ui/label';
 import { useI18n } from '@/i18n/I18nProvider';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import { BlockMath } from "react-katex";
 import FaqItem from "@/components/calculators/FaqItem";
 
@@ -227,7 +228,7 @@ export default function ForceCalculatorPage() {
       description={t.description}
       inputSection={inputSection}
       resultSection={resultSection}
-      infoSection={infoSection(isKo)}
+      infoSection={buildLocalizedInfo(locale, 'force-calculator') ?? infoSection(isKo)}
       variant="split"
     />
   );

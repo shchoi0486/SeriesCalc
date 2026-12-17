@@ -4,6 +4,7 @@ import React from 'react';
 import Api650TankCalculator from '@/components/engineering-calculator/Api650TankCalculator';
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -20,7 +21,7 @@ export default function Api650TankPage({ infoSection }: Api650TankPageProps) {
   const { dict, locale } = useI18n();
   const t = dict?.common?.api650Tank;
   const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'api-650-tank');
 
   return (
     <CalculatorLayout

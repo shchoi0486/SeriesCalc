@@ -92,7 +92,9 @@ export function getPageDict(locale: string, sections: readonly string[]): Record
   const dict = getDictionary(locale) as unknown as Record<string, unknown>;
   const common = dict.common as Record<string, unknown>;
   const out: Record<string, unknown> = {};
-  const commonOut: Record<string, unknown> = {};
+  // 계산기 컴포넌트는 계산·초기화·결과 같은 공통 라벨도 dict.common 에서 읽는다.
+  // 페이지 사전에 그 키가 없으면 영어 폴백으로 새므로 셸 공통 UI 도 같이 넘긴다.
+  const commonOut: Record<string, unknown> = pickCommon(dict as unknown as Dictionary, SHELL_COMMON_KEYS);
   for (const key of sections) {
     if (key.startsWith('common.')) {
       const sub = key.slice('common.'.length);

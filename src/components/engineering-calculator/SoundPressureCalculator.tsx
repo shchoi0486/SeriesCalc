@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -69,7 +70,7 @@ const SoundPressureCalculator = () => {
         <Card>
           <CardContent className="p-4 space-y-4">
             <div className="flex justify-between items-center mb-4 gap-3 flex-wrap border-b pb-2">
-              <h3 className="font-semibold text-lg shrink-0">Inputs</h3>
+              <h3 className="font-semibold text-lg shrink-0">{uiText(locale, 'Inputs')}</h3>
               <UnitSystemToggle className="shrink-0" />
             </div>
 
@@ -115,7 +116,7 @@ const SoundPressureCalculator = () => {
               </div>
             </div>
 
-            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{locale === 'ko' ? '계산하기' : 'Calculate'}</button>
+            <button type="button" onClick={handleCalculate} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2">{uiText(locale, 'Calculate')}</button>
           </CardContent>
         </Card>
 
@@ -123,7 +124,7 @@ const SoundPressureCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
 
               <div className="grid gap-4">
                 <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-primary/20 shadow-sm flex justify-between items-center">
@@ -161,8 +162,8 @@ const SoundPressureCalculator = () => {
                   <line x1="40" y1="170" x2="380" y2="170" stroke="#94a3b8" strokeWidth="2" />
                   <line x1="40" y1="170" x2="40" y2="20" stroke="#94a3b8" strokeWidth="2" />
 
-                  <text x="380" y="190" fill="#64748b" fontSize="12" textAnchor="end">Distance (r)</text>
-                  <text x="15" y="30" fill="#64748b" fontSize="12" transform="rotate(-90 25,30)">SPL (dB)</text>
+                  <text x="380" y="190" fill="#64748b" fontSize="12" textAnchor="end">{uiText(locale, 'Distance (r)')}</text>
+                  <text x="15" y="30" fill="#64748b" fontSize="12" transform="rotate(-90 25,30)">{uiText(locale, 'SPL (dB)')}</text>
 
                   {/* Inverse Log Curve Simulation */}
                   <path

@@ -4,6 +4,8 @@ import React from 'react';
 import HeatTransferCalculator from '@/components/engineering-calculator/HeatTransferCalculator';
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import { useI18n } from '@/i18n/I18nProvider';
+import { uiText } from '@/i18n/uiText';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -20,7 +22,7 @@ export default function HeatTransferPage({ infoSection }: HeatTransferPageProps)
   const { dict, locale, unitSystem } = useI18n();
   const t = dict?.common?.heatTransfer;
   const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'heat-transfer');
   const imperial = unitSystem === 'imperial';
   const kUnit = imperial ? 'BTU/(hr·ft·°F)' : 'W/(m·K)';
   const aUnit = imperial ? 'ft²' : 'm²';
@@ -30,8 +32,8 @@ export default function HeatTransferPage({ infoSection }: HeatTransferPageProps)
 
   return (
     <CalculatorLayout
-      title={t?.title || L('열전도 계산기', 'Heat Conduction Calculator')}
-      description={t?.description || L('재료를 통과하는 열전달률을 계산합니다.', 'Calculate the rate of heat transfer through a material.')}
+      title={t?.title || uiText(locale, 'Heat Conduction Calculator')}
+      description={t?.description || uiText(locale, 'Calculate the rate of heat transfer through a material.')}
       icon={<span>🌡️</span>}
       visualizationComponent={<></>}
       resultComponent={<HeatTransferCalculator />}

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -28,7 +29,7 @@ const THICKNESS_UNITS = ['mm', 'cm', 'm', 'in', 'ft'];
 const STRESS_UNITS = ['MPa', 'psi', 'kPa', 'bar'];
 
 export default function AsmeSectionViiiCalculator() {
-  const { dict, unitSystem } = useI18n();
+  const { dict, unitSystem, locale } = useI18n();
   const t = dict?.common?.asmeSectionViii;
   const u = dict?.common?.asmeSectionViii?.units;
   const isImperial = unitSystem === 'imperial';
@@ -249,14 +250,14 @@ export default function AsmeSectionViiiCalculator() {
                   <div className="w-full h-16 bg-blue-100 dark:bg-blue-900/40 shadow-inner flex items-center justify-center">
                     <span className="text-blue-600 dark:text-blue-400 text-lg font-bold">P →</span>
                   </div>
-                  <div className="absolute -top-4 w-full text-center text-xs font-mono">Cylindrical Shell</div>
+                  <div className="absolute -top-4 w-full text-center text-xs font-mono">{uiText(locale, 'Cylindrical Shell')}</div>
                 </div>
               ) : (
                 <div className="relative w-32 h-32 rounded-full border-4 border-gray-400 dark:border-gray-500 bg-gray-300 dark:bg-gray-50 dark:bg-gray-9000 flex items-center justify-center">
                   <div className="w-24 h-24 rounded-full bg-blue-100 dark:bg-blue-900/40 shadow-inner flex items-center justify-center">
                     <span className="text-blue-600 dark:text-blue-400 text-lg font-bold">⤡ P ⤢</span>
                   </div>
-                  <div className="absolute -top-6 w-full text-center text-xs font-mono">Spherical Shell</div>
+                  <div className="absolute -top-6 w-full text-center text-xs font-mono">{uiText(locale, 'Spherical Shell')}</div>
                 </div>
               )}
 

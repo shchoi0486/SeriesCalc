@@ -4,6 +4,7 @@ import React from 'react';
 import Asce7WindLoadCalculator from '@/components/engineering-calculator/Asce7WindLoadCalculator';
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -20,7 +21,7 @@ export default function Asce7WindLoadPage({ infoSection }: Asce7WindLoadPageProp
   const { dict, locale } = useI18n();
   const t = dict?.common?.asce7WindLoad;
   const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'asce7-wind-load');
 
   return (
     <CalculatorLayout

@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -81,7 +82,7 @@ const CycloneEfficiencyCalculator = () => {
         {/* Inputs */}
         <Card>
           <CardContent className="p-4 space-y-4">
-            <h3 className="font-semibold mb-4 text-lg border-b pb-2">Inputs</h3>
+            <h3 className="font-semibold mb-4 text-lg border-b pb-2">{uiText(locale, 'Inputs')}</h3>
             
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -134,7 +135,7 @@ const CycloneEfficiencyCalculator = () => {
               onClick={handleCalculate}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors mt-2"
             >
-              {locale === 'ko' ? '계산하기' : 'Calculate'}
+              {uiText(locale, 'Calculate')}
             </button>
           </CardContent>
         </Card>
@@ -143,7 +144,7 @@ const CycloneEfficiencyCalculator = () => {
         <div id="calculator-results" className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
               
               <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-purple-200 shadow-sm flex flex-col items-center justify-center bg-purple-50 dark:bg-purple-900/20">
                 <span className="text-sm font-medium text-purple-800 dark:text-purple-300 mb-2">
@@ -175,8 +176,8 @@ const CycloneEfficiencyCalculator = () => {
                   <text x={plotX0 - 6} y={plotY1 + 4} fill="#94a3b8" fontSize="9" textAnchor="end">100</text>
                   <text x={plotX0 - 6} y={plotY0 + 3} fill="#94a3b8" fontSize="9" textAnchor="end">0</text>
 
-                  <text x={(plotX0 + plotX1) / 2} y="200" fill="#64748b" fontSize="12" textAnchor="middle">Particle Size (dp)</text>
-                  <text x="16" y={(plotY0 + plotY1) / 2} fill="#64748b" fontSize="12" textAnchor="middle" transform={`rotate(-90 16,${(plotY0 + plotY1) / 2})`}>Efficiency (%)</text>
+                  <text x={(plotX0 + plotX1) / 2} y="200" fill="#64748b" fontSize="12" textAnchor="middle">{uiText(locale, 'Particle Size (dp)')}</text>
+                  <text x="16" y={(plotY0 + plotY1) / 2} fill="#64748b" fontSize="12" textAnchor="middle" transform={`rotate(-90 16,${(plotY0 + plotY1) / 2})`}>{uiText(locale, 'Efficiency (%)')}</text>
 
                   {cutSize > 0 ? (
                     <>
@@ -195,7 +196,7 @@ const CycloneEfficiencyCalculator = () => {
                     </>
                   ) : (
                     <text x={(plotX0 + plotX1) / 2} y={(plotY0 + plotY1) / 2} fill="#94a3b8" fontSize="11" textAnchor="middle">
-                      {locale === 'ko' ? '계산하기를 눌러 결과를 확인하세요' : 'Press Calculate to see results'}
+                      {uiText(locale, 'Press Calculate to see results')}
                     </text>
                   )}
                 </svg>

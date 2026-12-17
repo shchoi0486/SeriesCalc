@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -15,7 +16,7 @@ const LENGTH_TO_MM: Record<string, number> = {
 const LENGTH_UNITS = ['mm', 'cm', 'm', 'in', 'ft'];
 
 const Din10220PipeCalculator = () => {
-  const { dict, unitSystem } = useI18n();
+  const { dict, unitSystem, locale } = useI18n();
   const t = dict?.common?.din10220Pipe;
 
   const isImperial = unitSystem === 'imperial';
@@ -146,7 +147,7 @@ const Din10220PipeCalculator = () => {
         <div className="space-y-6">
           <Card>
             <CardContent className="p-4 space-y-4 bg-primary/5">
-              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">Results</h3>
+              <h3 className="font-semibold mb-4 text-lg border-b border-primary/20 pb-2">{uiText(locale, 'Results')}</h3>
 
               <div className="grid gap-3">
                 <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-red-200 shadow-sm flex flex-col items-center justify-center bg-red-50 dark:bg-red-900/20">
@@ -194,8 +195,8 @@ const Din10220PipeCalculator = () => {
                   <text x="20" y="30" fill="#64748b" fontSize="10" textAnchor="start">0</text>
                   {burstPressure > 0 && (
                     <>
-                      <text x={20 + (260 / safetyFactor)} y="30" fill="#15803d" fontSize="10" textAnchor="middle" fontWeight="bold">Allowable</text>
-                      <text x="280" y="30" fill="#b91c1c" fontSize="10" textAnchor="end" fontWeight="bold">Burst</text>
+                      <text x={20 + (260 / safetyFactor)} y="30" fill="#15803d" fontSize="10" textAnchor="middle" fontWeight="bold">{uiText(locale, 'Allowable')}</text>
+                      <text x="280" y="30" fill="#b91c1c" fontSize="10" textAnchor="end" fontWeight="bold">{uiText(locale, 'Burst')}</text>
                     </>
                   )}
 

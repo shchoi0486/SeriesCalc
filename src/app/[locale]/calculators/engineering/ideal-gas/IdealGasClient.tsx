@@ -4,6 +4,8 @@ import React from 'react';
 import IdealGasCalculator from '@/components/engineering-calculator/IdealGasCalculator';
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import { useI18n } from '@/i18n/I18nProvider';
+import { uiText } from '@/i18n/uiText';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -20,12 +22,12 @@ export default function IdealGasCalculatorPage({ infoSection }: IdealGasCalculat
   const { dict, locale } = useI18n();
   const t = dict?.common?.idealGas;
   const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'ideal-gas');
 
   return (
     <CalculatorLayout
-      title={t?.title || L('이상기체 법칙 계산기', 'Ideal Gas Law Calculator')}
-      description={t?.description || L('압력, 부피, 몰수, 온도의 관계를 이상기체 법칙으로 계산합니다.', 'Solve for pressure, volume, moles, or temperature using the ideal gas law.')}
+      title={t?.title || uiText(locale, 'Ideal Gas Law Calculator')}
+      description={t?.description || uiText(locale, 'Solve for pressure, volume, moles, or temperature using the ideal gas law.')}
       icon={<span>🧪</span>}
       visualizationComponent={<></>}
       resultComponent={<IdealGasCalculator />}

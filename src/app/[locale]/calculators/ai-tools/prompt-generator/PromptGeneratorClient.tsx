@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 type PromptCategory = 'writing' | 'coding' | 'analysis' | 'creative';
 
@@ -155,7 +156,7 @@ const PromptGenerator = ({ infoSection }: PromptGeneratorProps) => {
   const { dict, locale } = useI18n();
   const t = dict.promptGenerator;
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'prompt-generator');
   const [category, setCategory] = useState<PromptCategory>('writing');
   const [detailLevel, setDetailLevel] = useState('상세');
   const [prompts, setPrompts] = useState<string[]>([]);
