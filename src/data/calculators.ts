@@ -50,6 +50,13 @@ export const calculatorCategories = [
         ],
       },
       {
+        id: 'self-employment',
+        name: '자영업·1099 세금',
+        calculators: [
+          { emoji: '🇺🇸',  id: '1099-tax-calculator', name: '1099 Tax Calculator (US, 2026)', href: '/calculators/finance/1099-tax-calculator', locales: ['en'] },
+        ],
+      },
+      {
         id: 'salary-income',
         name: '급여 및 소득',
         calculators: [

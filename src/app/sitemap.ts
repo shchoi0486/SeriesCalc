@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { calculatorCategories } from "@/data/calculators";
 import { isMarketAllowed } from "@/data/calculatorMarkets";
+import { US_STATES_2026 } from "@/data/usStates2026";
+import { US_OCCUPATIONS } from "@/data/us1099Occupations";
 
 const SITE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL || "https://seriescalc.com").replace(/\/$/, "");
@@ -35,6 +37,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // 1099 calculator pSEO pages: 50 states + DC, and the occupation guides.
+  const taxBase = "/calculators/finance/1099-tax-calculator";
+  const taxPaths = [
+    ...US_STATES_2026.map((state) => `${taxBase}/${state.slug}`),
+    ...US_OCCUPATIONS.map((occ) => `${taxBase}/occupation/${occ.slug}`),
+  ];
+  for (const path of taxPaths) calcHrefs.add(path);
+
   const urls: MetadataRoute.Sitemap = [];
   const previous = new Date("2026-12-09T00:00:00.000Z");
   const updated = new Date("2026-12-16T00:00:00.000Z");
@@ -44,6 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/finance/salary", "/calculators/engineering/npsh",
     "/guides/mortgage-repayment-types", "/guides/salary-take-home", "/guides/npsh-cavitation",
     "/guides/salary-take-home-table", "/guides/pump-selection", "/guides/jeonse-vs-wolse",
+    taxBase,
+    ...taxPaths,
   ]);
 
   for (const locale of locales) {

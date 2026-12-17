@@ -1073,6 +1073,7 @@
     'interest-loan': 'Interest & Loan Calculators',
     'real-estate': 'Real Estate Calculators',
     'business-income': 'Business Income Calculators',
+    'self-employment': 'Self-Employment & 1099 Taxes',
     'salary-income': 'Salary & Income',
     investment: 'Investment',
     savings: 'Savings',
@@ -1107,6 +1108,7 @@
     math: 'Math Calculators',
   },
   calculatorNames: {
+    '1099-tax-calculator': '1099 Tax Calculator (2026)',
     'loan-interest': 'Loan Interest Calculator',
     'early-repayment-fee': 'Early Repayment Fee Calculator',
     dti: 'DTI Calculator',
@@ -1284,6 +1286,8 @@
     'convection-heat-transfer': 'Convection Heat Transfer Calculator',
   },
   calculatorDescriptions: {
+    '1099-tax-calculator':
+      'Estimate 2026 US federal income tax, 15.3% self-employment tax, the QBI deduction, state income tax and quarterly estimated payments on 1099 income.',
     tank: 'Calculate the volume, capacity, and related figures of a tank.',
     npsh: "Calculate a pump's Net Positive Suction Head (NPSH) to prevent cavitation.",
     'pump-power': 'Calculate the power required to operate a pump.',

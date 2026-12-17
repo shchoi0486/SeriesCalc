@@ -30,10 +30,17 @@ export const calculatorMarkets: Record<string, Market[] | undefined> = {
   "/calculators/finance/jeonse-vs-wolse": ["ko"],
   "/calculators/finance/acquisition-tax": ["ko"],
   "/calculators/finance/isa": ["ko"],
+  "/calculators/finance/1099-tax-calculator": ["en"],
 };
 
 export function isMarketAllowed(href: string, market: Market): boolean {
-  const allowed = calculatorMarkets[href];
-  if (!allowed) return true;
-  return allowed.includes(market);
+  let path = href;
+  while (path.length > 1) {
+    const allowed = calculatorMarkets[path];
+    if (allowed) return allowed.includes(market);
+    const cut = path.lastIndexOf("/");
+    if (cut <= 0) break;
+    path = path.slice(0, cut);
+  }
+  return true;
 }

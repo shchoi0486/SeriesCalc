@@ -1075,6 +1075,7 @@ export const ko: Dictionary = {
     'interest-loan': '이자 및 대출 계산기',
     'real-estate': '부동산 계산기',
     'business-income': '사업소득 계산기',
+    'self-employment': '자영업·1099 세금',
     'salary-income': '급여 및 소득',
     investment: '투자',
     savings: '예/적금',
@@ -1109,6 +1110,7 @@ export const ko: Dictionary = {
     math: '수학 계산기',
   },
   calculatorNames: {
+    '1099-tax-calculator': '1099 세금 계산기 (미국, 2026)',
     'loan-interest': '대출 이자 계산기',
     'early-repayment-fee': '중도상환수수료 계산기',
     dti: 'DTI 계산기',
@@ -1284,6 +1286,8 @@ export const ko: Dictionary = {
     'convection-heat-transfer': '대류 열전달 계수 계산기',
   },
   calculatorDescriptions: {
+    '1099-tax-calculator':
+      '미국 1099 소득의 2026년 연방 소득세·자영업세(15.3%)·QBI 공제·주 소득세와 분기 예납액을 계산합니다.',
     tank: '탱크의 부피, 용량 및 관련 수치를 계산합니다.',
     npsh: '펌프의 유효흡입수두(NPSH)를 계산하여 캐비테이션을 방지합니다.',
     'pump-power': '펌프 작동에 필요한 동력을 계산합니다.',
