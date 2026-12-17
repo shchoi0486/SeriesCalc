@@ -142,7 +142,7 @@ export default function StateTaxPage({ params }: { params: { locale: string; sta
           <p>
             {noTax
               ? `${state.name} has no individual income tax, so a 1099 worker there pays only federal income tax and the 15.3% self-employment tax. The calculator below still matters: federal tax plus self-employment tax usually costs 20%–30% of net profit, far more than most people set aside.`
-              : `${state.name} taxes self-employment profit alongside your federal return. For 2026 the state has ${rateSummary(
+              : `${state.name} taxes self-employment profit alongside your federal return. For 2026 ${state.name} has ${rateSummary(
                   state,
                 )} and a ${formatUsd(
                   state.standardDeduction.single,

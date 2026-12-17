@@ -46,11 +46,12 @@ const example = calc1099Tax({
   sstb: false,
 });
 
-const topRateLabel = (structure: string, rates: number[]) => {
+const topRateLabel = (structure: string, rates: number[], brackets: { from: number }[]) => {
   if (structure === 'none' || rates.length === 0) return 'No income tax';
   const top = rates[rates.length - 1];
-  const low = rates[0];
-  return low === top ? `${top}% flat` : `${low}%–${top}%`;
+  const low = brackets[0]?.from > 0 ? 0 : rates[0];
+  if (low === top) return `${top}% flat`;
+  return `${low}%–${top}%`;
 };
 
 const faqs = [
@@ -219,7 +220,7 @@ export default function Us1099TaxCalculatorPage({ params }: { params: { locale: 
                 { label: 'Federal income tax', value: formatUsd(example.federalTax) },
                 { label: 'California income tax', value: formatUsd(example.stateTax) },
                 { label: 'Total 2026 tax', value: formatUsd(example.totalTax), strong: true },
-                { label: 'Keep after tax', value: formatUsd(example.takeHome) },
+                { label: 'After-tax income', value: formatUsd(example.takeHome) },
                 { label: 'Send each quarter', value: formatUsd(example.quarterlyPayment) },
               ].map((row) => (
                 <tr key={row.label} className="border-b border-border/60 last:border-b-0">
@@ -325,7 +326,7 @@ export default function Us1099TaxCalculatorPage({ params }: { params: { locale: 
               >
                 <span className="min-w-0 truncate">{state.name}</span>
                 <span className="shrink-0 text-xs text-muted-foreground">
-                  {topRateLabel(state.structure, state.brackets.single.map((b) => b.rate))}
+                  {topRateLabel(state.structure, state.brackets.single.map((b) => b.rate), state.brackets.single)}
                 </span>
               </Link>
             </li>
