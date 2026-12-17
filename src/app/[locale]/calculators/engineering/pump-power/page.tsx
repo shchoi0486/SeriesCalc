@@ -5,6 +5,8 @@ import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./PumpPowerClient";
 import { BlockMath } from "react-katex";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
@@ -22,11 +24,9 @@ function PumpPowerPage({
 }: {
   params: { locale: string };
 }) {
-  const isKo = params.locale === "ko";
-  const ko = isKo;
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(params.locale, 'pump-power');
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'pump-power') ?? {
     calculatorDescription: (
       <div className="space-y-4 leading-relaxed">
         <p>

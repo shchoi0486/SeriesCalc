@@ -7,6 +7,8 @@ import CalculatorClient from "./SpeedConverterClient";
 import { BlockMath } from "react-katex";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -23,11 +25,10 @@ function SpeedConverterPage({
 }: {
   params: { locale: string };
 }) {
-  const isKo = params.locale === "ko";
   const dict = getDictionary(params.locale);
   const t = dict.speedConverter;
 
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(params.locale, 'speed-converter');
 
   const faqs = [
     {
@@ -62,7 +63,7 @@ function SpeedConverterPage({
     })),
   };
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'speed-converter') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

@@ -1,6 +1,7 @@
 import { en, type Dictionary } from './en';
 import { deepMerge } from './merge';
 import { esCalculatorSections } from './es.calculators';
+import { esCalculatorSectionsBatch2 } from './es.calculators.batch2';
 
 /**
  * Diccionario en español (primera etapa)
@@ -170,4 +171,6 @@ const overrides: Record<string, unknown> = {
   },
 };
 
-export const es: Dictionary = deepMerge(en, { ...overrides, ...esCalculatorSections }) as Dictionary;
+const esSections = deepMerge(esCalculatorSections, esCalculatorSectionsBatch2) as Record<string, unknown>;
+
+export const es: Dictionary = deepMerge(en, { ...overrides, ...esSections }) as Dictionary;

@@ -7,6 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import { BlockMath } from "react-katex";
 import { toast } from 'sonner';
 import FaqItem from '@/components/calculators/FaqItem';
@@ -15,7 +17,7 @@ const KineticEnergyCalculator = () => {
   const { dict, locale } = useI18n();
   const t = dict.kineticEnergyCalculator;
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'kinetic-energy-calculator');
 
   const [calculationType, setCalculationType] = useState('linear');
   const [mass, setMass] = useState<number | ''>('');
@@ -158,7 +160,7 @@ const KineticEnergyCalculator = () => {
     </div>
   );
 
-const infoSection = {
+const infoSection = buildLocalizedInfo(locale, 'kinetic-energy-calculator') ?? {
   calculatorDescription: (
     <div className="space-y-4">
       <p>

@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { formatNumber, parseNumber } from "@/utils/formatNumber";
 import CalculatorsLayout from "@/components/calculators/Calculatorslayout";
+import { useI18n } from "@/i18n/I18nProvider";
+import { makeL } from "@/i18n/inline";
 import TermGlossary from '@/components/calculators/TermGlossary';
 
 interface InfoSection {
@@ -24,6 +26,8 @@ interface RegularInstallmentSavingsProps {
 }
 
 export default function RegularInstallmentSavings({ infoSection }: RegularInstallmentSavingsProps) {
+  const { locale } = useI18n();
+  const L = makeL(locale, 'regular-installment-savings');
   const [monthlyDeposit, setMonthlyDeposit] = useState("100,000");
   const [interestRate, setInterestRate] = useState("3");
   const [period, setPeriod] = useState("12");
@@ -41,15 +45,15 @@ export default function RegularInstallmentSavings({ infoSection }: RegularInstal
     const months = parseNumber(period);
 
     if (isNaN(principalAmount) || principalAmount <= 0) {
-      toast.error("월 적립액을 올바르게 입력해주세요.");
+      toast.error(L('월 적립액을 올바르게 입력해주세요.', 'Please enter a valid monthly deposit.'));
       return;
     }
     if (isNaN(rate) || rate <= 0) {
-      toast.error("연 이자율을 올바르게 입력해주세요.");
+      toast.error(L('연 이자율을 올바르게 입력해주세요.', 'Please enter a valid annual interest rate.'));
       return;
     }
     if (isNaN(months) || months <= 0) {
-      toast.error("적립 기간을 올바르게 입력해주세요.");
+      toast.error(L('적립 기간을 올바르게 입력해주세요.', 'Please enter a valid savings period.'));
       return;
     }
 
@@ -87,7 +91,7 @@ export default function RegularInstallmentSavings({ infoSection }: RegularInstal
   const inputSection = (
     <div className="space-y-4">
       <div>
-        <Label htmlFor="monthlyDeposit">월 적립액 (원)</Label>
+        <Label htmlFor="monthlyDeposit">{L('월 적립액 (원)', 'Monthly Deposit (KRW)')}</Label>
         <Input
           id="monthlyDeposit"
           value={monthlyDeposit}
@@ -98,7 +102,7 @@ export default function RegularInstallmentSavings({ infoSection }: RegularInstal
         />
       </div>
       <div>
-        <Label htmlFor="interestRate">연 이자율 (%)</Label>
+        <Label htmlFor="interestRate">{L('연 이자율 (%)', 'Annual Interest Rate (%)')}</Label>
         <Input
           id="interestRate"
           value={interestRate}
@@ -109,7 +113,7 @@ export default function RegularInstallmentSavings({ infoSection }: RegularInstal
         />
       </div>
       <div>
-        <Label htmlFor="period">적립 기간 (개월)</Label>
+        <Label htmlFor="period">{L('적립 기간 (개월)', 'Period (months)')}</Label>
         <Input
           id="period"
           value={period}
@@ -120,35 +124,35 @@ export default function RegularInstallmentSavings({ infoSection }: RegularInstal
         />
       </div>
       <div>
-        <Label>이자 계산 방식</Label>
+        <Label>{L('이자 계산 방식', 'Interest Type')}</Label>
         <Select onValueChange={(value: "simple" | "compound") => setInterestType(value)} defaultValue={interestType}>
           <SelectTrigger>
-            <SelectValue placeholder="이자 계산 방식 선택" />
+            <SelectValue placeholder={L('이자 계산 방식 선택', 'Select interest type')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="simple">단리</SelectItem>
-            <SelectItem value="compound">월복리</SelectItem>
+            <SelectItem value="simple">{L('단리', 'Simple interest')}</SelectItem>
+            <SelectItem value="compound">{L('월복리', 'Monthly compound')}</SelectItem>
           </SelectContent>
         </Select>
       </div>
       <div>
-        <Label>과세 옵션</Label>
+        <Label>{L('과세 옵션', 'Tax option')}</Label>
         <RadioGroup defaultValue={taxation} onValueChange={(value: "general" | "preferential" | "non-taxable") => setTaxation(value)} className="flex space-x-4">
           <div className="flex items-center space-x-2">
             <RadioGroupItem value="general" id="general" />
-            <Label htmlFor="general">일반과세 (15.4%)</Label>
+            <Label htmlFor="general">{L('일반과세 (15.4%)', 'General tax (15.4%)')}</Label>
           </div>
           <div className="flex items-center space-x-2">
             <RadioGroupItem value="preferential" id="preferential" />
-            <Label htmlFor="preferential">세금우대 (9.5%)</Label>
+            <Label htmlFor="preferential">{L('세금우대 (9.5%)', 'Preferential (9.5%)')}</Label>
           </div>
           <div className="flex items-center space-x-2">
             <RadioGroupItem value="non-taxable" id="non-taxable" />
-            <Label htmlFor="non-taxable">비과세</Label>
+            <Label htmlFor="non-taxable">{L('비과세', 'Tax-free')}</Label>
           </div>
         </RadioGroup>
       </div>
-      <Button onClick={handleCalculate} className="w-full">계산하기</Button>
+      <Button onClick={handleCalculate} className="w-full">{L('계산하기', 'Calculate')}</Button>
     </div>
   );
 
@@ -157,22 +161,22 @@ export default function RegularInstallmentSavings({ infoSection }: RegularInstal
       {result.total > 0 ? (
         <div className="space-y-4">
           <div>
-            <p className="text-lg">만기 시 총 수령액</p>
-            <p className="text-3xl font-bold">{formatNumber(Math.round(result.total))}원</p>
+            <p className="text-lg">{L('만기 시 총 수령액', 'Total at maturity')}</p>
+            <p className="text-3xl font-bold">{formatNumber(Math.round(result.total))}{L('원', ' KRW')}</p>
           </div>
           <div className="flex justify-around text-left w-full">
             <div>
-              <p>원금 합계</p>
-              <p>{formatNumber(Math.round(result.principal))}원</p>
+              <p>{L('원금 합계', 'Total principal')}</p>
+              <p>{formatNumber(Math.round(result.principal))}{L('원', ' KRW')}</p>
             </div>
             <div>
-              <p>세후 이자</p>
-              <p>{formatNumber(Math.round(result.interest))}원</p>
+              <p>{L('세후 이자', 'Interest after tax')}</p>
+              <p>{formatNumber(Math.round(result.interest))}{L('원', ' KRW')}</p>
             </div>
           </div>
         </div>
       ) : (
-        <p>계산 결과가 여기에 표시됩니다.</p>
+        <p>{L('계산 결과가 여기에 표시됩니다.', 'Results will appear here.')}</p>
       )}
     </div>
   );
@@ -180,8 +184,8 @@ export default function RegularInstallmentSavings({ infoSection }: RegularInstal
 
   return (
     <CalculatorsLayout
-      title="정기적금 계산기"
-      description="매월 꾸준히 모아 목돈을 만들어보세요."
+      title={L('정기적금 계산기', 'Regular Installment Savings Calculator')}
+      description={L('매월 꾸준히 모아 목돈을 만들어보세요.', 'Build a lump sum with steady monthly savings.')}
       variant="grouped"
       inputSection={inputSection}
       resultSection={resultSection}

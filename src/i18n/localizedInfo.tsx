@@ -1,6 +1,8 @@
 import React from 'react';
 import { jaContent } from './infoContent/ja';
 import { esContent } from './infoContent/es';
+import { jaContentBatch2 } from './infoContent/ja.batch2';
+import { esContentBatch2 } from './infoContent/es.batch2';
 import type { InfoCopy } from './infoContent/types';
 
 /**
@@ -11,8 +13,8 @@ import type { InfoCopy } from './infoContent/types';
  * 이 함수가 null 을 돌려주면 페이지 원래 본문(영어)을 그대로 쓴다.
  */
 const CONTENT: Record<string, Record<string, InfoCopy>> = {
-  ja: jaContent,
-  es: esContent,
+  ja: { ...jaContent, ...jaContentBatch2 },
+  es: { ...esContent, ...esContentBatch2 },
 };
 
 export type LocalizedInfoSection = {

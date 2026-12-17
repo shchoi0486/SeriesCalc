@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./PercentageCalculatorClient";
 import { BlockMath } from "react-katex";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -21,8 +23,7 @@ export default function PercentageCalculatorPage({
 }: {
   params: { locale: string };
 }) {
-  const isKo = params.locale === "ko";
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(params.locale, 'percentage-calculator');
 
   const faqs: { q: string; a: string }[] = [
     {
@@ -47,7 +48,7 @@ export default function PercentageCalculatorPage({
     },
   ];
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'percentage-calculator') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

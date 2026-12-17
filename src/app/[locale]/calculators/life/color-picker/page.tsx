@@ -5,6 +5,8 @@ import { DEFAULT_BACKGROUND, DEFAULT_FOREGROUND, getContrast } from "@/lib/color
 import CalculatorClient from "./ColorPickerClient";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -20,13 +22,11 @@ function ColorPickerPage({
   params,
 }: {
   params: { locale: string };
-}) {
-  const isKo = params.locale === "ko";
-  const dict = getDictionary(params.locale);
+}) {  const dict = getDictionary(params.locale);
   const t = dict.colorPicker;
   const blueRatio = getContrast(DEFAULT_FOREGROUND, DEFAULT_BACKGROUND)!.ratio.toFixed(2);
   const darkRatio = getContrast("#1e293b", DEFAULT_BACKGROUND)!.ratio.toFixed(2);
-  const L = (koText: string, enText: string) => (isKo ? koText : enText);
+  const L = makeL(params.locale, 'color-picker');
 
   const faqs: { q: string; a: string }[] = [
     {
@@ -66,7 +66,7 @@ function ColorPickerPage({
     },
   ];
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'color-picker') ?? {
     calculatorDescription: `
       <div className="space-y-4">
         <p className="text-lg font-semibold text-foreground">${t.descriptionContent.heading}</p>

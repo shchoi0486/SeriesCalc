@@ -5,6 +5,7 @@ import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -21,6 +22,7 @@ const CoinFlip = ({ infoSection }: CoinFlipProps) => {
   const { dict, locale } = useI18n();
   const t = dict.coinFlip;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'coin-flip');
   const [result, setResult] = useState<'heads' | 'tails' | null>(null);
   const [isFlipping, setIsFlipping] = useState(false);
   const [headsCount, setHeadsCount] = useState(0);
@@ -151,7 +153,7 @@ const CoinFlip = ({ infoSection }: CoinFlipProps) => {
                       : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200'
                   }`}
                 >
-                  {flip === 'heads' ? (isKo ? '앞' : 'Heads') : (isKo ? '뒷' : 'Tails')}
+                  {flip === 'heads' ? (L('앞', 'Heads')) : (L('뒷', 'Tails'))}
                 </span>
               ))}
             </div>

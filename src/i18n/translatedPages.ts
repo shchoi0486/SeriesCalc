@@ -33,8 +33,19 @@ export const TRANSLATED_CALCULATOR_PATHS: string[] = [
   '/calculators/finance/compound-interest',
   '/calculators/finance/loan-interest',
   '/calculators/finance/deposit-interest',
+  '/calculators/finance/cagr',
+  '/calculators/finance/stock-compound-interest',
+  '/calculators/finance/inflation-calculator',
+  '/calculators/finance/interest-rate-calculator',
+  '/calculators/finance/regular-installment-savings',
   // conversion
   '/calculators/conversion/unit-converter',
+  '/calculators/conversion/speed-converter',
+  '/calculators/conversion/energy-converter',
+  '/calculators/conversion/volume-converter',
+  '/calculators/conversion/power-converter',
+  '/calculators/conversion/timezone-converter',
+  '/calculators/conversion/currency-converter',
   '/calculators/conversion/distance-converter',
   '/calculators/conversion/weight-converter',
   '/calculators/conversion/data-size-converter',
@@ -43,11 +54,46 @@ export const TRANSLATED_CALCULATOR_PATHS: string[] = [
   '/calculators/life/bmr-calculator',
   '/calculators/life/date-difference',
   '/calculators/life/anniversary',
+  '/calculators/life/weight-loss',
+  '/calculators/life/discount-calculator',
+  '/calculators/life/qr-generator',
+  '/calculators/life/password-generator',
+  '/calculators/life/color-picker',
+  '/calculators/life/typing-speed',
+  '/calculators/life/virtual-dice',
+  '/calculators/life/coin-flip',
+  '/calculators/life/notepad',
   // ai-tools
   '/calculators/ai-tools/json-prettifier',
   '/calculators/ai-tools/json-minifier',
   '/calculators/ai-tools/json-generator',
   '/calculators/ai-tools/yaml-generator',
+
+  // engineering
+  '/calculators/engineering/tank',
+  '/calculators/engineering/pump-power',
+  '/calculators/engineering/npsh',
+
+  // science
+  '/calculators/science/percentage-calculator',
+  '/calculators/science/standard-deviation-calculator',
+  '/calculators/science/fraction-calculator',
+  '/calculators/science/triangle-calculator',
+  '/calculators/science/kinetic-energy-calculator',
+  '/calculators/science/molarity-calculator',
+  '/calculators/ai-tools/base64-encoder',
+  '/calculators/ai-tools/base64-decoder',
+  '/calculators/ai-tools/url-encoder',
+  '/calculators/ai-tools/url-decoder',
+  '/calculators/ai-tools/text-summarizer',
+
+  // others
+  '/calculators/others/random-number-generator',
+  '/calculators/others/random-string-generator',
+  '/calculators/others/ip-lookup',
+  '/calculators/others/internet-speed-test',
+  '/calculators/others/invoice-generator',
+  '/calculators/others/random-email-generator',
 ];
 
 const translatedPathSet: Record<TranslatedLocale, Set<string>> = {

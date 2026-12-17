@@ -5,6 +5,7 @@ import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 const DiceFace: React.FC<{ value: number; isRolling: boolean }> = ({ value, isRolling }) => {
   const getDots = (val: number): boolean[][] => {
@@ -80,6 +81,7 @@ const VirtualDice = ({ infoSection }: VirtualDiceProps) => {
   const { dict, locale } = useI18n();
   const t = dict.virtualDice;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'virtual-dice');
   const [diceCount, setDiceCount] = useState(1);
   const [values, setValues] = useState<number[]>([1]);
   const [isRolling, setIsRolling] = useState(false);
@@ -137,7 +139,7 @@ const VirtualDice = ({ infoSection }: VirtualDiceProps) => {
               size="sm"
               onClick={() => changeDiceCount(count)}
             >
-              {count}{isKo ? '개' : ''}
+              {count}{L('개', '')}
             </Button>
           ))}
         </div>

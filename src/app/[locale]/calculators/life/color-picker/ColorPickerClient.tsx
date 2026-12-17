@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import { DEFAULT_BACKGROUND, DEFAULT_FOREGROUND, getContrast, parseHexColor } from '@/lib/colorContrast';
 
 interface InfoSection {
@@ -25,7 +27,7 @@ const ColorPicker = ({ infoSection }: ColorPickerProps) => {
   const isKo = locale === 'ko';
   const [hexInput, setHexInput] = useState(DEFAULT_FOREGROUND);
   const [background, setBackground] = useState(DEFAULT_BACKGROUND);
-  const L = (ko: string, en: string) => isKo ? ko : en;
+  const L = makeL(locale, 'color-picker');
   const contrast = getContrast(hexInput, background);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 

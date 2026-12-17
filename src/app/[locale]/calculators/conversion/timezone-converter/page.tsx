@@ -6,6 +6,8 @@ import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./TimezoneConverterClient";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -22,11 +24,10 @@ function TimezoneConverterPage({
 }: {
   params: { locale: string };
 }) {
-  const isKo = params.locale === "ko";
   const dict = getDictionary(params.locale);
   const t = dict.timezoneConverter;
 
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(params.locale, 'timezone-converter');
 
   const faqs = [
     {
@@ -61,7 +62,7 @@ function TimezoneConverterPage({
     })),
   };
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'timezone-converter') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

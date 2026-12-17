@@ -1,6 +1,7 @@
 import { en, type Dictionary } from './en';
 import { deepMerge } from './merge';
 import { jaCalculatorSections } from './ja.calculators';
+import { jaCalculatorSectionsBatch2 } from './ja.calculators.batch2';
 
 /**
  * 日本語 辞書（1차 롤아웃）
@@ -170,4 +171,6 @@ const overrides: Record<string, unknown> = {
   },
 };
 
-export const ja: Dictionary = deepMerge(en, { ...overrides, ...jaCalculatorSections }) as Dictionary;
+const jaSections = deepMerge(jaCalculatorSections, jaCalculatorSectionsBatch2) as Record<string, unknown>;
+
+export const ja: Dictionary = deepMerge(en, { ...overrides, ...jaSections }) as Dictionary;

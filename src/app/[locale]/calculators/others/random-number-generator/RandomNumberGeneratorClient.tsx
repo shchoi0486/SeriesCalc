@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Copy, Check, Trash2, History } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import FaqItem from '@/components/calculators/FaqItem';
 
 import { toast } from 'sonner';
@@ -26,7 +28,7 @@ const RandomNumberGenerator: React.FC = () => {
   const { dict, locale } = useI18n();
   const t = dict.randomNumberGenerator;
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'random-number-generator');
 
   const [options, setOptions] = useState<NumberOptions>({
     min: 1,
@@ -210,7 +212,7 @@ const RandomNumberGenerator: React.FC = () => {
     </div>
   );
 
-    const infoSection = {
+    const infoSection = buildLocalizedInfo(locale, 'random-number-generator') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

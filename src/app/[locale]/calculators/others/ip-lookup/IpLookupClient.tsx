@@ -7,6 +7,8 @@ import { Globe, MapPin, Wifi, Server, RefreshCw, Loader2, Copy, Check } from 'lu
 import TermGlossary from '@/components/calculators/TermGlossary';
 import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 interface IPInfo {
   ip: string;
@@ -23,7 +25,7 @@ const IPLookup: React.FC = () => {
   const { dict, locale } = useI18n();
   const t = dict.ipLookup;
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'ip-lookup');
 
   const [ipInfo, setIpInfo] = useState<IPInfo | null>(null);
   const [loading, setLoading] = useState(false);
@@ -193,7 +195,7 @@ const IPLookup: React.FC = () => {
     </div>
   );
 
-    const infoSection = {
+    const infoSection = buildLocalizedInfo(locale, 'ip-lookup') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -22,6 +23,7 @@ const PasswordGenerator = ({ infoSection }: PasswordGeneratorProps) => {
   const { dict, locale } = useI18n();
   const t = dict.passwordGenerator;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'password-generator');
   const [length, setLength] = useState(16);
   const [useUppercase, setUseUppercase] = useState(true);
   const [useLowercase, setUseLowercase] = useState(true);
@@ -194,7 +196,7 @@ const PasswordGenerator = ({ infoSection }: PasswordGeneratorProps) => {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <p>{t.results.charCount}: {password.length}{isKo ? '자' : ' chars'}</p>
+            <p>{t.results.charCount}: {password.length}{L('자', ' chars')}</p>
             <p>{t.results.selectedTypes}: {[useUppercase && t.inputs.uppercase, useLowercase && t.inputs.lowercase, useNumbers && t.inputs.numbers, useSymbols && t.inputs.symbols].filter(Boolean).join(', ')}</p>
           </div>
         </>

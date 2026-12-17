@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import { BlockMath } from "react-katex";
 import FaqItem from "@/components/calculators/FaqItem";
 
@@ -334,7 +335,7 @@ export default function MolarityCalculatorPage() {
       description={t.description}
       inputSection={inputSection}
       resultSection={resultSection}
-      infoSection={infoSection(isKo)}
+      infoSection={buildLocalizedInfo(locale, 'molarity-calculator') ?? infoSection(isKo)}
       variant="split"
     />
   );

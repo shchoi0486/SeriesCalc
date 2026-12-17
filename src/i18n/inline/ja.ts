@@ -62,6 +62,9 @@ const jaInline: Record<string, Record<string, string>> = {
   'json-generator': {
     'Key-Value Pair': 'キーと値の組',
   },
+  'unit-converter': {
+    'Select unit to convert from': '変換元の単位を選択',
+  },
   'data-size-converter': {
     'What is the difference between binary (1024) and decimal (1000)?': '2進（1024）と10進（1000）の違いは何ですか。',
     'How do GB and GiB differ?': 'GBとGiBはどう違いますか。',

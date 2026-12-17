@@ -17,6 +17,7 @@ const group2 = ['flow', 'pressure', 'energy', 'mass', 'enthalpy'];
 
 const NewUnitConverter = ({ category }: { category: string }) => {
   const { dict, locale, unitSystem } = useI18n();
+  const L = makeL(locale, 'unit-converter');
   const t = dict.unitConverter;
   const categoryData = UNIT_DEFINITIONS[category];
 
@@ -62,7 +63,7 @@ const NewUnitConverter = ({ category }: { category: string }) => {
     <div>
       <div className="flex items-center gap-2 mb-4 relative flex-wrap sm:flex-nowrap">
         <select
-          aria-label="Select unit to convert from"
+          aria-label={L('변환할 단위 선택', 'Select unit to convert from')}
           value={fromUnit}
           onChange={(e) => setFromUnit(e.target.value)}
           className="w-full sm:w-[120px] border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-ring"

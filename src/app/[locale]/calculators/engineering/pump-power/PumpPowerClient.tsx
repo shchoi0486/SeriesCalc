@@ -5,6 +5,7 @@ import PumpPowerCalculator from '@/components/engineering-calculator/PumpPowerCa
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -20,8 +21,7 @@ interface PumpPowerCalculatorPageProps {
 export default function PumpPowerCalculatorPage({ infoSection }: PumpPowerCalculatorPageProps) {
   const { dict, unitSystem, locale } = useI18n();
   const t = dict.pumpPower;
-  const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'pump-power');
 
   return (
     <CalculatorLayout

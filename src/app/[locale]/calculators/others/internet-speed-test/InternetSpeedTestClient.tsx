@@ -8,6 +8,8 @@ import { Play, Square, RotateCcw, Wifi, Download, Upload, Clock } from 'lucide-r
 import TermGlossary from '@/components/calculators/TermGlossary';
 import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 type TestPhase = 'idle' | 'ping' | 'download' | 'upload' | 'complete';
 
@@ -22,7 +24,7 @@ const InternetSpeedTest: React.FC = () => {
   const { dict, locale } = useI18n();
   const t = dict.internetSpeedTest;
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'internet-speed-test');
 
   const [phase, setPhase] = useState<TestPhase>('idle');
   const [result, setResult] = useState<SpeedResult | null>(null);
@@ -283,7 +285,7 @@ const InternetSpeedTest: React.FC = () => {
     </div>
   );
 
-    const infoSection = {
+    const infoSection = buildLocalizedInfo(locale, 'internet-speed-test') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

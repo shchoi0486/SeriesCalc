@@ -6,6 +6,8 @@ import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./CurrencyConverterClient";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -22,11 +24,10 @@ function CurrencyConverterPage({
 }: {
   params: { locale: string };
 }) {
-  const isKo = params.locale === "ko";
   const dict = getDictionary(params.locale);
   const t = dict.currencyConverter;
 
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(params.locale, 'currency-converter');
 
   const faqs = [
     {
@@ -61,7 +62,7 @@ function CurrencyConverterPage({
     })),
   };
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'currency-converter') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

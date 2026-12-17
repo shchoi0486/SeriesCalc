@@ -7,6 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import FaqItem from '@/components/calculators/FaqItem';
 
 
@@ -15,6 +17,7 @@ const WeightLossCalculator = () => {
   const { dict, locale } = useI18n();
   const t = dict.weightLoss;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'weight-loss');
 
   const [currentWeight, setCurrentWeight] = useState('');
   const [targetWeight, setTargetWeight] = useState('');
@@ -132,7 +135,7 @@ const WeightLossCalculator = () => {
     </div>
   );
 
-  const infoSection = isKo ? (
+  const infoSection = buildLocalizedInfo(locale, 'weight-loss') ?? (isKo ? (
     {
       calculatorDescription: (
         <div className="space-y-4">
@@ -423,12 +426,12 @@ const WeightLossCalculator = () => {
         </div>
       ),
     }
-  );
+  ));
 
   return (
     <CalculatorsLayout
-      title={isKo ? '체중 감량 계산기' : 'Weight Loss Calculator'}
-      description={isKo ? '목표 체중 달성을 위한 일일 권장 칼로리와 예상 소요 시간을 계산합니다.' : 'Calculate the daily recommended calories and estimated time needed to reach your goal weight.'}
+      title={L('체중 감량 계산기', 'Weight Loss Calculator')}
+      description={L('목표 체중 달성을 위한 일일 권장 칼로리와 예상 소요 시간을 계산합니다.', 'Calculate the daily recommended calories and estimated time needed to reach your goal weight.')}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

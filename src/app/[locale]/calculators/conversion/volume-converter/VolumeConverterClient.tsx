@@ -7,6 +7,8 @@ import { Input } from '@/components/ui/input';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import { BlockMath } from "react-katex";
 
 const units = ['mL', 'L', 'gal', 'qt', 'pt', 'cup', 'fl oz', 'm³', 'cm³'] as const;
@@ -41,11 +43,11 @@ function formatNumber(n: number): string {
 }
 
 export default function VolumeConverter() {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   const t = dict.volumeConverter;
   const pathname = usePathname();
   const isKo = pathname.startsWith('/ko');
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'volume-converter');
 
   const [value, setValue] = useState('1');
   const [fromUnit, setFromUnit] = useState<Unit>(isKo ? 'L' : 'gal');
@@ -98,7 +100,7 @@ export default function VolumeConverter() {
     </div>
   );
 
-    const infoSection = {
+    const infoSection = buildLocalizedInfo(locale, 'volume-converter') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p dangerouslySetInnerHTML={{ __html: t.calculatorDescription.p1 }} />

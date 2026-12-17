@@ -4,6 +4,7 @@ import React from 'react';
 import TankCalculator from '@/components/engineering-calculator/TankCalculator';
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -19,8 +20,7 @@ interface TankCalculatorPageProps {
 export default function TankCalculatorPage({ infoSection }: TankCalculatorPageProps) {
   const { dict, locale } = useI18n();
   const t = dict.tankCalculator;
-  const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'tank');
 
   return (
     <CalculatorLayout

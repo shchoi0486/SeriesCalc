@@ -12,6 +12,7 @@ import TermGlossary from '@/components/calculators/TermGlossary';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from 'recharts';
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -27,6 +28,7 @@ interface CagrCalculatorProps {
 export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
   const { locale } = useI18n();
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'cagr');
   const [startValue, setStartValue] = useState<number>(10000000);
   const [endValue, setEndValue] = useState<number>(20000000);
   const [period, setPeriod] = useState<number>(5);
@@ -42,15 +44,15 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
 
   const calculate = () => {
     if (isNaN(startValue) || startValue <= 0) {
-      toast.error(isKo ? "초기 자산을 올바르게 입력해주세요." : "Please enter a valid starting value.");
+      toast.error(L("초기 자산을 올바르게 입력해주세요.", "Please enter a valid starting value."));
       return;
     }
     if (isNaN(endValue)) {
-      toast.error(isKo ? "최종 자산을 올바르게 입력해주세요." : "Please enter a valid ending value.");
+      toast.error(L("최종 자산을 올바르게 입력해주세요.", "Please enter a valid ending value."));
       return;
     }
     if (isNaN(period) || period <= 0) {
-      toast.error(isKo ? "투자 기간을 올바르게 입력해주세요." : "Please enter a valid investment period.");
+      toast.error(L("투자 기간을 올바르게 입력해주세요.", "Please enter a valid investment period."));
       return;
     }
 
@@ -59,7 +61,7 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
     if (isNaN(cagrValue) || !isFinite(cagrValue)) {
       setCagr(null);
       setChartData([]);
-      toast.error(isKo ? "계산 결과가 유효하지 않습니다. 입력값을 확인해주세요." : "The calculation result is invalid. Please check your inputs.");
+      toast.error(L("계산 결과가 유효하지 않습니다. 입력값을 확인해주세요.", "The calculation result is invalid. Please check your inputs."));
       return;
     }
 
@@ -74,13 +76,13 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
       };
     });
     setChartData(data);
-    toast.success(isKo ? "CAGR 계산이 완료되었습니다." : "CAGR calculation completed.");
+    toast.success(L("CAGR 계산이 완료되었습니다.", "CAGR calculation completed."));
   };
 
   const inputSection = (
     <div className="space-y-4">
       <div>
-        <Label htmlFor="startValue">{isKo ? '초기 자산 (원)' : 'Starting Value (KRW)'}</Label>
+        <Label htmlFor="startValue">{L('초기 자산 (원)', 'Starting Value (KRW)')}</Label>
         <Input
           id="startValue"
           value={startValue.toLocaleString()}
@@ -91,7 +93,7 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
         />
       </div>
       <div>
-        <Label htmlFor="endValue">{isKo ? '최종 자산 (원)' : 'Ending Value (KRW)'}</Label>
+        <Label htmlFor="endValue">{L('최종 자산 (원)', 'Ending Value (KRW)')}</Label>
         <Input
           id="endValue"
           value={endValue.toLocaleString()}
@@ -102,7 +104,7 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
         />
       </div>
       <div>
-        <Label htmlFor="period">{isKo ? '투자 기간 (년)' : 'Investment Period (years)'}</Label>
+        <Label htmlFor="period">{L('투자 기간 (년)', 'Investment Period (years)')}</Label>
         <Input
           id="period"
           value={period.toLocaleString()}
@@ -112,7 +114,7 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
           inputMode="numeric"
         />
       </div>
-      <Button onClick={calculate} className="w-full">{isKo ? '계산하기' : 'Calculate'}</Button>
+      <Button onClick={calculate} className="w-full">{L('계산하기', 'Calculate')}</Button>
     </div>
   );
 
@@ -121,29 +123,29 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
       {cagr !== null ? (
         <div className="space-y-4 w-full">
           <div className="text-center">
-            <p className="text-lg text-muted-foreground">{isKo ? '연평균 성장률 (CAGR)' : 'Compound Annual Growth Rate (CAGR)'}</p>
+            <p className="text-lg text-muted-foreground">{L('연평균 성장률 (CAGR)', 'Compound Annual Growth Rate (CAGR)')}</p>
             <p className="text-4xl sm:text-5xl font-bold text-primary">
               {cagr.toFixed(2)}%
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4 text-center">
             <div className="p-3 bg-muted rounded-lg">
-              <p className="text-xs text-muted-foreground">{isKo ? '총 성장률' : 'Total Growth'}</p>
+              <p className="text-xs text-muted-foreground">{L('총 성장률', 'Total Growth')}</p>
               <p className="text-lg font-bold text-foreground">
                 {((endValue / startValue - 1) * 100).toFixed(1)}%
               </p>
             </div>
             <div className="p-3 bg-muted rounded-lg">
-              <p className="text-xs text-muted-foreground">{isKo ? '원금 2배 기간' : 'Time to Double'}</p>
+              <p className="text-xs text-muted-foreground">{L('원금 2배 기간', 'Time to Double')}</p>
               <p className="text-lg font-bold text-foreground">
-                {cagr > 0 ? (Math.log(2) / Math.log(1 + cagr / 100)).toFixed(1) : '-'}{isKo ? '년' : ' yr'}
+                {cagr > 0 ? (Math.log(2) / Math.log(1 + cagr / 100)).toFixed(1) : '-'}{L('년', ' yr')}
               </p>
             </div>
           </div>
         </div>
       ) : (
         <div className="flex items-center justify-center h-full">
-          <p>{isKo ? '계산 결과가 여기에 표시됩니다.' : 'Calculation results will appear here.'}</p>
+          <p>{L('계산 결과가 여기에 표시됩니다.', 'Calculation results will appear here.')}</p>
         </div>
       )}
     </div>
@@ -153,8 +155,8 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
     <div>
       <div className="flex justify-end mb-2">
         <ToggleGroup type="single" value={view} onValueChange={(value) => value && setView(value)} size="sm">
-          <ToggleGroupItem value="chart">{isKo ? '차트' : 'Chart'}</ToggleGroupItem>
-          <ToggleGroupItem value="table">{isKo ? '표' : 'Table'}</ToggleGroupItem>
+          <ToggleGroupItem value="chart">{L('차트', 'Chart')}</ToggleGroupItem>
+          <ToggleGroupItem value="table">{L('표', 'Table')}</ToggleGroupItem>
         </ToggleGroup>
       </div>
       {view === 'chart' ? (
@@ -165,7 +167,7 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
             <YAxis tickFormatter={(value) => value.toLocaleString()} fontSize={12} />
             <RechartsTooltip formatter={(value: number) => isKo ? `${value.toLocaleString()} 원` : `${value.toLocaleString()} KRW`} />
             <Legend />
-            <Line type="monotone" dataKey="value" name={isKo ? '자산가치' : 'Asset Value'} stroke="hsl(var(--primary))" strokeWidth={2} activeDot={{ r: 8 }} />
+            <Line type="monotone" dataKey="value" name={L('자산가치', 'Asset Value')} stroke="hsl(var(--primary))" strokeWidth={2} activeDot={{ r: 8 }} />
           </LineChart>
         </ResponsiveContainer>
       ) : (
@@ -173,8 +175,8 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>{isKo ? '연도' : 'Year'}</TableHead>
-                <TableHead className="text-right">{isKo ? '자산가치 (원)' : 'Asset Value (KRW)'}</TableHead>
+                <TableHead>{L('연도', 'Year')}</TableHead>
+                <TableHead className="text-right">{L('자산가치 (원)', 'Asset Value (KRW)')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -193,10 +195,10 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
 
   return (
     <CalculatorsLayout
-      title={isKo ? 'CAGR (연평균 성장률) 계산기' : 'CAGR (Compound Annual Growth Rate) Calculator'}
-      description={isKo ? '투자의 연평균 성장률을 계산하여 성과를 측정합니다.' : 'Calculate the compound annual growth rate to measure investment performance.'}
+      title={L('CAGR (연평균 성장률) 계산기', 'CAGR (Compound Annual Growth Rate) Calculator')}
+      description={L('투자의 연평균 성장률을 계산하여 성과를 측정합니다.', 'Calculate the compound annual growth rate to measure investment performance.')}
       fullWidthSection={fullWidthSection}
-      fullWidthTitle={isKo ? '성장 추이' : 'Growth Trend'}
+      fullWidthTitle={L('성장 추이', 'Growth Trend')}
       inputSection={inputSection}
       resultSection={resultSection}
       infoSection={infoSection}

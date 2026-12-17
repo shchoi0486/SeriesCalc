@@ -4,6 +4,7 @@ import { useState } from 'react';
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -24,7 +25,8 @@ interface InflationCalculatorProps {
 export default function InflationCalculator({ infoSection }: InflationCalculatorProps) {
   const { locale } = useI18n();
   const isKo = locale === 'ko';
-  const currencySymbol = isKo ? '₩' : '$';
+  const L = makeL(locale, 'inflation-calculator');
+  const currencySymbol = L('₩', '$');
 
   const [pastAmount, setPastAmount] = useState('10000');
   const [pastIndex, setPastIndex] = useState('85');
@@ -74,7 +76,7 @@ export default function InflationCalculator({ infoSection }: InflationCalculator
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="pastIndex">{isKo ? '과거 연도 물가지수' : 'Past Year Price Index'}</Label>
+        <Label htmlFor="pastIndex">{L('과거 연도 물가지수', 'Past Year Price Index')}</Label>
         <Input
           id="pastIndex"
           value={pastIndex}
@@ -84,7 +86,7 @@ export default function InflationCalculator({ infoSection }: InflationCalculator
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="currentIndex">{isKo ? '현재 연도 물가지수' : 'Current Year Price Index'}</Label>
+        <Label htmlFor="currentIndex">{L('현재 연도 물가지수', 'Current Year Price Index')}</Label>
         <Input
           id="currentIndex"
           value={currentIndex}
@@ -94,7 +96,7 @@ export default function InflationCalculator({ infoSection }: InflationCalculator
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="years">{isKo ? '경과 연수' : 'Years Elapsed'}</Label>
+        <Label htmlFor="years">{L('경과 연수', 'Years Elapsed')}</Label>
         <Input
           id="years"
           value={years}
@@ -105,30 +107,30 @@ export default function InflationCalculator({ infoSection }: InflationCalculator
           min="1"
         />
       </div>
-      <Button onClick={handleCalculate} className="w-full">{isKo ? '계산하기' : 'Calculate'}</Button>
+      <Button onClick={handleCalculate} className="w-full">{L('계산하기', 'Calculate')}</Button>
     </div>
   );
 
   const resultSection = result ? (
     <Card>
       <CardHeader>
-        <CardTitle>{isKo ? '물가상승률 결과' : 'Inflation Result'}</CardTitle>
+        <CardTitle>{L('물가상승률 결과', 'Inflation Result')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="text-center">
-          <p className="text-muted-foreground">{isKo ? '현재 동일 구매력 금액' : 'Equivalent Purchasing Power'}</p>
+          <p className="text-muted-foreground">{L('현재 동일 구매력 금액', 'Equivalent Purchasing Power')}</p>
           <p className="text-3xl font-bold text-primary">{currencySymbol}{formatNumber(Math.round(result.currentEquivalent))}</p>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-muted-foreground">{isKo ? '구매력 변화' : 'Purchasing Power Change'}</span>
+          <span className="text-muted-foreground">{L('구매력 변화', 'Purchasing Power Change')}</span>
           <span className="font-bold text-destructive">+{result.purchasingPowerLossPercent.toFixed(2)}%</span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-muted-foreground">{isKo ? '연평균 물가상승률' : 'Avg Annual Inflation'}</span>
+          <span className="text-muted-foreground">{L('연평균 물가상승률', 'Avg Annual Inflation')}</span>
           <span className="font-semibold">{result.annualInflationRate.toFixed(2)}%</span>
         </div>
         <div className="flex justify-between items-center">
-          <span className="text-muted-foreground">{isKo ? '물가 배율' : 'Price Multiplier'}</span>
+          <span className="text-muted-foreground">{L('물가 배율', 'Price Multiplier')}</span>
           <span className="font-semibold">{result.multiplier.toFixed(4)}x</span>
         </div>
         <div className="p-3 bg-muted rounded-lg text-sm text-center">
@@ -141,14 +143,14 @@ export default function InflationCalculator({ infoSection }: InflationCalculator
     </Card>
   ) : (
     <div className="flex items-center justify-center h-40 text-muted-foreground">
-      {isKo ? '정보 입력 후 계산하기 버튼을 눌러주세요.' : 'Enter values and click Calculate.'}
+      {L('정보 입력 후 계산하기 버튼을 눌러주세요.', 'Enter values and click Calculate.')}
     </div>
   );
 
   return (
     <CalculatorsLayout
-      title={isKo ? '물가상승률 계산기' : 'Inflation Calculator'}
-      description={isKo ? '과거 금액의 현재 구매력과 연평균 물가상승률을 계산합니다.' : 'Calculate the current purchasing power of past amounts and average annual inflation.'}
+      title={L('물가상승률 계산기', 'Inflation Calculator')}
+      description={L('과거 금액의 현재 구매력과 연평균 물가상승률을 계산합니다.', 'Calculate the current purchasing power of past amounts and average annual inflation.')}
       inputSection={inputSection}
       resultSection={resultSection}
       infoSection={infoSection}

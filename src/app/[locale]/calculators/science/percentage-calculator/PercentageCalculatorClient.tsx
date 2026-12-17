@@ -9,6 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -24,7 +26,7 @@ interface PercentageCalculatorPageProps {
 export default function PercentageCalculatorPage({ infoSection }: PercentageCalculatorPageProps) {
   const { dict, locale } = useI18n();
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'percentage-calculator');
 
   const [mode1A, setMode1A] = useState('');
   const [mode1B, setMode1B] = useState('');

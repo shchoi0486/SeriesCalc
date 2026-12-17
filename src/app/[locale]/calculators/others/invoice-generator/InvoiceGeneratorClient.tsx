@@ -8,6 +8,8 @@ import { Plus, Trash2, Printer } from 'lucide-react';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 interface InvoiceItem {
   id: number;
@@ -34,7 +36,7 @@ const InvoiceGenerator: React.FC = () => {
   const { dict, locale } = useI18n();
   const t = dict.invoiceGenerator;
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'invoice-generator');
 
   const [invoice, setInvoice] = useState<InvoiceData>({
     companyName: '',
@@ -319,7 +321,7 @@ const InvoiceGenerator: React.FC = () => {
     </div>
   ) : null;
 
-    const infoSection = {
+    const infoSection = buildLocalizedInfo(locale, 'invoice-generator') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

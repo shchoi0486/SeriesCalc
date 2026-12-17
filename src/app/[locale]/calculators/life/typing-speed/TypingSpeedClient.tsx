@@ -5,6 +5,7 @@ import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -21,8 +22,9 @@ const TypingSpeed = ({ infoSection }: TypingSpeedProps) => {
   const { dict, locale } = useI18n();
   const t = dict.typingSpeed;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'typing-speed');
 
-  const sampleTexts = isKo
+  const sampleTexts = (t as unknown as { texts?: string[] }).texts ?? (isKo
     ? [
         "오늘 날씨가 정말 좋습니다. 산책하기 딱 좋은 날씨네요.",
         "프로그래밍은 논리적 사고력과 문제 해결 능력을 키워줍니다.",
@@ -46,7 +48,7 @@ const TypingSpeed = ({ infoSection }: TypingSpeedProps) => {
         "A healthy body and mind are the foundation of a happy life.",
         "Technology makes human life more convenient.",
         "Cooperation and communication are key to team success.",
-      ];
+      ]);
   const [text, setText] = useState('');
   const [userInput, setUserInput] = useState('');
   const [startTime, setStartTime] = useState<number | null>(null);
@@ -218,7 +220,7 @@ const TypingSpeed = ({ infoSection }: TypingSpeedProps) => {
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
                   <p className="text-sm text-muted-foreground">{t.elapsedTime}</p>
-                  <p className="text-xl font-bold">{elapsedTime}{isKo ? '초' : 's'}</p>
+                  <p className="text-xl font-bold">{elapsedTime}{L('초', 's')}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">{t.totalChars}</p>
@@ -252,7 +254,7 @@ const TypingSpeed = ({ infoSection }: TypingSpeedProps) => {
           <Card>
             <CardContent className="p-4 text-center">
               <p className="text-sm text-muted-foreground">{t.testInProgress}</p>
-              <p className="text-4xl font-bold text-blue-500">{elapsedTime}{isKo ? '초' : 's'}</p>
+              <p className="text-4xl font-bold text-blue-500">{elapsedTime}{L('초', 's')}</p>
               <p className="text-xs text-muted-foreground">{t.elapsedTime}</p>
             </CardContent>
           </Card>

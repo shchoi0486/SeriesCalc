@@ -6,6 +6,8 @@ import TermGlossary from '@/components/calculators/TermGlossary';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 import { toast } from 'sonner';
 interface InfoSection {
@@ -23,6 +25,7 @@ const DiscountCalculator = ({ infoSection }: DiscountCalculatorProps) => {
   const { dict, locale } = useI18n();
   const t = dict.discountCalculator;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'discount-calculator');
   const [originalPrice, setOriginalPrice] = useState('');
   const [discountRate, setDiscountRate] = useState('');
   const [salePrice, setSalePrice] = useState('');
@@ -122,11 +125,11 @@ const DiscountCalculator = ({ infoSection }: DiscountCalculatorProps) => {
         <div className="space-y-3">
           <div className="flex justify-between items-center">
             <span>{t.results.discountAmount}:</span>
-              <strong className="text-lg text-primary">{result.discountAmount.toLocaleString()}{isKo ? ' 원' : ' KRW'}</strong>
+              <strong className="text-lg text-primary">{result.discountAmount.toLocaleString()}{L(' 원', ' KRW')}</strong>
           </div>
           <div className="flex justify-between items-center">
             <span>{t.results.salePrice}:</span>
-              <strong className="text-2xl">{result.finalPrice.toLocaleString()}{isKo ? ' 원' : ' KRW'}</strong>
+              <strong className="text-2xl">{result.finalPrice.toLocaleString()}{L(' 원', ' KRW')}</strong>
           </div>
           {result.savedPercent !== undefined && (
             <div className="flex justify-between items-center">

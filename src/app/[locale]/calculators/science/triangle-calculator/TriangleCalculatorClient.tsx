@@ -8,6 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -23,7 +25,7 @@ interface TriangleCalculatorPageProps {
 export default function TriangleCalculatorPage({ infoSection }: TriangleCalculatorPageProps) {
   const { locale } = useI18n();
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'triangle-calculator');
 
   const [mode, setMode] = useState('SAS');
   const [inputs, setInputs] = useState<Record<string, string>>({});

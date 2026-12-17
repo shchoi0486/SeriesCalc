@@ -4,6 +4,8 @@ import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./PasswordGeneratorClient";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -19,11 +21,9 @@ function PasswordGeneratorPage({
   params,
 }: {
   params: { locale: string };
-}) {
-  const isKo = params.locale === "ko";
-  const dict = getDictionary(params.locale);
+}) {  const dict = getDictionary(params.locale);
   const t = dict.passwordGenerator;
-  const L = (koText: string, enText: string) => (isKo ? koText : enText);
+  const L = makeL(params.locale, 'password-generator');
 
   const faqs: { q: string; a: string }[] = [
     {
@@ -63,7 +63,7 @@ function PasswordGeneratorPage({
     },
   ];
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'password-generator') ?? {
     calculatorDescription: `
       <div className="space-y-4">
         <p className="text-lg font-semibold text-foreground">${t.descriptionContent.heading}</p>

@@ -8,6 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 function gcd(a: number, b: number): number {
   a = Math.abs(a);
@@ -37,7 +39,7 @@ interface FractionCalculatorPageProps {
 export default function FractionCalculatorPage({ infoSection }: FractionCalculatorPageProps) {
   const { locale } = useI18n();
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'fraction-calculator');
 
   const [num1, setNum1] = useState('');
   const [den1, setDen1] = useState('');

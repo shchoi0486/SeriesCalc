@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Copy, Check, Trash2 } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 import FaqItem from '@/components/calculators/FaqItem';
 
 const DOMAINS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'naver.com', 'daum.net'] as const;
@@ -29,7 +31,7 @@ const RandomEmailGenerator: React.FC = () => {
   const { dict, locale } = useI18n();
   const t = dict.randomEmailGenerator;
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'random-email-generator');
 
   const [domain, setDomain] = useState<DomainOption>('random');
   const [customDomain, setCustomDomain] = useState('');
@@ -163,7 +165,7 @@ const RandomEmailGenerator: React.FC = () => {
     </div>
   );
 
-    const infoSection = {
+    const infoSection = buildLocalizedInfo(locale, 'random-email-generator') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

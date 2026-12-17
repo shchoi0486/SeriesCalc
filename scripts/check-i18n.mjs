@@ -35,10 +35,13 @@ for (const p of paths) {
 const SHELL = new Set(['common', 'nav', 'home', 'footer', 'categories', 'subcategoryNames', 'calculatorNames', 'calculatorDescriptions', 'calculatorLayout']);
 const SHELL_COMMON = new Set(['searchPlaceholder', 'language', 'selectLanguage', 'theme', 'calculate', 'calculating', 'result', 'error', 'calculated', 'enterValues', 'clear', 'home', 'back', 'unitSystem', 'unitSystemMetric', 'unitSystemImperial', 'categories', 'moreTopics', 'basicUnits', 'engineeringUnits', 'unitCategories']);
 
-const jaSections = read('src/i18n/dictionaries/ja.calculators.ts');
-const esSections = read('src/i18n/dictionaries/es.calculators.ts');
-const jaInline = read('src/i18n/inline/ja.ts');
-const esInline = read('src/i18n/inline/es.ts');
+// 1차 배치 + 2차 배치 파일을 합쳐서 본다(배치는 파일만 나뉘고 형식은 같다).
+const readAll = (...paths) => paths.filter((p) => fs.existsSync(path.join(root, p))).map(read).join('\n');
+
+const jaSections = readAll('src/i18n/dictionaries/ja.calculators.ts', 'src/i18n/dictionaries/ja.calculators.batch2.ts');
+const esSections = readAll('src/i18n/dictionaries/es.calculators.ts', 'src/i18n/dictionaries/es.calculators.batch2.ts');
+const jaInline = readAll('src/i18n/inline/ja.ts', 'src/i18n/inline/ja.batch2.ts');
+const esInline = readAll('src/i18n/inline/es.ts', 'src/i18n/inline/es.batch2.ts');
 
 const hasSection = (src, key) => new RegExp(`^  ${key}: \\{`, 'm').test(src);
 const hasInline = (src, en) => {
@@ -60,7 +63,7 @@ function scanL(src) {
       j++;
       let buf = '';
       while (j < src.length) {
-        if (src[j] === '\\') { buf += src[j] + src[j + 1]; j += 2; continue; }
+        if (src[j] === '\\') { buf += src[j + 1]; j += 2; continue; } // 이스케이프는 값으로 되돌린다
         if (src[j] === q) { j++; return buf; }
         buf += src[j];
         j++;
@@ -124,8 +127,10 @@ for (const p of paths) {
 }
 
 // 4) calculatorNames
-const jaNames = /calculatorNames: \{([\s\S]*?)\n  \},/.exec(jaSections)?.[1] ?? '';
-const esNames = /calculatorNames: \{([\s\S]*?)\n  \},/.exec(esSections)?.[1] ?? '';
+// 배치 파일이 여러 개라 calculatorNames 블록도 여러 개일 수 있으므로 모두 모은다.
+const nameBlocks = (src) => [...src.matchAll(/calculatorNames: \{([\s\S]*?)\n  \},/g)].map((m) => m[1]).join('\n');
+const jaNames = nameBlocks(jaSections);
+const esNames = nameBlocks(esSections);
 for (const p of paths) {
   const id = p.split('/').pop();
   if (!jaNames.includes(`'${id}'`) && !jaNames.includes(`${id}:`)) errors.push(`ja calculatorNames 에 없습니다: ${id}`);

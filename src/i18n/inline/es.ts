@@ -62,6 +62,9 @@ const esInline: Record<string, Record<string, string>> = {
   'json-generator': {
     'Key-Value Pair': 'Par clave-valor',
   },
+  'unit-converter': {
+    'Select unit to convert from': 'Unidad de origen',
+  },
   'data-size-converter': {
     'What is the difference between binary (1024) and decimal (1000)?': '¿Cuál es la diferencia entre base binaria (1024) y decimal (1000)?',
     'How do GB and GiB differ?': '¿En qué se diferencian GB y GiB?',
