@@ -45,7 +45,9 @@ export default function CalculatorStructuredData({
   const calculatorsLabel = categories.titleSuffix
     ? String(categories.titleSuffix)
     : nav.all || 'Calculators';
-  const homeName = home.breadcrumbHome || home.home || 'Home';
+  // 사전에 '홈' 라벨이 따로 없으므로 로케일별로 짧게 정한다(영어 Home 이 ja·es 로 새지 않게).
+  const HOME_LABEL: Record<Locale, string> = { en: 'Home', ko: '홈', ja: 'ホーム', es: 'Inicio' };
+  const homeName = home.breadcrumbHome || HOME_LABEL[loc] || 'Home';
   const url = `${SITE_URL}/${loc}${path}`;
 
   const app = {

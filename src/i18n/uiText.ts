@@ -126,6 +126,7 @@ const ja: UiMap = {
   'Calculated with built-in reference rates (live lookup unavailable). Check your bank’s rate before transacting.':
     '内蔵の基準レートで計算しています（リアルタイム取得は不可）。取引前に銀行の適用レートを確認してください。',
   'Loading image...': '画像を読み込み中…',
+  'Loading 3D model...': '3Dモデルを読み込み中…',
 };
 
 const es: UiMap = {
@@ -245,6 +246,7 @@ const es: UiMap = {
   'Calculated with built-in reference rates (live lookup unavailable). Check your bank’s rate before transacting.':
     'Se ha calculado con tipos de referencia internos (sin consulta en tiempo real). Comprueba el tipo de tu banco antes de operar.',
   'Loading image...': 'Cargando imagen…',
+  'Loading 3D model...': 'Cargando modelo 3D…',
 };
 
 const MAPS: Record<string, UiMap> = { ja, es };

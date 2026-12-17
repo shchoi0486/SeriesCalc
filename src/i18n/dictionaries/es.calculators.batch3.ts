@@ -650,12 +650,6 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'En unidades SI: V = (1 ÷ n) × R^(2/3) × S^(1/2); en unidades imperiales: V = (1,486 ÷ n) × R^(2/3) × S^(1/2). R = A ÷ P y Q = V × A.',
       },
     },
-    npsh: {
-      details: {
-        title: 'Fórmulas y teoría detalladas',
-        content: '<div class="space-y-4"><h4>Fórmula del NPSHa</h4><p>NPSHa = (P<sub>surf</sub> − P<sub>vap</sub>) ÷ (ρ × g) ± Z − H<sub>f</sub></p><ul><li><strong>P<sub>surf</sub></strong>: presión en la superficie del líquido (atmosférica en depósito abierto)</li><li><strong>P<sub>vap</sub></strong>: presión de vapor a la temperatura del líquido</li><li><strong>Z</strong>: diferencia de altura entre superficie y aspiración (positiva si el nivel está por encima)</li><li><strong>H<sub>f</sub></strong>: pérdida de carga en la aspiración</li></ul><h4>Criterios de seguridad</h4><p>Cuanto mayor sea el NPSHa frente al NPSHr, más seguro será el funcionamiento. Se recomienda <strong>NPSHa &gt; 1,3 × NPSHr</strong>; con poco margen aparecen cavitación, ruido, vibración y erosión.</p><p>Sin dato de NPSHr, un NPSHa de 3 m o más se considera seguro, entre 2 y 3 m requiere atención y por debajo de 2 m es peligroso.</p></div>',
-      },
-    },
     ohmsLaw: {
       title: 'Calculadora de la ley de Ohm',
       description: 'Introduce dos de los valores tensión (V), corriente (I), resistencia (R) o potencia (P) para calcular el resto.',
@@ -1132,6 +1126,12 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
     generateButton: 'Generar acta',
     copyButton: 'Copiar Markdown',
     emptyPrompt: 'Rellena los datos de la reunión y pulsa «Generar acta».',
+  },
+  npshCalculator: {
+    details: {
+      title: 'Fórmulas y teoría detalladas',
+      content: '<div class="space-y-4"><h4>Fórmula del NPSHa</h4><p>NPSHa = (P<sub>surf</sub> − P<sub>vap</sub>) ÷ (ρ × g) ± Z − H<sub>f</sub></p><ul><li><strong>P<sub>surf</sub></strong>: presión en la superficie del líquido (atmosférica en depósito abierto)</li><li><strong>P<sub>vap</sub></strong>: presión de vapor a la temperatura del líquido</li><li><strong>Z</strong>: diferencia de altura entre superficie y aspiración (positiva si el nivel está por encima)</li><li><strong>H<sub>f</sub></strong>: pérdida de carga en la aspiración</li></ul><h4>Criterios de seguridad</h4><p>Cuanto mayor sea el NPSHa frente al NPSHr, más seguro será el funcionamiento. Se recomienda <strong>NPSHa &gt; 1,3 × NPSHr</strong>; con poco margen aparecen cavitación, ruido, vibración y erosión.</p><p>Sin dato de NPSHr, un NPSHa de 3 m o más se considera seguro, entre 2 y 3 m requiere atención y por debajo de 2 m es peligroso.</p></div>',
+    },
   },
   promptGenerator: {
     title: 'Generador de prompts',

@@ -650,12 +650,6 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'SI 単位系では V = (1 ÷ n) × R^(2/3) × S^(1/2)、ヤード・ポンド法では V = (1.486 ÷ n) × R^(2/3) × S^(1/2) です。R = A ÷ P（径深）で、流量 Q = V × A です。',
       },
     },
-    npsh: {
-      details: {
-        title: '計算式と理論の詳細',
-        content: '<div class="space-y-4"><h4>NPSHa の式</h4><p>NPSHa = (P<sub>surf</sub> − P<sub>vap</sub>) ÷ (ρ × g) ± Z − H<sub>f</sub></p><ul><li><strong>P<sub>surf</sub></strong>：吸込み液面の圧力（開放タンクなら大気圧）</li><li><strong>P<sub>vap</sub></strong>：液温での蒸気圧</li><li><strong>Z</strong>：液面とポンプ入口の高さ差（液面が上なら＋）</li><li><strong>H<sub>f</sub></strong>：吸込み側の摩擦損失</li></ul><h4>判定の目安</h4><p>NPSHa が NPSHr より十分大きいほど安全です。一般には <strong>NPSHa &gt; 1.3 × NPSHr</strong> が目安で、余裕が小さいとキャビテーション（気泡の発生と崩壊による壊食・振動・騒音）が起こります。</p><p>NPSHr が不明な場合は、NPSHa が 3 m 以上なら安全、2〜3 m は注意、2 m 未満は危険とされます。</p></div>',
-      },
-    },
     ohmsLaw: {
       title: 'オームの法則 計算機',
       description: '電圧 (V)、電流 (I)、抵抗 (R)、電力 (P) のうち2つを入力すると、残りの値を計算します。',
@@ -1132,6 +1126,12 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
     generateButton: '議事録を作成',
     copyButton: 'Markdownをコピー',
     emptyPrompt: '会議の情報を入力して「議事録を作成」を押してください。',
+  },
+  npshCalculator: {
+    details: {
+      title: '計算式と理論の詳細',
+      content: '<div class="space-y-4"><h4>NPSHa の式</h4><p>NPSHa = (P<sub>surf</sub> − P<sub>vap</sub>) ÷ (ρ × g) ± Z − H<sub>f</sub></p><ul><li><strong>P<sub>surf</sub></strong>：吸込み液面の圧力（開放タンクなら大気圧）</li><li><strong>P<sub>vap</sub></strong>：液温での蒸気圧</li><li><strong>Z</strong>：液面とポンプ入口の高さ差（液面が上なら＋）</li><li><strong>H<sub>f</sub></strong>：吸込み側の摩擦損失</li></ul><h4>判定の目安</h4><p>NPSHa が NPSHr より十分大きいほど安全です。一般には <strong>NPSHa &gt; 1.3 × NPSHr</strong> が目安で、余裕が小さいとキャビテーション（気泡の発生と崩壊による壊食・振動・騒音）が起こります。</p><p>NPSHr が不明な場合は、NPSHa が 3 m 以上なら安全、2〜3 m は注意、2 m 未満は危険とされます。</p></div>',
+    },
   },
   promptGenerator: {
     title: 'プロンプト生成ツール',

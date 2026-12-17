@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { uiText } from '@/i18n/uiText';
 import toast from 'react-hot-toast';
 import { Loader2, ChevronDown, ChevronUp } from 'lucide-react';
 import dynamic from 'next/dynamic';
@@ -10,10 +11,12 @@ import UnitSystemToggle from '@/components/calculators/UnitSystemToggle';
 // 3D 시각화 컴포넌트 (동적 로딩)
 function TankVizLoading() {
   const { locale } = useI18n();
-  const isEn = locale === 'en';
+  // 한국어는 그대로, ja·es 는 번역표, 그 밖(en)은 영어 원문.
+  const text =
+    locale === 'ko' ? '3D 모델 로딩 중...' : uiText(locale, 'Loading 3D model...');
   return (
     <div className="flex items-center justify-center h-full">
-      {isEn ? 'Loading 3D model...' : '3D 모델 로딩 중...'}
+      {text}
     </div>
   );
 }
