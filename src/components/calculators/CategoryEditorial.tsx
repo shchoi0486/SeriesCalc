@@ -1,4 +1,5 @@
 import React from 'react';
+import { CATEGORY_EDITORIAL_EXTRA } from './categoryEditorialExtra';
 
 interface Faq {
   q: string;
@@ -302,8 +303,21 @@ interface Props {
 
 export default function CategoryEditorial({ categoryId, locale }: Props) {
   const isKo = locale === 'ko';
-  const data = CONTENT[categoryId]?.[isKo ? 'ko' : 'en'];
+  const base = CONTENT[categoryId]?.[isKo ? 'ko' : 'en'];
+  // ja·es 는 이 카테고리 글도 해당 언어로 보여준다(영어 본문이 섞이지 않게).
+  const extra = locale === 'ja' || locale === 'es' ? CATEGORY_EDITORIAL_EXTRA[categoryId]?.[locale] : undefined;
+  const data = extra ?? base;
   if (!data) return null;
+  const guideTitle =
+    locale === 'ja' ? 'このカテゴリの計算機ガイド'
+    : locale === 'es' ? 'Guía de estas calculadoras'
+    : isKo ? '이 카테고리 계산기 활용 가이드'
+    : 'How to use these calculators';
+  const faqTitle =
+    locale === 'ja' ? 'よくある質問'
+    : locale === 'es' ? 'Preguntas frecuentes'
+    : isKo ? '자주 묻는 질문'
+    : 'Frequently asked questions';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -323,7 +337,7 @@ export default function CategoryEditorial({ categoryId, locale }: Props) {
       />
       <section className="rounded-2xl border bg-card p-6 sm:p-8 space-y-4">
         <h2 className="text-xl sm:text-2xl font-bold text-foreground">
-          {isKo ? '이 카테고리 계산기 활용 가이드' : 'How to use these calculators'}
+          {guideTitle}
         </h2>
         {data.intro.map((p, i) => (
           <p key={i} className="text-sm sm:text-base leading-relaxed text-muted-foreground">{p}</p>
@@ -345,7 +359,7 @@ export default function CategoryEditorial({ categoryId, locale }: Props) {
       </section>
       <section className="mt-6 rounded-2xl border bg-card p-6 sm:p-8">
         <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-4">
-          {isKo ? '자주 묻는 질문' : 'Frequently asked questions'}
+          {faqTitle}
         </h2>
         <div className="space-y-4">
           {data.faqs.map((f, i) => (
