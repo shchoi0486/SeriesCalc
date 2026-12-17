@@ -1,4 +1,5 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { BlockMath } from "react-katex";
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
@@ -126,5 +127,15 @@ export default function PropertyTaxCalculatorPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/property-tax-calculator"
+        category="finance"
+        id="property-tax-calculator"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

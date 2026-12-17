@@ -108,6 +108,24 @@ const ja: UiMap = {
   'Free Fall Calculator': '自由落下 計算機',
   'Calculate final velocity and distance from initial velocity and fall time.':
     '初速度と落下時間から最終速度と落下距離を計算します。',
+  'A voltage drop of less than 3% to 5% is generally recommended for optimal performance.':
+    '電圧降下は一般的に3〜5%以内に抑えることが推奨されます。',
+  'Calculations are based on Standard Atmospheric Pressure (101.325 kPa / 14.696 psi) at sea level.':
+    '計算は海面の標準大気圧（101.325 kPa / 14.696 psi）を前提としています。',
+  'Particles larger than': '粒径',
+  'are collected with >50% efficiency.': 'µm 以上の粒子は50%以上の効率で捕集されます。',
+  'Note: 1 µF = 0.000001 F': 'メモ：1 µF = 0.000001 F',
+  'Typical for water in steel pipe: ~1200 m/s or ~4000 ft/s':
+    '鋼管の水では約 1,200 m/s（約 4,000 ft/s）が目安です。',
+  'Typical value is ~0.61 for standard orifice plates.':
+    '標準的なオリフィス板では約0.61が目安です。',
+  'Max of td, tt, and nominal minimum based on diameter':
+    'td・tt・直径に応じた公称最小板厚のうち最大値',
+  'Rates updated': '基準レートの更新',
+  'mid-market (fees excluded)': '仲値（手数料別）',
+  'Calculated with built-in reference rates (live lookup unavailable). Check your bank’s rate before transacting.':
+    '内蔵の基準レートで計算しています（リアルタイム取得は不可）。取引前に銀行の適用レートを確認してください。',
+  'Loading image...': '画像を読み込み中…',
 };
 
 const es: UiMap = {
@@ -209,6 +227,24 @@ const es: UiMap = {
   'Free Fall Calculator': 'Calculadora de caída libre',
   'Calculate final velocity and distance from initial velocity and fall time.':
     'Calcula la velocidad final y la distancia a partir de la velocidad inicial y el tiempo de caída.',
+  'A voltage drop of less than 3% to 5% is generally recommended for optimal performance.':
+    'Se recomienda una caída de tensión inferior al 3-5 % para un funcionamiento óptimo.',
+  'Calculations are based on Standard Atmospheric Pressure (101.325 kPa / 14.696 psi) at sea level.':
+    'Los cálculos suponen la presión atmosférica estándar a nivel del mar (101,325 kPa / 14,696 psi).',
+  'Particles larger than': 'Partículas mayores de',
+  'are collected with >50% efficiency.': 'µm se capturan con una eficiencia superior al 50 %.',
+  'Note: 1 µF = 0.000001 F': 'Nota: 1 µF = 0,000001 F',
+  'Typical for water in steel pipe: ~1200 m/s or ~4000 ft/s':
+    'Valor típico para agua en tubería de acero: ~1.200 m/s (unos 4.000 ft/s).',
+  'Typical value is ~0.61 for standard orifice plates.':
+    'El valor típico es de unos 0,61 en diafragmas estándar.',
+  'Max of td, tt, and nominal minimum based on diameter':
+    'El mayor de td, tt y el mínimo nominal según el diámetro',
+  'Rates updated': 'Tipos actualizados',
+  'mid-market (fees excluded)': 'tipo medio (sin comisiones)',
+  'Calculated with built-in reference rates (live lookup unavailable). Check your bank’s rate before transacting.':
+    'Se ha calculado con tipos de referencia internos (sin consulta en tiempo real). Comprueba el tipo de tu banco antes de operar.',
+  'Loading image...': 'Cargando imagen…',
 };
 
 const MAPS: Record<string, UiMap> = { ja, es };

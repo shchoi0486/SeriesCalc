@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./WaterHammerClient";
 import { BlockMath } from "react-katex";
@@ -128,7 +129,17 @@ function WaterHammerPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/water-hammer"
+        category="engineering"
+        id="water-hammer"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function WaterHammerPageWithDict(props: { params: { locale: string } }) {

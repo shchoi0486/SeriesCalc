@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./PsychrometricClient";
 import { BlockMath } from "react-katex";
@@ -136,7 +137,17 @@ function PsychrometricPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/psychrometric"
+        category="engineering"
+        id="psychrometric"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function PsychrometricPageWithDict(props: { params: { locale: string } }) {

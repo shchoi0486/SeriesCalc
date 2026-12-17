@@ -1,4 +1,5 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./StockCompoundInterestClient";
@@ -106,5 +107,15 @@ export default function StockCompoundInterestPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/stock-compound-interest"
+        category="finance"
+        id="stock-compound-interest"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

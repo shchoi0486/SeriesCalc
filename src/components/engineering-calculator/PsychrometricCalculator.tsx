@@ -128,7 +128,7 @@ const PsychrometricCalculator = () => {
 
             <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-md border border-blue-100 dark:border-blue-800">
               <p className="text-xs text-blue-800 dark:text-blue-300">
-                Calculations are based on Standard Atmospheric Pressure (101.325 kPa / 14.696 psi) at sea level.
+                {uiText(locale, 'Calculations are based on Standard Atmospheric Pressure (101.325 kPa / 14.696 psi) at sea level.')}
               </p>
             </div>
 

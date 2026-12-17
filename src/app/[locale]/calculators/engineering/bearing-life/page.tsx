@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./BearingLifeClient";
 import { BlockMath } from "react-katex";
@@ -121,7 +122,17 @@ function BearingLifePage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/bearing-life"
+        category="engineering"
+        id="bearing-life"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function BearingLifePageWithDict(props: { params: { locale: string } }) {

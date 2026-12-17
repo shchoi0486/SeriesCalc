@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./TorquePowerClient";
 import { BlockMath } from "react-katex";
@@ -124,7 +125,17 @@ function TorquePowerPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/torque-power"
+        category="engineering"
+        id="torque-power"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function TorquePowerPageWithDict(props: { params: { locale: string } }) {

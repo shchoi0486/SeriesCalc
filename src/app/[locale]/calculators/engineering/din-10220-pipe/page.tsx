@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./Din10220PipeClient";
 import { BlockMath } from "react-katex";
@@ -128,7 +129,17 @@ function Din10220PipePage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/din-10220-pipe"
+        category="engineering"
+        id="din-10220-pipe"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function Din10220PipePageWithDict(props: { params: { locale: string } }) {

@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./Iso1127PipeClient";
 import { BlockMath } from "react-katex";
@@ -120,7 +121,17 @@ function Iso1127PipePage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/iso-1127-pipe"
+        category="engineering"
+        id="iso-1127-pipe"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function Iso1127PipePageWithDict(props: { params: { locale: string } }) {

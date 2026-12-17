@@ -182,7 +182,7 @@ const OrificeFlowCalculator = () => {
             <div className="space-y-2">
               <Label>{t?.inputs?.dischargeCoefficient || 'Discharge Coefficient (Cd)'}</Label>
               <Input type="number" value={cd} onChange={(e) => setCd(Number(e.target.value))} min={0.5} max={1} step={0.01} className="min-w-0" />
-              <p className="text-xs text-muted-foreground mt-1">Typical value is ~0.61 for standard orifice plates.</p>
+              <p className="text-xs text-muted-foreground mt-1">{uiText(locale, 'Typical value is ~0.61 for standard orifice plates.')}</p>
             </div>
 
             {beta >= 1 && (

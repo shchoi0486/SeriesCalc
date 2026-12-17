@@ -1,5 +1,6 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
 
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./EarlyRepaymentFeeClient";
@@ -43,7 +44,17 @@ function EarlyRepaymentFeePage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/early-repayment-fee"
+        category="finance"
+        id="early-repayment-fee"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function EarlyRepaymentFeePageWithDict(props: { params: { locale: string } }) {

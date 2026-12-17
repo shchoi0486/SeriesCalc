@@ -266,7 +266,7 @@ const Api650TankCalculator = () => {
                     {requiredThickness.toFixed(3)} <span className="text-lg font-normal text-muted-foreground">{thkUnit}</span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-2 text-center">
-                    (Max of td, tt, and nominal minimum based on diameter)
+                    {uiText(locale, 'Max of td, tt, and nominal minimum based on diameter')}
                   </p>
                 </div>
               </div>

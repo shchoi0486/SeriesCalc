@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { uiText } from '@/i18n/uiText';
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout';
 import { Input } from '@/components/ui/input';
 import TermGlossary from '@/components/calculators/TermGlossary';
@@ -68,7 +69,7 @@ interface CurrencyConverterProps {
 }
 
 export default function CurrencyConverter({ infoSection }: CurrencyConverterProps) {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   const t = dict.currencyConverter;
   const pathname = usePathname();
   const isKo = pathname.startsWith('/ko');
@@ -152,10 +153,10 @@ export default function CurrencyConverter({ infoSection }: CurrencyConverterProp
         {rateDate
           ? isKo
             ? `기준 환율 갱신: ${rateDate} UTC · 중간환율(수수료 미포함)`
-            : `Rates updated: ${rateDate} UTC · mid-market (fees excluded)`
+            : `${uiText(locale, 'Rates updated')}: ${rateDate} UTC · ${uiText(locale, 'mid-market (fees excluded)')}`
           : isKo
             ? '내장 기준 환율로 계산했습니다(실시간 조회 불가). 실제 거래 전 은행 고시 환율을 확인하세요.'
-            : 'Calculated with built-in reference rates (live lookup unavailable). Check your bank’s rate before transacting.'}
+            : uiText(locale, 'Calculated with built-in reference rates (live lookup unavailable). Check your bank’s rate before transacting.')}
       </p>
     </div>
   );

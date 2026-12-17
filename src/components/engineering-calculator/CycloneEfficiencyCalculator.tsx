@@ -154,7 +154,7 @@ const CycloneEfficiencyCalculator = () => {
                   {cutSize.toFixed(2)} <span className="text-xl font-normal text-muted-foreground">µm</span>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2 text-center">
-                  Particles larger than {cutSize.toFixed(1)} µm are collected with &gt;50% efficiency.
+                  {uiText(locale, 'Particles larger than')} {cutSize.toFixed(1)} µm {uiText(locale, 'are collected with >50% efficiency.')}
                 </p>
               </div>
             </CardContent>

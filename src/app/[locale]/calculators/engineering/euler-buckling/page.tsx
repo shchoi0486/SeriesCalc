@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./EulerBucklingClient";
 import { BlockMath } from "react-katex";
@@ -119,7 +120,17 @@ function EulerBucklingPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/euler-buckling"
+        category="engineering"
+        id="euler-buckling"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function EulerBucklingPageWithDict(props: { params: { locale: string } }) {

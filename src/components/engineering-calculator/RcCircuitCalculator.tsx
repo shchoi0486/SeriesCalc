@@ -49,7 +49,7 @@ const RcCircuitCalculator = () => {
                 <Input type="number" value={capacitance} onChange={(e) => setCapacitance(Number(e.target.value))} min={0.000000001} className="min-w-0" />
                 <span className="flex items-center justify-center bg-muted px-3 rounded-md border shrink-0 w-16 text-sm">F</span>
               </div>
-              <p className="text-xs text-muted-foreground mt-1">Note: 1 µF = 0.000001 F</p>
+              <p className="text-xs text-muted-foreground mt-1">{uiText(locale, 'Note: 1 µF = 0.000001 F')}</p>
             </div>
 
             <div className="space-y-2">

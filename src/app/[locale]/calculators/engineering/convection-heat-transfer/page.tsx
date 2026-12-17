@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./ConvectionHeatTransferClient";
 import { BlockMath } from "react-katex";
@@ -144,5 +145,15 @@ export default function ConvectionHeatTransferPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/convection-heat-transfer"
+        category="engineering"
+        id="convection-heat-transfer"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

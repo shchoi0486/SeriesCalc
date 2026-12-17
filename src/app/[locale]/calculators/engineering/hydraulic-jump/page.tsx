@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./HydraulicJumpClient";
 import { BlockMath } from "react-katex";
@@ -120,7 +121,17 @@ function HydraulicJumpPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/hydraulic-jump"
+        category="engineering"
+        id="hydraulic-jump"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function HydraulicJumpPageWithDict(props: { params: { locale: string } }) {

@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./WireGaugeClient";
 import { BlockMath } from "react-katex";
@@ -122,5 +123,15 @@ export default function WireGaugePage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/wire-gauge"
+        category="engineering"
+        id="wire-gauge"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

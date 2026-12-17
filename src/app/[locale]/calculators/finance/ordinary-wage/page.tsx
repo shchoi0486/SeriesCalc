@@ -1,4 +1,5 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { BlockMath } from "react-katex";
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
@@ -131,5 +132,15 @@ export default function OrdinaryWagePage({
     )
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/ordinary-wage"
+        category="finance"
+        id="ordinary-wage"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

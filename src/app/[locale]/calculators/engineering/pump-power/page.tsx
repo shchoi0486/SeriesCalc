@@ -1,5 +1,6 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
 
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./PumpPowerClient";
@@ -137,7 +138,17 @@ function PumpPowerPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/pump-power"
+        category="engineering"
+        id="pump-power"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function PumpPowerPageWithDict(props: { params: { locale: string } }) {

@@ -1,5 +1,6 @@
 
 import { BlockMath } from "react-katex";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./DewPointClient";
@@ -120,5 +121,15 @@ export default function DewPointPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/dew-point"
+        category="engineering"
+        id="dew-point"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

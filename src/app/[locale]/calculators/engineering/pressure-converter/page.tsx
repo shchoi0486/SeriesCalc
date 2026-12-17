@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./PressureConverterClient";
 import { BlockMath } from "react-katex";
@@ -112,5 +113,15 @@ export default function PressureConverterPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/pressure-converter"
+        category="engineering"
+        id="pressure-converter"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./BeamDeflectionClient";
 import { BlockMath } from "react-katex";
@@ -120,7 +121,17 @@ function BeamDeflectionPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/beam-deflection"
+        category="engineering"
+        id="beam-deflection"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function BeamDeflectionPageWithDict(props: { params: { locale: string } }) {

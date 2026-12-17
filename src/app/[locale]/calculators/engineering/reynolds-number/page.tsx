@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./ReynoldsNumberClient";
 import { BlockMath } from "react-katex";
@@ -127,7 +128,17 @@ function ReynoldsNumberPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/reynolds-number"
+        category="engineering"
+        id="reynolds-number"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function ReynoldsNumberPageWithDict(props: { params: { locale: string } }) {

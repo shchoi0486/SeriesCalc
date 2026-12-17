@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./ManningsEquationClient";
 import { BlockMath } from "react-katex";
@@ -124,7 +125,17 @@ function ManningsEquationPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/mannings-equation"
+        category="engineering"
+        id="mannings-equation"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function ManningsEquationPageWithDict(props: { params: { locale: string } }) {

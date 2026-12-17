@@ -1,5 +1,6 @@
 import MethodNotes from "@/components/calculators/MethodNotes";
 
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { BlockMath } from "react-katex";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
@@ -139,7 +140,17 @@ function NpshPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/npsh"
+        category="engineering"
+        id="npsh"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function NpshPageWithDict(props: { params: { locale: string } }) {

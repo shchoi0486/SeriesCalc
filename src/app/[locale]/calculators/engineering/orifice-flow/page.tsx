@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./OrificeFlowClient";
 import { BlockMath } from "react-katex";
@@ -123,7 +124,17 @@ function OrificeFlowPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/orifice-flow"
+        category="engineering"
+        id="orifice-flow"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function OrificeFlowPageWithDict(props: { params: { locale: string } }) {

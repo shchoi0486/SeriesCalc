@@ -1,4 +1,5 @@
 import { BlockMath } from "react-katex";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import TermGlossary from "@/components/calculators/TermGlossary";
 
 import type { Metadata } from "next";
@@ -50,7 +51,17 @@ function DtiPage({
       ),
     };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/dti"
+        category="finance"
+        id="dti"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function DtiPageWithDict(props: { params: { locale: string } }) {

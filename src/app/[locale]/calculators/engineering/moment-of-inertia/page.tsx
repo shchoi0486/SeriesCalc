@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./MomentOfInertiaClient";
 import { BlockMath } from "react-katex";
@@ -128,5 +129,15 @@ export default function MomentOfInertiaPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/moment-of-inertia"
+        category="engineering"
+        id="moment-of-inertia"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { BlockMath } from "react-katex";
 import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 import TermGlossary from "@/components/calculators/TermGlossary";
@@ -94,5 +95,15 @@ export default function CagrPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSectionContent} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/cagr"
+        category="finance"
+        id="cagr"
+      />
+      <CalculatorClient infoSection={infoSectionContent} />
+    </>
+  );
 }

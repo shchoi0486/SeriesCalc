@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./PumpAffinityClient";
 import { BlockMath } from "react-katex";
@@ -129,7 +130,17 @@ function PumpAffinityPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/pump-affinity"
+        category="engineering"
+        id="pump-affinity"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function PumpAffinityPageWithDict(props: { params: { locale: string } }) {

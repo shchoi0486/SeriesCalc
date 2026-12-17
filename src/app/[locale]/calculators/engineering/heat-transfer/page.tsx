@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./HeatTransferClient";
 import { BlockMath } from "react-katex";
@@ -128,7 +129,17 @@ function HeatTransferPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/heat-transfer"
+        category="engineering"
+        id="heat-transfer"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function HeatTransferPageWithDict(props: { params: { locale: string } }) {

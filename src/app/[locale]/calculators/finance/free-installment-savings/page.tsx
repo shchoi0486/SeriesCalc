@@ -1,4 +1,5 @@
-﻿import TermGlossary from "@/components/calculators/TermGlossary";
+import TermGlossary from "@/components/calculators/TermGlossary";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { BlockMath } from "react-katex";
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
@@ -151,5 +152,15 @@ export default function FreeInstallmentSavingsPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/free-installment-savings"
+        category="finance"
+        id="free-installment-savings"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

@@ -1,4 +1,5 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { BlockMath } from "react-katex";
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
@@ -81,5 +82,15 @@ export default function IncomeTaxCalculatorPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/income-tax-calculator"
+        category="finance"
+        id="income-tax-calculator"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

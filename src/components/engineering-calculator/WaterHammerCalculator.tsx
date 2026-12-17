@@ -127,7 +127,7 @@ const WaterHammerCalculator = () => {
                   ))}
                 </select>
               </div>
-              <p className="text-xs text-muted-foreground mt-1">Typical for water in steel pipe: ~1200 m/s or ~4000 ft/s</p>
+              <p className="text-xs text-muted-foreground mt-1">{uiText(locale, 'Typical for water in steel pipe: ~1200 m/s or ~4000 ft/s')}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -195,7 +195,7 @@ const WaterHammerCalculator = () => {
                   </span>
                 </div>
                 <p className="text-xs text-red-400 mt-2 font-medium">
-                  This is the ADDED pressure on top of the static pressure.
+                  {uiText(locale, 'This is the ADDED pressure on top of the static pressure.')}
                 </p>
               </div>
             </CardContent>

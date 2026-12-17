@@ -1,5 +1,6 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
 
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./MeetingNotesClient";
@@ -100,7 +101,17 @@ function MeetingNotesPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/ai-tools/meeting-notes"
+        category="ai-tools"
+        id="meeting-notes"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function MeetingNotesPageWithDict(props: { params: { locale: string } }) {

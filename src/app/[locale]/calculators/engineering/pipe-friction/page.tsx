@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./PipeFrictionClient";
 import { BlockMath } from "react-katex";
@@ -123,7 +124,17 @@ function PipeFrictionPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/pipe-friction"
+        category="engineering"
+        id="pipe-friction"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function PipeFrictionPageWithDict(props: { params: { locale: string } }) {

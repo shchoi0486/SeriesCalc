@@ -1,5 +1,6 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
 
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./TextSummarizerClient";
@@ -102,7 +103,17 @@ function TextSummarizerPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/ai-tools/text-summarizer"
+        category="ai-tools"
+        id="text-summarizer"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function TextSummarizerPageWithDict(props: { params: { locale: string } }) {

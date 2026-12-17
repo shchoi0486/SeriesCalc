@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./DuctFrictionClient";
 import { BlockMath } from "react-katex";
@@ -126,7 +127,17 @@ function DuctFrictionPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/duct-friction"
+        category="engineering"
+        id="duct-friction"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function DuctFrictionPageWithDict(props: { params: { locale: string } }) {

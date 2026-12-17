@@ -1,5 +1,5 @@
 /**
- * ja 사전 — 3차 배치(50개 계산기).
+ * ja 사전 — 3차 배치(51개 계산기).
  *
  * 작업용 생성기(scratch/b3_gen.py + scratch/b3_specs)로 만든 파일이다.
  * 1·2차 배치와 deepMerge 로 합친다.
@@ -34,6 +34,7 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
     lmtd: 'LMTD（対数平均温度差）計算機',
     'mannings-equation': 'マニング式 計算機',
     'meeting-notes': '議事録ジェネレーター',
+    npsh: 'NPSH計算機',
     'ohms-law': 'オームの法則 計算機',
     'orifice-flow': 'オリフィス流量 計算機',
     'pipe-friction': '配管摩擦損失 計算機',
@@ -86,6 +87,7 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
     lmtd: '熱交換器の対数平均温度差を計算します。',
     'mannings-equation': '開水路の流速と流量をマニング式で求めます。',
     'meeting-notes': '会議の議題・決定・アクション項目をMarkdownの議事録にまとめます。',
+    npsh: 'ポンプの有効吸込みヘッド（NPSHa）を求め、キャビテーションの余裕を確認します。',
     'ohms-law': '電圧・電流・抵抗・電力のうち2つから残りの値を求めます。',
     'orifice-flow': 'オリフィス板を流れる流量をベルヌーイの式と流出係数から求めます。',
     'pipe-friction': 'ダルシー・ワイスバッハ式で配管の摩擦損失と圧力損失を求めます。',
@@ -646,6 +648,12 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
       details: {
         title: '📚 マニング式',
         description: 'SI 単位系では V = (1 ÷ n) × R^(2/3) × S^(1/2)、ヤード・ポンド法では V = (1.486 ÷ n) × R^(2/3) × S^(1/2) です。R = A ÷ P（径深）で、流量 Q = V × A です。',
+      },
+    },
+    npsh: {
+      details: {
+        title: '計算式と理論の詳細',
+        content: '<div class="space-y-4"><h4>NPSHa の式</h4><p>NPSHa = (P<sub>surf</sub> − P<sub>vap</sub>) ÷ (ρ × g) ± Z − H<sub>f</sub></p><ul><li><strong>P<sub>surf</sub></strong>：吸込み液面の圧力（開放タンクなら大気圧）</li><li><strong>P<sub>vap</sub></strong>：液温での蒸気圧</li><li><strong>Z</strong>：液面とポンプ入口の高さ差（液面が上なら＋）</li><li><strong>H<sub>f</sub></strong>：吸込み側の摩擦損失</li></ul><h4>判定の目安</h4><p>NPSHa が NPSHr より十分大きいほど安全です。一般には <strong>NPSHa &gt; 1.3 × NPSHr</strong> が目安で、余裕が小さいとキャビテーション（気泡の発生と崩壊による壊食・振動・騒音）が起こります。</p><p>NPSHr が不明な場合は、NPSHa が 3 m 以上なら安全、2〜3 m は注意、2 m 未満は危険とされます。</p></div>',
       },
     },
     ohmsLaw: {

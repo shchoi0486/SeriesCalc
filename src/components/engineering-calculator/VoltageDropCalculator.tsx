@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { uiText } from '@/i18n/uiText';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 export default function VoltageDropCalculator() {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   const t = dict?.common?.voltageDrop;
 
   // Unit system state
@@ -251,7 +252,7 @@ export default function VoltageDropCalculator() {
               </div>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
-              * A voltage drop of less than 3% to 5% is generally recommended for optimal performance.
+              * {uiText(locale, 'A voltage drop of less than 3% to 5% is generally recommended for optimal performance.')}
             </p>
           </div>
         </div>

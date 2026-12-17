@@ -1,4 +1,5 @@
 import MethodNotes from "@/components/calculators/MethodNotes";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import TermGlossary from "@/components/calculators/TermGlossary";
 
 import type { Metadata } from "next";
@@ -72,7 +73,17 @@ function LoanInterestPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/loan-interest"
+        category="finance"
+        id="loan-interest"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function LoanInterestPageWithDict(props: { params: { locale: string } }) {

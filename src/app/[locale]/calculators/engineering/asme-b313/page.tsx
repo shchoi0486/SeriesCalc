@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./AsmeB313Client";
 import { BlockMath } from "react-katex";
@@ -130,7 +131,17 @@ function AsmeB313Page({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/asme-b313"
+        category="engineering"
+        id="asme-b313"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function AsmeB313PageWithDict(props: { params: { locale: string } }) {

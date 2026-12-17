@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { uiText } from '@/i18n/uiText';
 import Image from 'next/image';
 import { useI18n } from '@/i18n/I18nProvider';
 
@@ -207,7 +208,7 @@ export default function TankVisualization({
         <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-800">
           <div className="text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">{isKo ? '이미지 로딩 중...' : 'Loading image...'}</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{isKo ? '이미지 로딩 중...' : uiText(locale, 'Loading image...')}</p>
           </div>
         </div>
       )}

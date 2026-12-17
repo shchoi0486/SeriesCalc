@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./Asce7WindLoadClient";
 import { BlockMath } from "react-katex";
@@ -137,7 +138,17 @@ function Asce7WindLoadPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/asce7-wind-load"
+        category="engineering"
+        id="asce7-wind-load"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function Asce7WindLoadPageWithDict(props: { params: { locale: string } }) {

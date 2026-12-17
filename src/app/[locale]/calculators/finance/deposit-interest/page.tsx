@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./DepositInterestClient";
 import PageDictProvider from "@/i18n/PageDictProvider";
@@ -12,8 +13,18 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/finance/deposit-interest", "finance", "deposit-interest");
 }
 
-function Page() {
-  return <CalculatorClient />;
+function Page({ params }: { params: { locale: string } }) {
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/deposit-interest"
+        category="finance"
+        id="deposit-interest"
+      />
+      <CalculatorClient />
+    </>
+  );
 }
 
 export default function PageWithDict(props: { params: { locale: string } }) {
@@ -22,7 +33,7 @@ export default function PageWithDict(props: { params: { locale: string } }) {
       locale={props.params.locale}
       sections={getPageDict(props.params.locale, ['depositInterest'])}
     >
-      <Page />
+      <Page {...props} />
     </PageDictProvider>
   );
 }

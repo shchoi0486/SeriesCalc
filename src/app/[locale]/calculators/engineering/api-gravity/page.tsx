@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./ApiGravityClient";
 import { BlockMath } from "react-katex";
@@ -137,7 +138,17 @@ function ApiGravityPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/api-gravity"
+        category="engineering"
+        id="api-gravity"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function ApiGravityPageWithDict(props: { params: { locale: string } }) {

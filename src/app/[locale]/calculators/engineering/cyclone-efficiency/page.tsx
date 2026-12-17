@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./CycloneEfficiencyClient";
 import { BlockMath } from "react-katex";
@@ -130,7 +131,17 @@ function CycloneEfficiencyPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/cyclone-efficiency"
+        category="engineering"
+        id="cyclone-efficiency"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function CycloneEfficiencyPageWithDict(props: { params: { locale: string } }) {

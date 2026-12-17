@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./ThermalExpansionClient";
 import { BlockMath } from "react-katex";
@@ -122,7 +123,17 @@ function ThermalExpansionPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/thermal-expansion"
+        category="engineering"
+        id="thermal-expansion"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function ThermalExpansionPageWithDict(props: { params: { locale: string } }) {

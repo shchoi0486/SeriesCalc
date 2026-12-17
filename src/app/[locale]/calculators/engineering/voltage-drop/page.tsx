@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./VoltageDropClient";
 import { BlockMath } from "react-katex";
@@ -130,7 +131,17 @@ function VoltageDropPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/voltage-drop"
+        category="engineering"
+        id="voltage-drop"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function VoltageDropPageWithDict(props: { params: { locale: string } }) {

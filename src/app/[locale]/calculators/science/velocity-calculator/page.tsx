@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./VelocityCalculatorClient";
 import PageDictProvider from "@/i18n/PageDictProvider";
@@ -12,8 +13,18 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/science/velocity-calculator", "science", "velocity-calculator");
 }
 
-function Page() {
-  return <CalculatorClient />;
+function Page({ params }: { params: { locale: string } }) {
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/science/velocity-calculator"
+        category="science"
+        id="velocity-calculator"
+      />
+      <CalculatorClient />
+    </>
+  );
 }
 
 export default function PageWithDict(props: { params: { locale: string } }) {
@@ -22,7 +33,7 @@ export default function PageWithDict(props: { params: { locale: string } }) {
       locale={props.params.locale}
       sections={getPageDict(props.params.locale, ['velocityCalculator'])}
     >
-      <Page />
+      <Page {...props} />
     </PageDictProvider>
   );
 }

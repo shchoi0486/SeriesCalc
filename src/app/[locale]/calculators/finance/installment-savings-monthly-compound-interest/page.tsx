@@ -1,4 +1,5 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./InstallmentSavingsMonthlyCompoundInterestClient";
@@ -127,5 +128,15 @@ export default function InstallmentSavingsMonthlyCompoundInterestPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/installment-savings-monthly-compound-interest"
+        category="finance"
+        id="installment-savings-monthly-compound-interest"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

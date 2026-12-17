@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./BmiCalculatorClient";
 import PageDictProvider from "@/i18n/PageDictProvider";
@@ -12,8 +13,18 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/life/bmi-calculator", "life", "bmi-calculator");
 }
 
-function Page() {
-  return <CalculatorClient />;
+function Page({ params }: { params: { locale: string } }) {
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/life/bmi-calculator"
+        category="life"
+        id="bmi-calculator"
+      />
+      <CalculatorClient />
+    </>
+  );
 }
 
 export default function PageWithDict(props: { params: { locale: string } }) {
@@ -22,7 +33,7 @@ export default function PageWithDict(props: { params: { locale: string } }) {
       locale={props.params.locale}
       sections={getPageDict(props.params.locale, ['bmiCalculator'])}
     >
-      <Page />
+      <Page {...props} />
     </PageDictProvider>
   );
 }

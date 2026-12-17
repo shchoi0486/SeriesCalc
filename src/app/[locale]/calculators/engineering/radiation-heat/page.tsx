@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./RadiationHeatClient";
 import { BlockMath } from "react-katex";
@@ -129,7 +130,17 @@ function RadiationHeatPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/radiation-heat"
+        category="engineering"
+        id="radiation-heat"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function RadiationHeatPageWithDict(props: { params: { locale: string } }) {

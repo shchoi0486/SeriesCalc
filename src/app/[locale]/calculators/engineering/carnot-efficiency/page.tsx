@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./CarnotEfficiencyClient";
 import { BlockMath } from "react-katex";
@@ -117,7 +118,17 @@ function CarnotEfficiencyPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/engineering/carnot-efficiency"
+        category="engineering"
+        id="carnot-efficiency"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function CarnotEfficiencyPageWithDict(props: { params: { locale: string } }) {

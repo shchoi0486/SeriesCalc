@@ -1,4 +1,5 @@
 import { BlockMath } from "react-katex";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import TermGlossary from "@/components/calculators/TermGlossary";
 
 import type { Metadata } from "next";
@@ -56,7 +57,17 @@ function CompoundInterestPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/compound-interest"
+        category="finance"
+        id="compound-interest"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function CompoundInterestPageWithDict(props: { params: { locale: string } }) {

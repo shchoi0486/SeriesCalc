@@ -1,4 +1,5 @@
-﻿import TermGlossary from "@/components/calculators/TermGlossary";
+import TermGlossary from "@/components/calculators/TermGlossary";
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./VatClient";
@@ -96,5 +97,15 @@ export default function VatPage({
     )
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/finance/vat"
+        category="finance"
+        id="vat"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }

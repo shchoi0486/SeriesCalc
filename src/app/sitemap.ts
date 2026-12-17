@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const urls: MetadataRoute.Sitemap = [];
   const previous = new Date("2026-12-09T00:00:00.000Z");
-  const updated = new Date("2026-12-16T00:00:00.000Z");
+  const updated = new Date("2026-12-17T00:00:00.000Z");
   const updatedPaths = new Set([
     "", "/calculators", "/calculators/life", "/calculators/science",
     "/calculators/life/color-picker", "/calculators/finance/loan-interest",

@@ -1,5 +1,6 @@
 import TermGlossary from "@/components/calculators/TermGlossary";
 
+import CalculatorStructuredData from '@/components/seo/CalculatorStructuredData';
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./CodeExplainerClient";
@@ -106,7 +107,17 @@ function CodeExplainerPage({
     ),
   };
 
-  return <CalculatorClient infoSection={infoSection} />;
+  return (
+    <>
+      <CalculatorStructuredData
+        locale={params.locale}
+        path="/calculators/ai-tools/code-explainer"
+        category="ai-tools"
+        id="code-explainer"
+      />
+      <CalculatorClient infoSection={infoSection} />
+    </>
+  );
 }
 
 export default function CodeExplainerPageWithDict(props: { params: { locale: string } }) {
