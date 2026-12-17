@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./BearingLifeClient";
 import { BlockMath } from "react-katex";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -14,7 +16,7 @@ export function generateMetadata({
 
 
 
-export default function BearingLifePage({
+function BearingLifePage({
   params,
 }: {
   params: { locale: string };
@@ -118,4 +120,15 @@ export default function BearingLifePage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function BearingLifePageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['common.bearingLife'])}
+    >
+      <BearingLifePage {...props} />
+    </PageDictProvider>
+  );
 }

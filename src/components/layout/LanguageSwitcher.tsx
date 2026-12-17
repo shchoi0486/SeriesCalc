@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Globe } from 'lucide-react';
-import { locales, localeNames, defaultLocale, type Locale } from '@/i18n/config';
+import { locales, localeNames, defaultLocale, isLocale, type Locale } from '@/i18n/config';
+import { availableLocales } from '@/data/pageAvailability';
 import { useI18n } from '@/i18n/I18nProvider';
 
 export default function LanguageSwitcher() {
@@ -11,7 +12,7 @@ export default function LanguageSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
   const seg = pathname.split('/')[1];
-  const locale: Locale = seg === 'ko' || seg === 'en' ? (seg as Locale) : defaultLocale;
+  const locale: Locale = isLocale(seg ?? '') ? (seg as Locale) : defaultLocale;
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -23,16 +24,21 @@ export default function LanguageSwitcher() {
     return () => document.removeEventListener('mousedown', onClick);
   }, []);
 
+  // 현재 페이지에 번역이 있는 언어만 이동할 수 있게 한다(영어 본문이 ja URL로 새는 것 방지).
+  const segments = pathname.split('/');
+  const pagePath = isLocale(segments[1] ?? '') ? `/${segments.slice(2).join('/')}`.replace(/\/$/, '') : pathname;
+  const allowed = availableLocales(pagePath === '/' ? '' : pagePath);
+  const choices = locales.filter((l) => allowed.includes(l));
+
   const switchTo = (next: Locale) => {
     setLocale(next);
-    const segments = pathname.split('/');
-    // segments[0] === '' , segments[1] === 현재 로케일
-    if (segments[1] && locales.includes(segments[1] as Locale)) {
-      segments[1] = next;
+    const parts = pathname.split('/');
+    if (parts[1] && isLocale(parts[1])) {
+      parts[1] = next;
     } else {
-      segments.splice(1, 0, next);
+      parts.splice(1, 0, next);
     }
-    const newPath = segments.join('/') || `/${next}`;
+    const newPath = parts.join('/') || `/${next}`;
     router.push(newPath);
     setOpen(false);
   };
@@ -44,12 +50,13 @@ export default function LanguageSwitcher() {
         onClick={() => setOpen((o) => !o)}
         className="p-2 rounded-full text-muted-foreground hover:text-foreground transition-colors"
         aria-label={dict.common.selectLanguage}
+        title={dict.common.language}
       >
         <Globe className="h-6 w-6" />
       </button>
       {open && (
-        <div className="absolute right-0 mt-1 w-36 rounded-md border bg-background shadow-lg z-50">
-          {locales.map((l) => (
+        <div className="absolute right-0 mt-1 w-40 rounded-md border bg-background shadow-lg z-50">
+          {choices.map((l) => (
             <button
               key={l}
               type="button"
@@ -57,6 +64,7 @@ export default function LanguageSwitcher() {
               className={`block w-full text-left px-4 py-2 text-sm hover:bg-muted ${
                 l === locale ? 'font-semibold text-primary' : ''
               }`}
+              lang={l}
             >
               {localeNames[l]}
             </button>

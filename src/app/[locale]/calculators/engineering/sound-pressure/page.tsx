@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./SoundPressureClient";
 import { BlockMath } from "react-katex";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -14,7 +16,7 @@ export function generateMetadata({
 
 
 
-export default function SoundPressurePage({
+function SoundPressurePage({
   params,
 }: {
   params: { locale: string };
@@ -124,4 +126,15 @@ export default function SoundPressurePage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function SoundPressurePageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['common.soundPressure'])}
+    >
+      <SoundPressurePage {...props} />
+    </PageDictProvider>
+  );
 }

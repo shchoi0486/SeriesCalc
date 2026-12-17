@@ -1,5 +1,3 @@
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 import TermGlossary from "@/components/calculators/TermGlossary";
 import FaqItem from "@/components/calculators/FaqItem";
 
@@ -7,6 +5,10 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./DataSizeConverterClient";
 import { BlockMath } from "react-katex";
+import { getDictionary, getPageDict } from "@/i18n/dictionaries";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 export function generateMetadata({
   params,
@@ -18,16 +20,16 @@ export function generateMetadata({
 
 
 
-export default function DataSizeConverterPage({
+function DataSizeConverterPage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
-  const dict = isKo ? koDict : enDict;
+  const dict = getDictionary(params.locale);
   const t = dict.dataSizeConverter;
 
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(params.locale, 'data-size-converter');
 
   const faqs = [
     {
@@ -62,7 +64,9 @@ export default function DataSizeConverterPage({
     })),
   };
 
-  const infoSection = {
+  const localizedInfo = buildLocalizedInfo(params.locale, 'data-size-converter');
+
+  const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p dangerouslySetInnerHTML={{ __html: t.calculatorDescription.p1 }} />
@@ -167,5 +171,16 @@ export default function DataSizeConverterPage({
       />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function DataSizeConverterPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['dataSizeConverter'])}
+    >
+      <DataSizeConverterPage {...props} />
+    </PageDictProvider>
   );
 }

@@ -2,6 +2,8 @@ import TermGlossary from "@/components/calculators/TermGlossary";
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./ImageResizerClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -11,7 +13,7 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/image-resizer", "ai-tools", "image-resizer");
 }
 
-export default function ImageResizerPage({
+function ImageResizerPage({
   params,
 }: {
   params: { locale: string };
@@ -118,4 +120,15 @@ export default function ImageResizerPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function ImageResizerPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['imageResizer'])}
+    >
+      <ImageResizerPage {...props} />
+    </PageDictProvider>
+  );
 }

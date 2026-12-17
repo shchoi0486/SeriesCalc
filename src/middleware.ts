@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { locales, defaultLocale, isLocale } from '@/i18n/config';
-import { isMarketAllowed } from '@/data/calculatorMarkets';
+import { locales, defaultLocale, isLocale, type Locale } from '@/i18n/config';
+import { isAvailable } from '@/data/pageAvailability';
 
-// 기본 en. 쿠키 → Accept-Language(지원 언어와 일치하는 것 우선) → 기본 en
+// 쿠키 → Accept-Language(지원 언어와 일치하는 것 우선) → 기본 en
 function detectLocale(req: NextRequest): string {
   const cookie = req.cookies.get('locale')?.value;
   if (cookie && isLocale(cookie)) return cookie;
@@ -17,6 +17,28 @@ function detectLocale(req: NextRequest): string {
   return defaultLocale;
 }
 
+// 307 응답: 언어 협상 결과가 CDN·브라우저 캐시에 섞이지 않도록 Vary/no-store 를 붙인다.
+function redirect(req: NextRequest, pathname: string, hash?: string): NextResponse {
+  const url = req.nextUrl.clone();
+  url.pathname = pathname;
+  if (hash) url.hash = hash;
+  const res = NextResponse.redirect(url);
+  res.headers.set('Cache-Control', 'no-store');
+  res.headers.append('Vary', 'Accept-Language, Cookie');
+  return res;
+}
+
+// 번역이 없거나 시장이 맞지 않는 페이지의 착지점: 같은 카테고리(번역되어 있으면) → 홈
+function fallbackPath(locale: string, segments: string[]): { pathname: string; hash?: string } {
+  if (segments[1] === 'calculators' && segments[2]) {
+    const categoryPath = `/calculators/${segments[2]}`;
+    if (isAvailable(categoryPath, locale as Locale)) {
+      return { pathname: `/${locale}${categoryPath}`, hash: 'unsupported' };
+    }
+  }
+  return { pathname: `/${locale}` };
+}
+
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const segments = pathname.split('/');
@@ -24,25 +46,22 @@ export function middleware(req: NextRequest) {
 
   // 이미 로케일 접두사가 있으면 통과
   if (maybeLocale && isLocale(maybeLocale)) {
-    // 계산기 상세 페이지: 해당 시장(국가)에서 지원하지 않으면 부모 카테고리로 리다이렉트
-    if (segments[2] === 'calculators' && segments[3] && segments[4]) {
-      const href = '/' + segments.slice(2).join('/');
-      if (!isMarketAllowed(href, maybeLocale)) {
-        const url = req.nextUrl.clone();
-        url.pathname = `/${maybeLocale}/calculators/${segments[3]}`;
-        url.hash = 'unsupported';
-        return NextResponse.redirect(url);
-      }
+    const pagePath = segments.length > 2 ? '/' + segments.slice(2).join('/') : '';
+    const cleanPagePath = pagePath.replace(/\/+$/, '');
+
+    // 계산기·정적 페이지: 이 로케일에 없으면(시장 불일치 또는 미번역) 카테고리/홈으로 안내
+    if (cleanPagePath && !isAvailable(cleanPagePath, maybeLocale as Locale)) {
+      const target = fallbackPath(maybeLocale, segments);
+      return redirect(req, target.pathname, target.hash);
     }
+
     const requestHeaders = new Headers(req.headers);
-    requestHeaders.set("x-pathname", req.nextUrl.pathname);
+    requestHeaders.set('x-pathname', req.nextUrl.pathname);
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const locale = detectLocale(req);
-  const url = req.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`;
-  return NextResponse.redirect(url);
+  return redirect(req, `/${locale}${pathname === '/' ? '' : pathname}`);
 }
 
 export const config = {

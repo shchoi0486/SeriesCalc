@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./JsonMinifierClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 export function generateMetadata({
   params,
@@ -12,12 +16,13 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/json-minifier", "ai-tools", "json-minifier");
 }
 
-export default function JsonMinifierPage({
+function JsonMinifierPage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
+  const L = makeL(params.locale, 'json-minifier');
 
   const faqs: { q: string; a: string }[] = [
     {
@@ -42,7 +47,9 @@ export default function JsonMinifierPage({
     },
   ];
 
-  const infoSection = {
+  const localizedInfo = buildLocalizedInfo(params.locale, 'json-minifier');
+
+  const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>
@@ -52,9 +59,9 @@ export default function JsonMinifierPage({
           Minified JSON is functionally identical to pretty-printed JSON but takes significantly less space, which is critical for API performance and storage efficiency.
         </p>
         <TermGlossary items={[
-          { term: 'JSON', desc: isKo ? 'JavaScript Object Notation의 약자로, 키와 값의 쌍으로 데이터를 표현하는 가벼운 텍스트 기반 데이터 형식입니다. API 통신과 설정 파일에 널리 쓰입니다.' : 'Short for JavaScript Object Notation, a lightweight text-based data format that represents data as key-value pairs. Widely used for API communication and configuration files.' },
-          { term: isKo ? '미니파이(Minify)' : 'Minify', desc: isKo ? '불필요한 공백, 줄바꿈, 들여쓰기를 제거해 파일 크기를 줄이는 과정입니다. 기능은 동일하지만 네트워크 전송량과 저장 효율을 높입니다.' : 'The process of removing unnecessary whitespace, line breaks, and indentation to reduce file size. Functionality stays identical while improving transmission and storage efficiency.' },
-          { term: isKo ? 'Gzip 압축' : 'Gzip Compression', desc: isKo ? '텍스트 기반 데이터를 추가로 압축하는 방식입니다. 미니파이된 JSON 위에 Gzip을 적용하면 전송 크기를 더욱 줄일 수 있습니다.' : 'A method that further compresses text-based data. Applying Gzip on top of minified JSON reduces the transfer size even more.' },
+          { term: 'JSON', desc: L('JavaScript Object Notation의 약자로, 키와 값의 쌍으로 데이터를 표현하는 가벼운 텍스트 기반 데이터 형식입니다. API 통신과 설정 파일에 널리 쓰입니다.', 'Short for JavaScript Object Notation, a lightweight text-based data format that represents data as key-value pairs. Widely used for API communication and configuration files.') },
+          { term: L('미니파이(Minify)', 'Minify'), desc: L('불필요한 공백, 줄바꿈, 들여쓰기를 제거해 파일 크기를 줄이는 과정입니다. 기능은 동일하지만 네트워크 전송량과 저장 효율을 높입니다.', 'The process of removing unnecessary whitespace, line breaks, and indentation to reduce file size. Functionality stays identical while improving transmission and storage efficiency.') },
+          { term: L('Gzip 압축', 'Gzip Compression'), desc: L('텍스트 기반 데이터를 추가로 압축하는 방식입니다. 미니파이된 JSON 위에 Gzip을 적용하면 전송 크기를 더욱 줄일 수 있습니다.', 'A method that further compresses text-based data. Applying Gzip on top of minified JSON reduces the transfer size even more.') },
         ]} />
       </div>
     ),
@@ -163,5 +170,16 @@ export default function JsonMinifierPage({
       />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function JsonMinifierPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['jsonMinifier'])}
+    >
+      <JsonMinifierPage {...props} />
+    </PageDictProvider>
   );
 }

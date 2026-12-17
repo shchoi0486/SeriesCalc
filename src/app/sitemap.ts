@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { calculatorCategories } from "@/data/calculators";
-import { isMarketAllowed } from "@/data/calculatorMarkets";
+import { isAvailable, languageAlternates } from "@/data/pageAvailability";
 import { US_STATES_2026 } from "@/data/usStates2026";
 import { US_OCCUPATIONS } from "@/data/us1099Occupations";
 
@@ -60,8 +60,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const locale of locales) {
     for (const path of new Set([...staticPaths, ...calcHrefs, ...guidePaths])) {
-      if (isMarketAllowed(path, locale)) {
-        urls.push({ url: `${SITE_URL}/${locale}${path}`, lastModified: updatedPaths.has(path) ? updated : previous });
+      if (isAvailable(path, locale)) {
+        const languages = languageAlternates(path);
+        urls.push({
+          url: `${SITE_URL}/${locale}${path}`,
+          lastModified: updatedPaths.has(path) ? updated : previous,
+          alternates: { languages },
+        });
       }
     }
   }

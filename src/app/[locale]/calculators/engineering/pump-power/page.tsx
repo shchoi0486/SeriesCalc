@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./PumpPowerClient";
 import { BlockMath } from "react-katex";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -15,7 +17,7 @@ export function generateMetadata({
 
 
 
-export default function PumpPowerPage({
+function PumpPowerPage({
   params,
 }: {
   params: { locale: string };
@@ -136,4 +138,15 @@ export default function PumpPowerPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function PumpPowerPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['pumpPower'])}
+    >
+      <PumpPowerPage {...props} />
+    </PageDictProvider>
+  );
 }

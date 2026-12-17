@@ -1,10 +1,10 @@
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 import TermGlossary from "@/components/calculators/TermGlossary";
 
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./EarlyRepaymentFeeClient";
+import { getDictionary, getPageDict } from "@/i18n/dictionaries";
+import PageDictProvider from "@/i18n/PageDictProvider";
 
 export function generateMetadata({
   params,
@@ -16,13 +16,13 @@ export function generateMetadata({
 
 
 
-export default function EarlyRepaymentFeePage({
+function EarlyRepaymentFeePage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
-  const dict = isKo ? koDict : enDict;
+  const dict = getDictionary(params.locale);
   const t = dict.earlyRepaymentFee;
 
   const infoSection = {
@@ -44,4 +44,15 @@ export default function EarlyRepaymentFeePage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function EarlyRepaymentFeePageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['earlyRepaymentFee'])}
+    >
+      <EarlyRepaymentFeePage {...props} />
+    </PageDictProvider>
+  );
 }

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./Base64DecoderClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -12,7 +14,7 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/base64-decoder", "ai-tools", "base64-decoder");
 }
 
-export default function Base64DecoderPage({
+function Base64DecoderPage({
   params,
 }: {
   params: { locale: string };
@@ -191,5 +193,16 @@ export default function Base64DecoderPage({
       />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function Base64DecoderPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['base64Decoder'])}
+    >
+      <Base64DecoderPage {...props} />
+    </PageDictProvider>
   );
 }

@@ -15,6 +15,16 @@ const TEXT = {
     accept: 'Accept',
     decline: 'Decline',
   },
+  ja: {
+    body: '当サイトは利用状況の分析と広告配信のために Google Analytics と Google AdSense の Cookie を使用します。「同意する」を押すと Cookie の利用に同意したものとみなします。',
+    accept: '同意する',
+    decline: '拒否',
+  },
+  es: {
+    body: 'Este sitio utiliza cookies de Google Analytics y Google AdSense para analizar el uso y mostrar publicidad. Al pulsar «Aceptar» aceptas el uso de cookies.',
+    accept: 'Aceptar',
+    decline: 'Rechazar',
+  },
 } as const;
 
 function grantAll() {
@@ -41,7 +51,7 @@ function denyAll() {
 
 export default function CookieConsent({ locale = 'en' }: { locale?: string }) {
   const [visible, setVisible] = useState(false);
-  const t = locale === 'ko' ? TEXT.ko : TEXT.en;
+  const t = (TEXT as Record<string, { body: string; accept: string; decline: string }>)[locale] ?? TEXT.en;
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);

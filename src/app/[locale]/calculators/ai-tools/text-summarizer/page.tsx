@@ -3,6 +3,8 @@ import TermGlossary from "@/components/calculators/TermGlossary";
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./TextSummarizerClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -14,7 +16,7 @@ export function generateMetadata({
 
 
 
-export default function TextSummarizerPage({
+function TextSummarizerPage({
   params,
 }: {
   params: { locale: string };
@@ -100,4 +102,15 @@ export default function TextSummarizerPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function TextSummarizerPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['textSummarizer'])}
+    >
+      <TextSummarizerPage {...props} />
+    </PageDictProvider>
+  );
 }

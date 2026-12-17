@@ -8,8 +8,16 @@ import {
 } from '@/components/ui/accordion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import LocalizedLink from '@/components/LocalizedLink';
+import { listingLink } from '@/data/pageAvailability';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, Briefcase, Landmark, PiggyBank, Building, HandCoins, FileText, Calculator as CalculatorIcon, Coins, Percent, Divide, Sigma, BarChart, Shield, Calendar, Heart, Ruler, ArrowLeftRight, Zap, Wind, Droplets, FlaskConical, Cpu, Gamepad2, Sparkles, Bot, Code, Palette, Timer, Globe, Binary, Link2, Search, Lock, Minimize2, Maximize2, Hash, Mail, Type, Notebook, Wifi, Square, Triangle, Circle, Leaf, Brain, TestTube, Anchor, Sun, Cloud, Flame, DraftingCompass, Rocket, Trophy, Gem, Key, Layers, Monitor, Music, ShoppingCart, Truck, Utensils, Wrench, BookOpen, Waves, HardDrive, Box, Image, FileJson, FileCode, QrCode, Keyboard, Dice5, Beaker, Car, TrendingUp, Receipt, Clock, GraduationCap, Building2, HeartPulse, Scale, Activity } from 'lucide-react';
+
+const REGION_NOTICE: Record<string, string> = {
+  en: 'This calculator is not available in the selected language/market. Here are related calculators instead. Switch the language above to see other versions.',
+  ko: '해당 계산기는 현재 선택하신 국가/시장에서 이용할 수 없어 관련 계산기 목록으로 안내합니다. 상단의 언어/국가 설정을 변경하면 다른 버전을 이용하실 수 있습니다.',
+  ja: 'この計算機は選択中の言語・地域では提供していません。代わりに関連する計算機をご案内します。上の言語メニューから他の言語版もご利用いただけます。',
+  es: 'Esta calculadora no está disponible en el idioma o mercado seleccionado. Te mostramos calculadoras relacionadas; puedes cambiar el idioma arriba.',
+};
 
 const CALCULATOR_ICONS: Record<string, React.ElementType> = {
   // 금융
@@ -259,7 +267,7 @@ const CategoryPageLayout: React.FC<CategoryPageLayoutProps> = ({ category }) => 
       ...subcategory,
       calculators: subcategory.calculators.filter(calculator => {
         const nameMatch = getCalculatorName(calculator.id, calculator.name).toLowerCase().includes(searchTerm.toLowerCase());
-        const localeMatch = !calculator.locales || calculator.locales.includes(locale);
+        const localeMatch = listingLink(calculator.href, locale) !== null;
         return nameMatch && localeMatch;
       }),
     }))
@@ -285,9 +293,7 @@ const CategoryPageLayout: React.FC<CategoryPageLayoutProps> = ({ category }) => 
       <div className="container mx-auto px-4 py-8 sm:py-12">
         {showRegionNotice && (
           <div className="mb-8 max-w-2xl mx-auto rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 dark:border-amber-800 px-5 py-4 text-sm text-amber-900 dark:text-amber-200">
-            {locale === 'ko'
-              ? '해당 계산기는 현재 선택하신 국가/시장에서 이용할 수 없어 관련 계산기 목록으로 안내합니다. 상단의 언어/국가 설정을 변경하면 다른 버전을 이용하실 수 있습니다.'
-              : 'This calculator is not available in the currently selected country/market. We have redirected you to related calculators. Switch the language/region above to access other versions.'}
+            {REGION_NOTICE[locale] ?? REGION_NOTICE.en}
           </div>
         )}
         <div className="text-center mb-12">
@@ -328,13 +334,18 @@ const CategoryPageLayout: React.FC<CategoryPageLayoutProps> = ({ category }) => 
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
                     {subcategory.calculators.map(calculator => (
                       <li key={calculator.id}>
-                        <LocalizedLink href={calculator.href} passHref>
+                        <LocalizedLink href={listingLink(calculator.href, locale)?.href ?? calculator.href} passHref>
                           <div className="group flex items-center justify-between px-4 py-2 rounded-lg hover:bg-accent transition-colors duration-200">
                             <div className="flex items-center space-x-3 min-w-0">
                               <span className="text-lg leading-none shrink-0">{calculator.emoji || '🔢'}</span>
                               <span className="text-base font-medium text-muted-foreground group-hover:text-foreground min-w-0 truncate">
                                 {getCalculatorName(calculator.id, calculator.name)}
                               </span>
+                              {listingLink(calculator.href, locale)?.untranslated && (
+                                <span className="shrink-0 rounded border border-border px-1 text-[10px] font-semibold uppercase text-muted-foreground">
+                                  EN
+                                </span>
+                              )}
                             </div>
                             <ArrowRight className="w-5 h-5 text-muted-foreground transform transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary shrink-0" />
                           </div>

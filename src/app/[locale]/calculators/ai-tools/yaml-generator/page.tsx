@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./YamlGeneratorClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 export function generateMetadata({
   params,
@@ -12,12 +16,13 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/yaml-generator", "ai-tools", "yaml-generator");
 }
 
-export default function YamlGeneratorPage({
+function YamlGeneratorPage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
+  const L = makeL(params.locale, 'yaml-generator');
 
   const faqs: { q: string; a: string }[] = [
     {
@@ -42,7 +47,9 @@ export default function YamlGeneratorPage({
     },
   ];
 
-  const infoSection = {
+  const localizedInfo = buildLocalizedInfo(params.locale, 'yaml-generator');
+
+  const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>
@@ -52,8 +59,8 @@ export default function YamlGeneratorPage({
           The output follows YAML best practices with proper document markers (--- and ...) and correct indentation for readability.
         </p>
         <TermGlossary items={[
-          { term: 'YAML', desc: isKo ? 'YAML은 사람이 읽기 쉬운 데이터 직렬화 형식입니다. 들여쓰기를 기준으로 계층 구조를 표현하며 주로 설정 파일과 데이터 교환에 사용됩니다.' : 'YAML is a human-readable data serialization format. It expresses hierarchical structure through indentation and is mainly used for configuration files and data exchange.' },
-          { term: 'CI/CD', desc: isKo ? '지속적 통합(Continuous Integration)과 지속적 배포(Continuous Delivery)를 뜻하며, 코드 변경을 자동으로 빌드·테스트·배포하는 파이프라인입니다. YAML로 설정 파일을 작성하는 경우가 많습니다.' : 'Short for Continuous Integration and Continuous Delivery—a pipeline that automatically builds, tests, and deploys code changes. Configuration is often written in YAML.' },
+          { term: 'YAML', desc: L('YAML은 사람이 읽기 쉬운 데이터 직렬화 형식입니다. 들여쓰기를 기준으로 계층 구조를 표현하며 주로 설정 파일과 데이터 교환에 사용됩니다.', 'YAML is a human-readable data serialization format. It expresses hierarchical structure through indentation and is mainly used for configuration files and data exchange.') },
+          { term: 'CI/CD', desc: L('지속적 통합(Continuous Integration)과 지속적 배포(Continuous Delivery)를 뜻하며, 코드 변경을 자동으로 빌드·테스트·배포하는 파이프라인입니다. YAML로 설정 파일을 작성하는 경우가 많습니다.', 'Short for Continuous Integration and Continuous Delivery—a pipeline that automatically builds, tests, and deploys code changes. Configuration is often written in YAML.') },
         ]} />
       </div>
     ),
@@ -179,5 +186,16 @@ items:
       />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function YamlGeneratorPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['yamlGenerator'])}
+    >
+      <YamlGeneratorPage {...props} />
+    </PageDictProvider>
   );
 }

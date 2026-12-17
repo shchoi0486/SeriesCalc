@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./UrlDecoderClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -12,7 +14,7 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/url-decoder", "ai-tools", "url-decoder");
 }
 
-export default function UrlDecoderPage({
+function UrlDecoderPage({
   params,
 }: {
   params: { locale: string };
@@ -190,5 +192,16 @@ export default function UrlDecoderPage({
       />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function UrlDecoderPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['urlDecoder'])}
+    >
+      <UrlDecoderPage {...props} />
+    </PageDictProvider>
   );
 }

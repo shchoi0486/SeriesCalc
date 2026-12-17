@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./StressStrainClient";
 import { BlockMath } from "react-katex";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -14,7 +16,7 @@ export function generateMetadata({
 
 
 
-export default function StressStrainPage({
+function StressStrainPage({
   params,
 }: {
   params: { locale: string };
@@ -119,4 +121,15 @@ export default function StressStrainPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function StressStrainPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['common.stressStrain'])}
+    >
+      <StressStrainPage {...props} />
+    </PageDictProvider>
+  );
 }

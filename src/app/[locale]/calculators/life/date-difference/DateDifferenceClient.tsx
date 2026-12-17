@@ -9,11 +9,14 @@ import { useI18n } from '@/i18n/I18nProvider';
 import FaqItem from '@/components/calculators/FaqItem';
 
 import { differenceInDays, differenceInMonths, differenceInYears, addDays, intervalToDuration } from 'date-fns';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 const DateDifferenceCalculator: React.FC = () => {
   const { dict, locale } = useI18n();
   const t = dict.dateDifference;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'date-difference');
 
   const [startDate, setStartDate] = useState<Date | undefined>(undefined);
   const [endDate, setEndDate] = useState<Date | undefined>(undefined);
@@ -95,15 +98,20 @@ const DateDifferenceCalculator: React.FC = () => {
     <div className="mt-6 p-4 border rounded-md bg-gray-50 dark:bg-gray-900">
       <h3 className="text-xl font-semibold mb-2">{t.results.title}</h3>
         <p className="text-lg">
-          {t.results.period}은 <span className="font-bold text-blue-600 dark:text-blue-400">{result.totalYears}{isKo ? '년' : ' yr'} {result.totalMonths}{isKo ? '개월' : ' mo'} {result.totalDays}{isKo ? '일' : ' d'}</span> 이고,
+          <span className="text-muted-foreground">{t.results.period}: </span>
+          <span className="font-bold text-blue-600 dark:text-blue-400">
+            {result.totalYears}{L('년', ' yr')} {result.totalMonths}{L('개월', ' mo')} {result.totalDays}{L('일', ' d')}
+          </span>
         </p>
         <p className="text-lg">
-          {t.results.totalDays}은 <span className="font-bold text-blue-600 dark:text-blue-400">{result.diffDays}{isKo ? '일' : ' days'}</span> 입니다.
+          <span className="text-muted-foreground">{t.results.totalDays}: </span>
+          <span className="font-bold text-blue-600 dark:text-blue-400">{result.diffDays}{L('일', ' days')}</span>
         </p>
     </div>
   );
 
-  const infoSection = isKo ? (
+  const localizedInfo = buildLocalizedInfo(locale, 'date-difference');
+  const infoSection = localizedInfo ?? (isKo ? (
     {
     calculatorDescription: `
       <div className="space-y-4">
@@ -397,12 +405,12 @@ const DateDifferenceCalculator: React.FC = () => {
       </div>
     )
     }
-  );
+  ));
 
   return (
     <CalculatorsLayout
-      title={isKo ? '날짜차이 계산기' : 'Date Difference Calculator'}
-      description={isKo ? '두 날짜 사이의 기간을 계산합니다.' : 'Calculate the period between two dates.'}
+      title={L('날짜차이 계산기', 'Date Difference Calculator')}
+      description={L('두 날짜 사이의 기간을 계산합니다.', 'Calculate the period between two dates.')}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

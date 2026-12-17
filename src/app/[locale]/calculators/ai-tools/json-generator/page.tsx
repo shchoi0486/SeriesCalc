@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./JsonGeneratorClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 export function generateMetadata({
   params,
@@ -12,12 +16,13 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/json-generator", "ai-tools", "json-generator");
 }
 
-export default function JsonGeneratorPage({
+function JsonGeneratorPage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
+  const L = makeL(params.locale, 'json-generator');
 
   const faqs: { q: string; a: string }[] = [
     {
@@ -42,7 +47,9 @@ export default function JsonGeneratorPage({
     },
   ];
 
-  const infoSection = {
+  const localizedInfo = buildLocalizedInfo(params.locale, 'json-generator');
+
+  const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>
@@ -52,8 +59,8 @@ export default function JsonGeneratorPage({
           The generator intelligently detects key types from their names (e.g., keys containing "age" will generate numbers, "email" will generate email addresses) and creates realistic sample data.
         </p>
         <TermGlossary items={[
-          { term: 'JSON', desc: isKo ? 'JavaScript Object Notation의 약자로, 키와 값의 쌍으로 데이터를 표현하는 가벼운 텍스트 기반 데이터 형식입니다. API 통신과 설정 파일에 널리 쓰입니다.' : 'Short for JavaScript Object Notation, a lightweight text-based data format that represents data as key-value pairs. Widely used for API communication and configuration files.' },
-          { term: isKo ? '키-값 쌍(Key-Value Pair)' : 'Key-Value Pair', desc: isKo ? 'JSON에서 데이터를 표현하는 기본 단위입니다. "name": "John"처럼 고유한 키에 해당하는 값을 묶어 데이터의 의미를 정의합니다.' : 'The basic unit of data in JSON. It binds a value to a unique key—like "name": "John"—to define the meaning of the data.' },
+          { term: 'JSON', desc: L('JavaScript Object Notation의 약자로, 키와 값의 쌍으로 데이터를 표현하는 가벼운 텍스트 기반 데이터 형식입니다. API 통신과 설정 파일에 널리 쓰입니다.', 'Short for JavaScript Object Notation, a lightweight text-based data format that represents data as key-value pairs. Widely used for API communication and configuration files.') },
+          { term: L('키-값 쌍(Key-Value Pair)', 'Key-Value Pair'), desc: L('JSON에서 데이터를 표현하는 기본 단위입니다. "name": "John"처럼 고유한 키에 해당하는 값을 묶어 데이터의 의미를 정의합니다.', 'The basic unit of data in JSON. It binds a value to a unique key—like "name": "John"—to define the meaning of the data.') },
         ]} />
       </div>
     ),
@@ -170,5 +177,16 @@ export default function JsonGeneratorPage({
       />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function JsonGeneratorPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['jsonGenerator'])}
+    >
+      <JsonGeneratorPage {...props} />
+    </PageDictProvider>
   );
 }

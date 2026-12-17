@@ -1,5 +1,3 @@
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 import TermGlossary from "@/components/calculators/TermGlossary";
 import FaqItem from "@/components/calculators/FaqItem";
 
@@ -7,6 +5,7 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./FractionCalculatorClient";
 import { BlockMath } from "react-katex";
+import { getDictionary } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -24,7 +23,7 @@ export default function FractionCalculatorPage({
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
-  const d = isKo ? koDict : enDict;
+  const d = getDictionary(params.locale);
   const L = (ko: string, en: string) => (isKo ? ko : en);
 
   const faqs: { q: string; a: string }[] = [

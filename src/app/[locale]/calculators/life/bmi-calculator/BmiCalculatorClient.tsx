@@ -9,10 +9,13 @@ import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
 
 import { toast } from 'sonner';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 const BMICalculator = () => {
   const { dict, locale } = useI18n();
   const t = dict.bmiCalculator;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'bmi-calculator');
 
   const [height, setHeight] = useState('');
   const [weight, setWeight] = useState('');
@@ -87,7 +90,8 @@ const BMICalculator = () => {
     </div>
   );
 
-  const infoSection = isKo ? (
+  const localizedInfo = buildLocalizedInfo(locale, 'bmi-calculator');
+  const infoSection = localizedInfo ?? (isKo ? (
     {
       calculatorDescription: (
         <div className="space-y-4">
@@ -424,12 +428,12 @@ const BMICalculator = () => {
         </div>
       ),
     }
-  );
+  ));
 
   return (
     <CalculatorsLayout
-      title={isKo ? 'BMI 계산기' : 'BMI Calculator'}
-      description={isKo ? '체질량지수(BMI)를 통해 현재 체중 상태를 빠르게 확인합니다.' : 'Quickly check your current weight status with the Body Mass Index (BMI).'}
+      title={L('BMI 계산기', 'BMI Calculator')}
+      description={L('체질량지수(BMI)를 통해 현재 체중 상태를 빠르게 확인합니다.', 'Quickly check your current weight status with the Body Mass Index (BMI).')}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

@@ -1,9 +1,8 @@
 ﻿import type { Metadata } from "next";
 import MethodNotes from "@/components/calculators/MethodNotes";
 import TermGlossary from "@/components/calculators/TermGlossary";
-import { en } from "@/i18n/dictionaries/en";
-import { ko } from "@/i18n/dictionaries/ko";
 import SalaryCalculatorClient from "./SalaryCalculatorClient";
+import { getDictionary } from "@/i18n/dictionaries";
 
 const CALC_PATH = "/calculators/finance/salary";
 
@@ -12,8 +11,8 @@ export function generateMetadata({
 }: {
   params: { locale: string };
 }): Metadata {
-  const locale = params.locale === "ko" ? "ko" : "en";
-  const t = (locale === "ko" ? ko : en).salary;
+  const locale = params.locale;
+  const t = (getDictionary(locale)).salary;
   const title = t.title;
   const description = t.description;
 
@@ -44,7 +43,7 @@ export default function SalaryCalculatorPage({
 }: {
   params: { locale: string };
 }) {
-  const locale = params.locale === "ko" ? "ko" : "en";
+  const locale = params.locale;
   const isKo = locale === "ko";
   const L = (ko: string, en: string) => isKo ? ko : en;
 

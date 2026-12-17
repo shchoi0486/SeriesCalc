@@ -1,10 +1,10 @@
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./FreeFallClient";
 import { BlockMath } from "react-katex";
+import { getDictionary, getPageDict } from "@/i18n/dictionaries";
+import PageDictProvider from "@/i18n/PageDictProvider";
 
 export function generateMetadata({
   params,
@@ -16,14 +16,14 @@ export function generateMetadata({
 
 
 
-export default function FreeFallPage({
+function FreeFallPage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
   const ko = isKo;
-  const dict = isKo ? koDict : enDict;
+  const dict = getDictionary(params.locale);
   const unitSystem: string = "metric";
   const imperial = unitSystem === "imperial";
   const L = (koText: string, enText: string) => (ko ? koText : enText);
@@ -124,4 +124,15 @@ export default function FreeFallPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function FreeFallPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['freeFall'])}
+    >
+      <FreeFallPage {...props} />
+    </PageDictProvider>
+  );
 }

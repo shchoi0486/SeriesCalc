@@ -13,7 +13,8 @@
     "start": "next start -p 3000",
     "lint": "eslint",
     "cf:build": "npx @opennextjs/cloudflare build",
-    "cf:deploy": "npm run cf:build && npx @opennextjs/cloudflare deploy"
+    "cf:deploy": "npm run cf:build && npx @opennextjs/cloudflare deploy",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-autoformat": "^47.0.0",

@@ -22,6 +22,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout'
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -38,6 +39,7 @@ const MonthlyCompoundSavingsCalculator = ({ infoSection }: MonthlyCompoundSaving
   const { dict, locale } = useI18n();
   const t = dict.compoundInterest;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'compound-interest');
 
   const [initialInvestment, setInitialInvestment] = useState<number>(0)
   const [monthlyDeposit, setMonthlyDeposit] = useState<number>(100000)
@@ -186,15 +188,15 @@ const MonthlyCompoundSavingsCalculator = ({ infoSection }: MonthlyCompoundSaving
         <div className="space-y-4">
           <div className="flex justify-between items-center">
             <span className="text-muted-foreground">{t.results.totalPrincipal}</span>
-            <span className="text-lg font-bold">{totalPrincipal?.toLocaleString()}{isKo ? '원' : ' KRW'}</span>
+            <span className="text-lg font-bold">{totalPrincipal?.toLocaleString()}{L('원', ' KRW')}</span>
           </div>
           <div className="flex justify-between items-center">
             <span className="text-muted-foreground">{t.results.totalInterest}</span>
-            <span className="text-lg font-bold text-green-600 dark:text-green-400">{totalInterest?.toLocaleString()}{isKo ? '원' : ' KRW'}</span>
+            <span className="text-lg font-bold text-green-600 dark:text-green-400">{totalInterest?.toLocaleString()}{L('원', ' KRW')}</span>
           </div>
           <div className="flex justify-between items-center">
             <span className="text-xl font-bold">{t.results.maturityAmount}</span>
-            <span className="text-2xl font-extrabold text-primary">{futureValue?.toLocaleString()}{isKo ? '원' : ' KRW'}</span>
+            <span className="text-2xl font-extrabold text-primary">{futureValue?.toLocaleString()}{L('원', ' KRW')}</span>
           </div>
         </div>
       ) : (
@@ -218,7 +220,7 @@ const MonthlyCompoundSavingsCalculator = ({ infoSection }: MonthlyCompoundSaving
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="month" />
               <YAxis tickFormatter={(value) => value.toLocaleString()} />
-              <RechartsTooltip formatter={(value: number) => `${value.toLocaleString()}${isKo ? '원' : ' KRW'}`} />
+              <RechartsTooltip formatter={(value: number) => `${value.toLocaleString()}${L('원', ' KRW')}`} />
               <Legend wrapperStyle={{ position: 'relative' }} />
               <Line type="monotone" dataKey="principal" name={t.chartKeys.principal} stroke="#8884d8" activeDot={{ r: 8 }} />
               <Line type="monotone" dataKey="totalWithInterest" name={t.chartKeys.totalWithInterest} stroke="#82ca9d" activeDot={{ r: 8 }} />
@@ -241,9 +243,9 @@ const MonthlyCompoundSavingsCalculator = ({ infoSection }: MonthlyCompoundSaving
               {chartData.map((data) => (
                 <TableRow key={data.month}>
                   <TableCell>{data.month}</TableCell>
-                  <TableCell className="text-right">{data.principal.toLocaleString()}{isKo ? '원' : ' KRW'}</TableCell>
-                  <TableCell className="text-right">{data.interest.toLocaleString()}{isKo ? '원' : ' KRW'}</TableCell>
-                  <TableCell className="text-right">{data.totalWithInterest.toLocaleString()}{isKo ? '원' : ' KRW'}</TableCell>
+                  <TableCell className="text-right">{data.principal.toLocaleString()}{L('원', ' KRW')}</TableCell>
+                  <TableCell className="text-right">{data.interest.toLocaleString()}{L('원', ' KRW')}</TableCell>
+                  <TableCell className="text-right">{data.totalWithInterest.toLocaleString()}{L('원', ' KRW')}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

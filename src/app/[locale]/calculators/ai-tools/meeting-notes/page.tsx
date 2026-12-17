@@ -3,6 +3,8 @@ import TermGlossary from "@/components/calculators/TermGlossary";
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./MeetingNotesClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -14,7 +16,7 @@ export function generateMetadata({
 
 
 
-export default function MeetingNotesPage({
+function MeetingNotesPage({
   params,
 }: {
   params: { locale: string };
@@ -99,4 +101,15 @@ export default function MeetingNotesPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function MeetingNotesPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['meetingNotes'])}
+    >
+      <MeetingNotesPage {...props} />
+    </PageDictProvider>
+  );
 }

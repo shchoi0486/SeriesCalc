@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useI18n } from '@/i18n/I18nProvider';
 import { calculatorCategories } from '@/data/calculators';
-import { isMarketAllowed } from '@/data/calculatorMarkets';
+import { listingLink } from '@/data/pageAvailability';
 
 export default function RelatedCalculators() {
   const pathname = usePathname() || '';
@@ -28,7 +28,9 @@ export default function RelatedCalculators() {
     }
   }
 
-  const visible = siblings.filter((c) => isMarketAllowed(c.href, locale));
+  const visible = siblings
+    .map((c) => ({ ...c, link: listingLink(c.href, locale) }))
+    .filter((c): c is typeof c & { link: { href: string; untranslated: boolean } } => c.link !== null);
   if (visible.length === 0) return null;
 
   return (
@@ -40,11 +42,16 @@ export default function RelatedCalculators() {
           return (
             <li key={c.href}>
               <Link
-                href={`/${locale}${c.href}`}
+                href={c.link.href}
                 className="flex items-center justify-between px-4 py-3 rounded-lg border hover:bg-accent transition-colors min-w-0"
               >
                 <span className="text-base leading-none shrink-0 mr-1">{c.emoji}</span>
                 <span className="text-sm font-medium min-w-0 truncate">{name}</span>
+                {c.link.untranslated && (
+                  <span className="shrink-0 rounded border border-border px-1 text-[10px] font-semibold uppercase text-muted-foreground">
+                    EN
+                  </span>
+                )}
                 <span className="text-muted-foreground shrink-0 ml-2">→</span>
               </Link>
             </li>

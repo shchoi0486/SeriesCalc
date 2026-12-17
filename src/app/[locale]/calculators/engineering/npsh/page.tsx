@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { BlockMath } from "react-katex";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./NpshClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -15,7 +17,7 @@ export function generateMetadata({
 
 
 
-export default function NpshPage({
+function NpshPage({
   params,
 }: {
   params: { locale: string };
@@ -138,4 +140,15 @@ export default function NpshPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function NpshPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['npshCalculator'])}
+    >
+      <NpshPage {...props} />
+    </PageDictProvider>
+  );
 }

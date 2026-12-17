@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./TubePressureDropClient";
 import { BlockMath } from "react-katex";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -14,7 +16,7 @@ export function generateMetadata({
 
 
 
-export default function TubePressureDropPage({
+function TubePressureDropPage({
   params,
 }: {
   params: { locale: string };
@@ -117,4 +119,15 @@ export default function TubePressureDropPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function TubePressureDropPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['common.tubePressureDrop'])}
+    >
+      <TubePressureDropPage {...props} />
+    </PageDictProvider>
+  );
 }

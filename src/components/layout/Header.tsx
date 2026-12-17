@@ -7,26 +7,29 @@ import {
 } from '@heroicons/react/24/outline';
 import { calculatorCategories } from '@/data/calculators';
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { en } from '@/i18n/dictionaries/en';
-import { ko } from '@/i18n/dictionaries/ko';
-import { defaultLocale, type Locale } from '@/i18n/config';
+import { useI18n } from '@/i18n/I18nProvider';
+import { isAvailable } from '@/data/pageAvailability';
 import LanguageSwitcher from './LanguageSwitcher';
-
-function getLocaleFromPath(pathname?: string): Locale {
-  const seg = pathname?.split('/')[1];
-  return seg === 'ko' || seg === 'en' ? (seg as Locale) : defaultLocale;
-}
 
 // Flatten calculators for search
 const allCalculators = calculatorCategories.flatMap(category =>
   category.subcategories.flatMap(subcategory =>
     subcategory.calculators.map(calculator => ({
       ...calculator,
+      categoryId: category.id,
+      subcategoryId: subcategory.id,
       categoryName: category.name,
       subcategoryName: subcategory.name,
     }))
   )
 );
+
+const ALL_CALCULATORS_LABEL: Record<string, string> = {
+  en: 'All calculators',
+  ko: '모든 계산기',
+  ja: 'すべての計算機',
+  es: 'Todas las calculadoras',
+};
 
 const orderedCategoryNames = [
   'finance',
@@ -41,9 +44,14 @@ const orderedCategoryNames = [
 
 const Header: React.FC = () => {
   const pathname = usePathname();
-  const locale = getLocaleFromPath(pathname);
-  const dict = locale === 'ko' ? ko : en;
+  const { locale, dict } = useI18n();
   const localePrefix = `/${locale}`;
+  const calcName = (id: string, fallback: string) =>
+    (dict.calculatorNames as unknown as Record<string, string>)[id] || fallback;
+  const catName = (id: string, fallback: string) =>
+    (dict.categories as unknown as Record<string, { name?: string }>)[id]?.name || fallback;
+  const subName = (id: string, fallback: string) =>
+    (dict.subcategoryNames as unknown as Record<string, string>)[id] || fallback;
 
   const categoryNavigation = orderedCategoryNames.map(name => {
     const category = calculatorCategories.find(c => c.id === name);
@@ -55,7 +63,7 @@ const Header: React.FC = () => {
     };
   }).filter(Boolean) as { name: string; href: string }[];
   const navigation = [
-    { name: locale === 'ko' ? '모든 계산기' : 'All calculators', href: '/calculators' },
+    { name: ALL_CALCULATORS_LABEL[locale] ?? 'All calculators', href: '/calculators' },
     ...categoryNavigation,
   ];
 
@@ -72,9 +80,9 @@ const Header: React.FC = () => {
       if (searchQuery) {
         const results = allCalculators.filter(calc => {
           const nameMatch = calc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            calc.categoryName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            calc.subcategoryName.toLowerCase().includes(searchQuery.toLowerCase());
-          const localeMatch = !calc.locales || calc.locales.includes(locale);
+            catName(calc.categoryId, calc.categoryName).toLowerCase().includes(searchQuery.toLowerCase()) ||
+            subName(calc.subcategoryId, calc.subcategoryName).toLowerCase().includes(searchQuery.toLowerCase());
+          const localeMatch = isAvailable(calc.href, locale);
           return nameMatch && localeMatch;
         });
         setSearchResults(results);
@@ -190,8 +198,8 @@ const Header: React.FC = () => {
                           className="block px-4 py-2 text-sm hover:bg-muted"
                           onClick={handleResultClick}
                         >
-                          <p className="font-semibold text-foreground">{calc.name}</p>
-                          <p className="text-xs text-muted-foreground">{calc.categoryName} &gt; {calc.subcategoryName}</p>
+                          <p className="font-semibold text-foreground">{calcName(calc.id, calc.name)}</p>
+                          <p className="text-xs text-muted-foreground">{catName(calc.categoryId, calc.categoryName)} &gt; {subName(calc.subcategoryId, calc.subcategoryName)}</p>
                         </Link>
                       </li>
                     ))}

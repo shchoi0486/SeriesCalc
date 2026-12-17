@@ -1,10 +1,10 @@
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./OrificeFlowClient";
 import { BlockMath } from "react-katex";
+import { getDictionary, getPageDict } from "@/i18n/dictionaries";
+import PageDictProvider from "@/i18n/PageDictProvider";
 
 export function generateMetadata({
   params,
@@ -16,14 +16,14 @@ export function generateMetadata({
 
 
 
-export default function OrificeFlowPage({
+function OrificeFlowPage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
   const ko = isKo;
-  const d = isKo ? koDict : enDict;
+  const d = getDictionary(params.locale);
   const L = (koText: string, enText: string) => (ko ? koText : enText);
 
   const infoSection = {
@@ -122,4 +122,15 @@ export default function OrificeFlowPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function OrificeFlowPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['common.orificeFlow'])}
+    >
+      <OrificeFlowPage {...props} />
+    </PageDictProvider>
+  );
 }

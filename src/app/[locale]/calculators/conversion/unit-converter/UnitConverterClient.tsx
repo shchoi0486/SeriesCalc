@@ -9,6 +9,8 @@ import TermGlossary from '@/components/calculators/TermGlossary';
 import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
 import { BlockMath } from "react-katex";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 const group1 = ['length', 'area', 'volume', 'temperature'];
 const group2 = ['flow', 'pressure', 'energy', 'mass', 'enthalpy'];
@@ -92,7 +94,7 @@ const UnitConverterPage = () => {
   const { dict, locale } = useI18n();
   const t = dict.unitConverter;
   const isKo = locale === 'ko';
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'unit-converter');
   const unitCategories = {
     group1: group1.map((id) => ({ id, name: dict.common.unitCategories[id as keyof typeof dict.common.unitCategories] || id })),
     group2: group2.map((id) => ({ id, name: dict.common.unitCategories[id as keyof typeof dict.common.unitCategories] || id })),
@@ -146,7 +148,9 @@ const UnitConverterPage = () => {
 
   const resultSection = null;
 
-    const infoSection = {
+    const localizedInfo = buildLocalizedInfo(locale, 'unit-converter');
+
+    const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p dangerouslySetInnerHTML={{ __html: t.calculatorDescription.p1 }} />

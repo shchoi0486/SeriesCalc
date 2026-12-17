@@ -1,6 +1,6 @@
 import { BarChart, Waves, Factory, Droplets, Beaker, Atom, Dna, Leaf, Brain, TestTube, Calculator as CalculatorIcon, Anchor, Wind, Sun, Cloud, Zap, Flame, DraftingCompass, Ruler, Square, Triangle, Circle, Sigma, Percent, Divide, Plus, Minus, Gamepad2, MoreHorizontal, Sparkles, Bot, FileText, Image, Wand2, Languages, Code, Mic, QrCode, Lock, Palette, GitCompare, Keyboard, Timer, Coins, Dice5, Calendar, Wifi, FileJson, FileCode, FileText as FileTextIcon, FileType, Hash, Mail, Type, Notebook, Globe, Shield, Binary, Link2, Search, Minimize2, Maximize2, ArrowLeftRight, Car, TrendingUp, Receipt, Clock, Building2, Truck, HeartPulse, Scale, Activity } from 'lucide-react';
 
-export type Locale = 'en' | 'ko';
+export type Locale = 'en' | 'ko' | 'ja' | 'es';
 
 export const calculatorCategories = [
   {

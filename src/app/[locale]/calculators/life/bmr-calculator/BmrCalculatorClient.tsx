@@ -10,10 +10,13 @@ import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
 
 import { toast } from 'sonner';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 const BMRCalculator = () => {
   const { dict, locale } = useI18n();
   const t = dict.bmrCalculator;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'bmr-calculator');
 
   const [gender, setGender] = useState('male');
   const [age, setAge] = useState('');
@@ -113,7 +116,8 @@ const BMRCalculator = () => {
     </div>
   );
 
-  const infoSection = isKo ? (
+  const localizedInfo = buildLocalizedInfo(locale, 'bmr-calculator');
+  const infoSection = localizedInfo ?? (isKo ? (
     {
       calculatorDescription: (
         <div className="space-y-4">
@@ -461,12 +465,12 @@ const BMRCalculator = () => {
         </div>
       ),
     }
-  );
+  ));
 
   return (
     <CalculatorsLayout
-      title={isKo ? '기초대사량 계산기' : 'BMR Calculator'}
-      description={isKo ? 'Mifflin-St Jeor 공식으로 기초대사량(BMR)과 활동 수준별 일일 에너지 소비량(TDEE)을 계산합니다.' : 'Calculate your Basal Metabolic Rate (BMR) and daily energy expenditure (TDEE) by activity level using the Mifflin-St Jeor equation.'}
+      title={L('기초대사량 계산기', 'BMR Calculator')}
+      description={L('Mifflin-St Jeor 공식으로 기초대사량(BMR)과 활동 수준별 일일 에너지 소비량(TDEE)을 계산합니다.', 'Calculate your Basal Metabolic Rate (BMR) and daily energy expenditure (TDEE) by activity level using the Mifflin-St Jeor equation.')}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

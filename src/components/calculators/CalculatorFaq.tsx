@@ -19,7 +19,9 @@ export default function CalculatorFaq({ hasOwnFaq }: { hasOwnFaq?: boolean }) {
   const entry = calculatorFaqs[id];
   if (hasOwnFaq || !entry) return null;
 
-  const items = locale === 'ko' ? entry.ko : entry.en;
+  // ja·es 는 번역된 FAQ 가 있을 때만 보여준다(영어 FAQ 가 새지 않도록).
+  const items = (entry as unknown as Record<string, { q: string; a: string }[] | undefined>)[locale]
+    ?? (locale === 'ko' || locale === 'en' ? entry.en : []);
   if (!items.length) return null;
 
   const jsonLd = {

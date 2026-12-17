@@ -1,0 +1,63 @@
+import type { Locale } from './config';
+
+/**
+ * 1차 다국어(ja·es)에서 실제로 번역이 끝난 페이지 목록.
+ *
+ * 여기에 없는 경로는 ja·es 의 URL을 만들지 않는다(사이트맵·hreflang·내부링크 제외,
+ * 직접 접근은 미들웨어가 307로 돌려보낸다). 번역이 없는 계산기를 억지로 노출하면
+ * 영어 본문이 ja·es URL로 서빙되어 중복·언어 불일치가 생긴다.
+ *
+ * 추가 방법: 계산기 폴더에 ja/es 사전 섹션·인라인 문자열을 넣고
+ * 아래 목록에 href를 추가한다. `npm run check:i18n` 이 누락을 검사한다.
+ */
+
+export type TranslatedLocale = 'ja' | 'es';
+
+// 홈·계산기 목록·카테고리 8개: 두 언어 모두 번역 완료
+export const TRANSLATED_STATIC_PATHS: string[] = [
+  '',
+  '/calculators',
+  '/calculators/finance',
+  '/calculators/conversion',
+  '/calculators/life',
+  '/calculators/science',
+  '/calculators/engineering',
+  '/calculators/ai-tools',
+  '/calculators/game',
+  '/calculators/others',
+];
+
+// 1차 롤아웃 계산기(글로벌 공통 + 제도·시장 전용 제외)
+export const TRANSLATED_CALCULATOR_PATHS: string[] = [
+  // finance (글로벌 공통)
+  '/calculators/finance/compound-interest',
+  '/calculators/finance/loan-interest',
+  '/calculators/finance/deposit-interest',
+  // conversion
+  '/calculators/conversion/unit-converter',
+  '/calculators/conversion/distance-converter',
+  '/calculators/conversion/weight-converter',
+  '/calculators/conversion/data-size-converter',
+  // life
+  '/calculators/life/bmi-calculator',
+  '/calculators/life/bmr-calculator',
+  '/calculators/life/date-difference',
+  '/calculators/life/anniversary',
+  // ai-tools
+  '/calculators/ai-tools/json-prettifier',
+  '/calculators/ai-tools/json-minifier',
+  '/calculators/ai-tools/json-generator',
+  '/calculators/ai-tools/yaml-generator',
+];
+
+const translatedPathSet: Record<TranslatedLocale, Set<string>> = {
+  ja: new Set([...TRANSLATED_STATIC_PATHS, ...TRANSLATED_CALCULATOR_PATHS]),
+  es: new Set([...TRANSLATED_STATIC_PATHS, ...TRANSLATED_CALCULATOR_PATHS]),
+};
+
+/** 이 경로가 해당 로케일에서 번역되어 있는지(정적 경로 판정). */
+export function isTranslatedPath(href: string, locale: Locale): boolean {
+  if (locale !== 'ja' && locale !== 'es') return true;
+  const clean = href === '/' ? '' : href.replace(/\/+$/, '');
+  return translatedPathSet[locale].has(clean);
+}

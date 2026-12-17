@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./UnitConverterClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -10,6 +12,17 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/conversion/unit-converter", "conversion", "unit-converter");
 }
 
-export default function Page() {
+function Page() {
   return <CalculatorClient />;
+}
+
+export default function PageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['unitConverter'])}
+    >
+      <Page />
+    </PageDictProvider>
+  );
 }

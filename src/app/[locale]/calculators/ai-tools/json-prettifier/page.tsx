@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./JsonPrettifierClient";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 export function generateMetadata({
   params,
@@ -12,12 +16,13 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/json-prettifier", "ai-tools", "json-prettifier");
 }
 
-export default function JsonPrettifierPage({
+function JsonPrettifierPage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
+  const L = makeL(params.locale, 'json-prettifier');
 
   const faqs: { q: string; a: string }[] = [
     {
@@ -42,7 +47,9 @@ export default function JsonPrettifierPage({
     },
   ];
 
-  const infoSection = {
+  const localizedInfo = buildLocalizedInfo(params.locale, 'json-prettifier');
+
+  const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>
@@ -52,8 +59,8 @@ export default function JsonPrettifierPage({
           The tool validates your JSON and provides clear error messages if the input is malformed, helping you quickly identify syntax issues.
         </p>
         <TermGlossary items={[
-          { term: 'JSON', desc: isKo ? 'JavaScript Object Notation의 약자로, 키와 값의 쌍으로 데이터를 표현하는 가벼운 텍스트 기반 데이터 형식입니다. API 통신과 설정 파일에 널리 쓰입니다.' : 'Short for JavaScript Object Notation, a lightweight text-based data format that represents data as key-value pairs. Widely used for API communication and configuration files.' },
-          { term: isKo ? '들여쓰기(Indentation)' : 'Indentation', desc: isKo ? '중첩된 데이터 구조를 사람이 읽기 쉽게 계층별로 공백을 추가해 정렬하는 방식입니다. 보통 2칸 또는 4칸 공백을 사용합니다.' : 'Adding spaces per level so nested data structures are easy for humans to read. Usually 2 or 4 spaces are used per level.' },
+          { term: 'JSON', desc: L('JavaScript Object Notation의 약자로, 키와 값의 쌍으로 데이터를 표현하는 가벼운 텍스트 기반 데이터 형식입니다. API 통신과 설정 파일에 널리 쓰입니다.', 'Short for JavaScript Object Notation, a lightweight text-based data format that represents data as key-value pairs. Widely used for API communication and configuration files.') },
+          { term: L('들여쓰기(Indentation)', 'Indentation'), desc: L('중첩된 데이터 구조를 사람이 읽기 쉽게 계층별로 공백을 추가해 정렬하는 방식입니다. 보통 2칸 또는 4칸 공백을 사용합니다.', 'Adding spaces per level so nested data structures are easy for humans to read. Usually 2 or 4 spaces are used per level.') },
         ]} />
       </div>
     ),
@@ -159,5 +166,16 @@ export default function JsonPrettifierPage({
       />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function JsonPrettifierPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['jsonPrettifier'])}
+    >
+      <JsonPrettifierPage {...props} />
+    </PageDictProvider>
   );
 }

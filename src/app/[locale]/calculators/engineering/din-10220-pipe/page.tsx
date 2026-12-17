@@ -1,10 +1,10 @@
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./Din10220PipeClient";
 import { BlockMath } from "react-katex";
+import { getDictionary, getPageDict } from "@/i18n/dictionaries";
+import PageDictProvider from "@/i18n/PageDictProvider";
 
 export function generateMetadata({
   params,
@@ -16,14 +16,14 @@ export function generateMetadata({
 
 
 
-export default function Din10220PipePage({
+function Din10220PipePage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
   const ko = isKo;
-  const dict = isKo ? koDict : enDict;
+  const dict = getDictionary(params.locale);
   const L = (koText: string, enText: string) => (ko ? koText : enText);
   const t = dict?.common?.din10220Pipe;
 
@@ -127,4 +127,15 @@ export default function Din10220PipePage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function Din10220PipePageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['common.din10220Pipe'])}
+    >
+      <Din10220PipePage {...props} />
+    </PageDictProvider>
+  );
 }

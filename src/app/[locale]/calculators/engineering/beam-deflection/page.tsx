@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./BeamDeflectionClient";
 import { BlockMath } from "react-katex";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -14,7 +16,7 @@ export function generateMetadata({
 
 
 
-export default function BeamDeflectionPage({
+function BeamDeflectionPage({
   params,
 }: {
   params: { locale: string };
@@ -117,4 +119,15 @@ export default function BeamDeflectionPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function BeamDeflectionPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['common.beamDeflection'])}
+    >
+      <BeamDeflectionPage {...props} />
+    </PageDictProvider>
+  );
 }

@@ -8,6 +8,8 @@ import TermGlossary from '@/components/calculators/TermGlossary';
 import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
 import { BlockMath } from "react-katex";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 const units = ['mm', 'cm', 'm', 'km', 'inch', 'foot', 'yard', 'mile'] as const;
 type Unit = typeof units[number];
@@ -40,14 +42,14 @@ function formatNumber(n: number): string {
 }
 
 export default function DistanceConverter() {
-  const { dict } = useI18n();
+  const { dict, locale, unitSystem } = useI18n();
   const t = dict.distanceConverter;
   const pathname = usePathname();
   const isKo = pathname.startsWith('/ko');
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'distance-converter');
 
   const [value, setValue] = useState('1');
-  const [fromUnit, setFromUnit] = useState<Unit>(isKo ? 'm' : 'foot');
+  const [fromUnit, setFromUnit] = useState<Unit>(unitSystem === 'metric' ? 'm' : 'foot');
   const [results, setResults] = useState<Record<Unit, number>>({} as Record<Unit, number>);
 
   useEffect(() => {
@@ -97,7 +99,9 @@ export default function DistanceConverter() {
     </div>
   );
 
-    const infoSection = {
+    const localizedInfo = buildLocalizedInfo(locale, 'distance-converter');
+
+    const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p dangerouslySetInnerHTML={{ __html: t.calculatorDescription.p1 }} />

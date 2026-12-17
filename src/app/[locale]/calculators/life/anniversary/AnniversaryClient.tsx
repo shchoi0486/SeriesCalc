@@ -8,12 +8,15 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useI18n } from '@/i18n/I18nProvider';
 import FaqItem from '@/components/calculators/FaqItem';
+import { makeL } from '@/i18n/inline';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
 
 
 const AnniversaryCalculator = () => {
   const { dict, locale } = useI18n();
   const t = dict.anniversary;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'anniversary');
 
   const [baseDate, setBaseDate] = useState(new Date().toISOString().split('T')[0]);
   const [todayDate, setTodayDate] = useState(new Date().toISOString().split('T')[0]);
@@ -108,7 +111,7 @@ const AnniversaryCalculator = () => {
           </div>
           <div className="flex justify-between">
             <span>{t.results.daysUntilNext}:</span>
-              <strong>{result.daysToNextAnniversary} {isKo ? '일' : 'days'}</strong>
+              <strong>{result.daysToNextAnniversary} {L('일', 'days')}</strong>
           </div>
           <div className="flex justify-between">
             <span>{t.results.timeSpent}:</span>
@@ -124,7 +127,7 @@ const AnniversaryCalculator = () => {
           </div>
           <div className="flex justify-between">
             <span>{t.results.totalWeeks}:</span>
-              <strong>{result.diffWeeks} {isKo ? '주' : 'wks'}</strong>
+              <strong>{result.diffWeeks} {L('주', 'wks')}</strong>
           </div>
           <div className="flex justify-between">
             <span>{t.results.totalDays}:</span>
@@ -135,7 +138,8 @@ const AnniversaryCalculator = () => {
     </div>
   );
 
-  const infoSection = isKo ? (
+  const localizedInfo = buildLocalizedInfo(locale, 'anniversary');
+  const infoSection = localizedInfo ?? (isKo ? (
     {
     calculatorDescription: `
       <div className="space-y-4">
@@ -447,12 +451,12 @@ const AnniversaryCalculator = () => {
       </div>
     )
     }
-  );
+  ));
 
   return (
     <CalculatorsLayout
-      title={isKo ? '기념일 계산기' : 'Anniversary Calculator'}
-      description={isKo ? '특별한 날로부터 얼마나 지났는지 계산해보세요.' : 'Calculate how much time has passed since your special day.'}
+      title={L('기념일 계산기', 'Anniversary Calculator')}
+      description={L('특별한 날로부터 얼마나 지났는지 계산해보세요.', 'Calculate how much time has passed since your special day.')}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

@@ -1,10 +1,9 @@
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./MomentOfInertiaClient";
 import { BlockMath } from "react-katex";
+import { getDictionary } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -23,7 +22,7 @@ export default function MomentOfInertiaPage({
 }) {
   const isKo = params.locale === "ko";
   const ko = isKo;
-  const d = isKo ? koDict : enDict;
+  const d = getDictionary(params.locale);
   const L = (koText: string, enText: string) => (ko ? koText : enText);
 
   const infoSection = {

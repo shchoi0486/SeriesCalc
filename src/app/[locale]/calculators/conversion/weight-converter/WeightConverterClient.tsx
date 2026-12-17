@@ -8,6 +8,8 @@ import TermGlossary from '@/components/calculators/TermGlossary';
 import FaqItem from '@/components/calculators/FaqItem';
 import { useI18n } from '@/i18n/I18nProvider';
 import { BlockMath } from "react-katex";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 const units = ['mg', 'g', 'kg', 'ton', 'oz', 'lb'] as const;
 type Unit = typeof units[number];
@@ -38,14 +40,14 @@ function formatNumber(n: number): string {
 }
 
 export default function WeightConverter() {
-  const { dict } = useI18n();
+  const { dict, locale, unitSystem } = useI18n();
   const t = dict.weightConverter;
   const pathname = usePathname();
   const isKo = pathname.startsWith('/ko');
-  const L = (ko: string, en: string) => (isKo ? ko : en);
+  const L = makeL(locale, 'weight-converter');
 
   const [value, setValue] = useState('1');
-  const [fromUnit, setFromUnit] = useState<Unit>(isKo ? 'kg' : 'lb');
+  const [fromUnit, setFromUnit] = useState<Unit>(unitSystem === 'metric' ? 'kg' : 'lb');
   const [results, setResults] = useState<Record<Unit, number>>({} as Record<Unit, number>);
 
   useEffect(() => {
@@ -95,7 +97,9 @@ export default function WeightConverter() {
     </div>
   );
 
-    const infoSection = {
+    const localizedInfo = buildLocalizedInfo(locale, 'weight-converter');
+
+    const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p dangerouslySetInnerHTML={{ __html: t.calculatorDescription.p1 }} />

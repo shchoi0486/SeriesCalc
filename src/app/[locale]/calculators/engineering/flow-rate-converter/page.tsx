@@ -1,11 +1,10 @@
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./FlowRateConverterClient";
 import { BlockMath } from "react-katex";
+import { getDictionary } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -24,7 +23,7 @@ export default function FlowRateConverterPage({
 }) {
   const isKo = params.locale === "ko";
   const ko = isKo;
-  const dict = isKo ? koDict : enDict;
+  const dict = getDictionary(params.locale);
   const L = (koText: string, enText: string) => (ko ? koText : enText);
   const t = dict?.calculatorNames;
 

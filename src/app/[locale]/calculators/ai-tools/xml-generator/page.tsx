@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./XmlGeneratorClient";
 import FaqItem from "@/components/calculators/FaqItem";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -12,7 +14,7 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/xml-generator", "ai-tools", "xml-generator");
 }
 
-export default function XmlGeneratorPage({
+function XmlGeneratorPage({
   params,
 }: {
   params: { locale: string };
@@ -190,5 +192,16 @@ export default function XmlGeneratorPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function XmlGeneratorPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['xmlGenerator'])}
+    >
+      <XmlGeneratorPage {...props} />
+    </PageDictProvider>
   );
 }

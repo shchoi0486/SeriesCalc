@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./MorseCodeClient";
 import FaqItem from "@/components/calculators/FaqItem";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { getPageDict } from "@/i18n/dictionaries";
 
 export function generateMetadata({
   params,
@@ -12,7 +14,7 @@ export function generateMetadata({
   return buildCalculatorMetadata(params.locale, "/calculators/ai-tools/morse-code", "ai-tools", "morse-code");
 }
 
-export default function MorseCodePage({
+function MorseCodePage({
   params,
 }: {
   params: { locale: string };
@@ -176,5 +178,16 @@ export default function MorseCodePage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <CalculatorClient infoSection={infoSection} />
     </>
+  );
+}
+
+export default function MorseCodePageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['morseCode'])}
+    >
+      <MorseCodePage {...props} />
+    </PageDictProvider>
   );
 }

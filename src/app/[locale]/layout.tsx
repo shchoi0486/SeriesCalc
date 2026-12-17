@@ -6,14 +6,14 @@ import Providers from "../providers";
 import Layout from "@/components/layout/Layout";
 import { Toaster } from "sonner";
 import { isLocale, locales, defaultLocale, localeMeta, type Locale } from "@/i18n/config";
-import { en } from "@/i18n/dictionaries/en";
-import { ko } from "@/i18n/dictionaries/ko";
+import { getShellDict } from "@/i18n/dictionaries";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { notFound } from "next/navigation";
 import SiteStructuredData from "@/components/seo/SiteStructuredData";
 import HrefLangTags from "@/components/seo/HrefLangTags";
 import CookieConsent from "@/components/layout/CookieConsent";
 import FooterSection from "@/components/sections/FooterSection";
+import LocaleSuggestionBanner from "@/components/layout/LocaleSuggestionBanner";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-DRNNY830QB";
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-7279511347629270";
@@ -28,13 +28,31 @@ const EEA_REGIONS = [
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   const { locale } = params;
   const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://seriescalc.com").replace(/\/$/, "");
-  const isKo = locale === "ko";
-  const title = isKo
-    ? "SeriesCalc - 공학·금융·생활 계산기 모음"
-    : "SeriesCalc - Engineering, Finance & Life Calculators";
-  const description = isKo
-    ? "SeriesCalc는 공학·금융·생활·단위 변환 등 350여 개의 계산기를 한곳에서 무료로 제공합니다."
-    : "SeriesCalc offers 350+ free calculators for engineering, finance, daily life, and unit conversion in one place.";
+  const SITE_COPY: Record<Locale, { title: string; description: string }> = {
+    en: {
+      title: "SeriesCalc - Engineering, Finance & Life Calculators",
+      description:
+        "SeriesCalc offers free calculators for engineering, finance, daily life and unit conversion in one place.",
+    },
+    ko: {
+      title: "SeriesCalc - 공학·금융·생활 계산기 모음",
+      description:
+        "SeriesCalc는 공학·금융·생활·단위 변환 등 180여 개의 계산기를 한곳에서 무료로 제공합니다.",
+    },
+    ja: {
+      title: "SeriesCalc - 工学・金融・暮らしの計算機まとめ",
+      description:
+        "SeriesCalc は工学・金融・暮らし・単位変換などの計算機を無料でまとめて提供しています。",
+    },
+    es: {
+      title: "SeriesCalc - Calculadoras de ingeniería, finanzas y vida diaria",
+      description:
+        "SeriesCalc reúne calculadoras gratuitas de ingeniería, finanzas, vida diaria y conversión de unidades.",
+    },
+  };
+  const copy = SITE_COPY[(isLocale(locale) ? locale : defaultLocale) as Locale];
+  const title = copy.title;
+  const description = copy.description;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -82,7 +100,9 @@ export default function LocaleLayout({
     notFound();
   }
   const locale = rawLocale || defaultLocale;
-  const dict = locale === "ko" ? ko : en;
+  // 셸(공통 UI) 사전만 내려준다. 페이지별 계산기 섹션은 각 page.tsx 가
+  // PageDictProvider 로 덮어쓴다(페이지 무게 185KB → 60KB 이하).
+  const dict = getShellDict(locale);
 
   return (
     <html lang={locale} suppressHydrationWarning className="overflow-y-scroll">
@@ -123,13 +143,13 @@ export default function LocaleLayout({
       <body className={`antialiased`} suppressHydrationWarning={true}>
         <SiteStructuredData locale={locale} />
         <Providers>
-          <Layout>
-            <I18nProvider locale={locale} dict={dict}>
-              {children}
-            </I18nProvider>
-          </Layout>
           <I18nProvider locale={locale} dict={dict}>
-            <FooterSection dict={dict} locale={locale} />
+            {/* Header/Footer 가 컨텍스트로 사전을 읽는다(클라이언트 번들에 사전 전체를 넣지 않기 위해) */}
+            <Layout>
+              {children}
+              <FooterSection dict={dict} locale={locale} />
+              <LocaleSuggestionBanner />
+            </Layout>
           </I18nProvider>
           <CookieConsent locale={locale} />
           <Toaster richColors closeButton />

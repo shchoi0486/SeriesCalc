@@ -1,7 +1,24 @@
 import React from 'react';
 import Link from 'next/link';
 import { Facebook, Youtube, Linkedin, Twitter, Instagram } from 'lucide-react';
-import type { Dictionary } from '@/i18n/config';
+import type { Dictionary, Locale } from '@/i18n/config';
+import { isAvailable } from '@/data/pageAvailability';
+
+const T = {
+  tagline: {
+    en: 'Every calculator you need — from daily life to professional fields.',
+    ko: '일상부터 전문 분야까지, 계산기 모두 한곳에.',
+    ja: '暮らしから専門分野まで、必要な計算機をここに。',
+    es: 'Todas las calculadoras que necesitas: de la vida diaria a lo profesional.',
+  },
+  editorialPolicy: { en: 'Editorial Policy', ko: '편집 정책', ja: '編集ポリシー', es: 'Política editorial' },
+  guides: { en: 'Guides', ko: '계산 가이드', ja: '計算ガイド', es: 'Guías de cálculo' },
+} as const;
+
+function t(key: keyof typeof T, locale: string): string {
+  const entry = T[key] as Record<string, string>;
+  return entry[locale] ?? entry.en;
+}
 
 interface FooterSectionProps {
   dict: Dictionary;
@@ -22,9 +39,7 @@ const FooterSection: React.FC<FooterSectionProps> = ({ dict, locale }) => {
               <span className="text-xl font-bold text-foreground">SeriesCalc</span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">
-              {locale === 'ko'
-                ? '일상부터 전문 분야까지, 계산기 모두 한곳에.'
-                : 'Every calculator you need — from daily life to professional fields.'}
+              {t('tagline', locale)}
             </p>
           </div>
 
@@ -34,7 +49,7 @@ const FooterSection: React.FC<FooterSectionProps> = ({ dict, locale }) => {
               <h3 className="text-lg font-semibold text-card-foreground mb-4">{f.about}</h3>
               <ul className="space-y-2">
                 <li><Link href={lp('/about')} className="text-muted-foreground hover:text-foreground">{f.about}</Link></li>
-                <li><Link href={lp('/editorial-policy')} className="text-muted-foreground hover:text-foreground">{locale === 'ko' ? '편집 정책' : 'Editorial Policy'}</Link></li>
+                <li><Link href={lp('/editorial-policy')} className="text-muted-foreground hover:text-foreground">{t('editorialPolicy', locale)}</Link></li>
                 <li><Link href={lp('/contact')} className="text-muted-foreground hover:text-foreground">{f.contact}</Link></li>
               </ul>
             </div>
@@ -46,13 +61,17 @@ const FooterSection: React.FC<FooterSectionProps> = ({ dict, locale }) => {
               </ul>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-card-foreground mb-4">{locale === 'ko' ? '계산 가이드' : 'Guides'}</h3>
+              {isAvailable('/guides', locale as Locale) && (
+              <>
+              <h3 className="text-lg font-semibold text-card-foreground mb-4">{t('guides', locale)}</h3>
               <ul className="space-y-2">
                 <li><Link href={lp('/guides/salary-take-home')} className="text-muted-foreground hover:text-foreground">{locale === 'ko' ? '연봉 실수령액 가이드' : 'Take-Home Pay Guide'}</Link></li>
                 <li><Link href={lp('/guides/dti-dsr')} className="text-muted-foreground hover:text-foreground">DTI·DSR {locale === 'ko' ? '가이드' : 'Guide'}</Link></li>
                 <li><Link href={lp('/guides/deposit-savings')} className="text-muted-foreground hover:text-foreground">{locale === 'ko' ? '예금·적금 이자 가이드' : 'Savings Interest Guide'}</Link></li>
                 <li><Link href={lp('/guides')} className="text-primary hover:text-foreground font-medium">{locale === 'ko' ? '모든 가이드 보기 →' : 'All guides →'}</Link></li>
               </ul>
+              </>
+              )}
             </div>
           </div>
         </div>

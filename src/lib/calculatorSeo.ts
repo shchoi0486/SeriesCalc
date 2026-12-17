@@ -1,8 +1,8 @@
 ﻿import type { Metadata } from "next";
 import { en } from "@/i18n/dictionaries/en";
-import { ko } from "@/i18n/dictionaries/ko";
-import { localeMeta, type Locale } from "@/i18n/config";
-import { isMarketAllowed } from "@/data/calculatorMarkets";
+import { getDictionary } from "@/i18n/dictionaries";
+import { isLocale, defaultLocale, localeMeta, type Locale } from "@/i18n/config";
+import { languageAlternates } from "@/data/pageAvailability";
 
 type DictShape = typeof en;
 
@@ -23,7 +23,7 @@ type LocaleCopy = { title: string; description: string };
 
 // 주요 계산기의 메타데이터(검색 결과 노출용)를 dict 값과 무관하게 우선 적용한다.
 // UI 표시명(dict.calculatorNames)은 카테고리 페이지 등에서 재사용되므로 건드리지 않는다.
-const META_OVERRIDES: Record<string, { ko: LocaleCopy; en: LocaleCopy }> = {
+const META_OVERRIDES: Record<string, Partial<Record<Locale, LocaleCopy>>> = {
   // 국가전용 신규 계산기
   "401k": {
     ko: { title: "401(k) / Roth IRA 계산기 - 미국 은퇴 적립 시뮬레이션", description: "미국 401(k)·Roth IRA의 은퇴 적립금을 회사 매칭·수익률·세금 혜택을 반영해 계산합니다." },
@@ -776,22 +776,12 @@ function openGraphFor(
   };
 }
 
-const ALL_LOCALES: Locale[] = ["ko", "en"];
-
 /**
- * hreflang용 언어 대체 링크. 시장 제한이 걸린 계산기는
- * 실제로 노출되는 로케일만 hreflang에 포함한다.
+ * hreflang용 언어 대체 링크. 시장 제한·번역 여부를 반영해
+ * 실제로 노출되는 로케일만 포함한다(x-default 는 항상 en).
  */
 function alternatesFor(calcPath: string) {
-  const languages: Record<string, string> = {};
-  ALL_LOCALES.forEach((l) => {
-    if (isMarketAllowed(calcPath, l)) {
-      languages[l] = `/${l}${calcPath}`;
-    }
-  });
-  const fallback = languages.en ?? languages.ko;
-  if (fallback) languages["x-default"] = fallback;
-  return { languages };
+  return { languages: languageAlternates(calcPath) };
 }
 
 export function buildCalculatorMetadata(
@@ -800,8 +790,8 @@ export function buildCalculatorMetadata(
   category: string,
   id: string
 ): Metadata {
-  const loc = locale === "ko" ? "ko" : "en";
-  const dict: DictShape = loc === "ko" ? ko : en;
+  const loc: Locale = isLocale(locale) ? locale : defaultLocale;
+  const dict: DictShape = getDictionary(loc) as DictShape;
 
   const names = dict.calculatorNames as unknown as Record<string, string>;
   const descs = dict.calculatorDescriptions as unknown as Record<string, string>;
@@ -838,8 +828,8 @@ export function buildCategoryMetadata(
   locale: string,
   category: string
 ): Metadata {
-  const loc = locale === "ko" ? "ko" : "en";
-  const dict: DictShape = loc === "ko" ? ko : en;
+  const loc: Locale = isLocale(locale) ? locale : defaultLocale;
+  const dict: DictShape = getDictionary(loc) as DictShape;
   const cats = dict.categories as unknown as Record<
     string,
     { name?: string; description?: string }
@@ -857,11 +847,7 @@ export function buildCategoryMetadata(
     description,
     alternates: {
       canonical: `/${loc}/calculators/${category}`,
-      languages: {
-        ko: `/ko/calculators/${category}`,
-        en: `/en/calculators/${category}`,
-        "x-default": `/en/calculators/${category}`,
-      },
+      languages: languageAlternates(`/calculators/${category}`),
     },
     openGraph: openGraphFor(
       locale,

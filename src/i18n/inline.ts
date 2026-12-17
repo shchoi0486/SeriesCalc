@@ -1,0 +1,35 @@
+import jaInline from './inline/ja';
+import esInline from './inline/es';
+
+/**
+ * 페이지 JSX 안에 직접 박혀 있는 문자열(`isKo ? '…' : '…'`)을 다국어로 바꾸는 도구.
+ *
+ * 기존 코드는 262개 파일에서 `isKo ? ko : en` 형태로 언어를 직접 분기했다.
+ * ja·es 를 추가할 때 262개 파일의 모든 문자열을 4중 분기로 고치는 대신,
+ * 파일마다 `const L = makeL(locale, '<calculator-id>')` 한 줄을 두고
+ * 영어 원문을 키로 번역을 찾는다. 번역이 없으면 영어 원문으로 폴백한다.
+ *
+ * 번역 데이터: src/i18n/inline/{ja,es}.ts
+ * 누락 검사: `npm run check:i18n`
+ */
+type InlineMap = Record<string, Record<string, string>>;
+
+const maps: Record<string, InlineMap> = {
+  ja: jaInline as InlineMap,
+  es: esInline as InlineMap,
+};
+
+export function makeL(locale: string, id: string) {
+  const map = locale === 'ja' || locale === 'es' ? maps[locale]?.[id] : undefined;
+  if (!map) {
+    return (ko: string, en: string) => (locale === 'ko' ? ko : en);
+  }
+  return (ko: string, en: string) => {
+    if (locale === 'ko') return ko;
+    const hit = map[en];
+    return hit !== undefined ? hit : en;
+  };
+}
+
+/** 파일에 정의된 기존 L(ko, en) 헬퍼를 그대로 쓰고 싶을 때(문서화 목적). */
+export type LocalizeFn = (ko: string, en: string) => string;

@@ -31,11 +31,14 @@ import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table'
 import CalculatorsLayout from '@/components/calculators/Calculatorslayout'
 import TermGlossary from '@/components/calculators/TermGlossary';
 import { useI18n } from '@/i18n/I18nProvider';
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 const DepositInterestCalculator: NextPage = () => {
   const { dict, locale } = useI18n();
   const t = dict.depositInterest;
   const isKo = locale === 'ko';
+  const L = makeL(locale, 'deposit-interest');
 
   const [principal, setPrincipal] = useState<number>(10000000)
   const [rate, setRate] = useState<number>(3.5)
@@ -170,7 +173,7 @@ const DepositInterestCalculator: NextPage = () => {
         <div className="space-y-4">
             <div className="text-center pb-4 border-b">
                 <p className="text-lg text-muted-foreground">{t.results.maturityAmount}</p>
-                <p className="text-4xl sm:text-5xl font-bold text-primary">{calculationResult.finalAmount.toLocaleString()}{isKo ? '원' : ' KRW'}</p>
+                <p className="text-4xl sm:text-5xl font-bold text-primary">{calculationResult.finalAmount.toLocaleString()}{L('원', ' KRW')}</p>
             </div>
         </div>
       ) : (
@@ -186,32 +189,34 @@ const DepositInterestCalculator: NextPage = () => {
         <TableBody>
             <TableRow>
                 <TableCell>{t.results.principal}</TableCell>
-                <TableCell className="text-right">{calculationResult.principal.toLocaleString()}{isKo ? '원' : ' KRW'}</TableCell>
+                <TableCell className="text-right">{calculationResult.principal.toLocaleString()}{L('원', ' KRW')}</TableCell>
             </TableRow>
             <TableRow>
                 <TableCell>{t.results.preTaxInterest}</TableCell>
-                <TableCell className="text-right">{calculationResult.totalInterest.toLocaleString()}{isKo ? '원' : ' KRW'}</TableCell>
+                <TableCell className="text-right">{calculationResult.totalInterest.toLocaleString()}{L('원', ' KRW')}</TableCell>
             </TableRow>
             <TableRow>
                 <TableCell>{t.results.tax} ({calculationResult.taxRate.toFixed(1)}%)</TableCell>
-                <TableCell className="text-right text-destructive">- {calculationResult.tax.toLocaleString()}{isKo ? '원' : ' KRW'}</TableCell>
+                <TableCell className="text-right text-destructive">- {calculationResult.tax.toLocaleString()}{L('원', ' KRW')}</TableCell>
             </TableRow>
             <TableRow className="font-semibold">
                 <TableCell>{t.results.afterTaxInterest}</TableCell>
-                <TableCell className="text-right">{calculationResult.afterTaxInterest.toLocaleString()}{isKo ? '원' : ' KRW'}</TableCell>
+                <TableCell className="text-right">{calculationResult.afterTaxInterest.toLocaleString()}{L('원', ' KRW')}</TableCell>
             </TableRow>
         </TableBody>
     </Table>
   ) : null
 
-  const infoSection = {
+  const localizedInfo = buildLocalizedInfo(locale, 'deposit-interest');
+
+  const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <>
         <div dangerouslySetInnerHTML={{ __html: t.descriptionContent }} />
           <TermGlossary items={[
-            { term: isKo ? '단리 (Simple Interest)' : 'Simple Interest', desc: isKo ? '처음 예치한 원금에 대해서만 이자를 계산하는 방식으로, 매 기간 동일한 금액의 이자가 발생합니다.' : 'Interest is calculated only on the initially deposited principal, so the same amount of interest accrues each period.' },
-            { term: isKo ? '복리 (Compound Interest)' : 'Compound Interest', desc: isKo ? '발생한 이자를 원금에 합산하여 그 합산액을 다시 원금으로 삼아 이자를 계산하는 방식입니다. 기간이 길어질수록 자산이 기하급수적으로 불어납니다.' : 'Earned interest is added to the principal and the sum becomes the new principal; assets grow exponentially over longer periods.' },
-            { term: isKo ? '이자소득 과세' : 'Interest Income Tax', desc: isKo ? '예금 이자에는 일반과세(15.4%), 세금우대(9.5%), 비과세(0%) 중 하나의 세율이 적용되며, 세율에 따라 실수령액이 크게 달라집니다.' : 'Deposit interest is taxed at general (15.4%), tax-preferred (9.5%), or non-taxable (0%); the rate greatly changes the net amount received.' },
+            { term: L('단리 (Simple Interest)', 'Simple Interest'), desc: L('처음 예치한 원금에 대해서만 이자를 계산하는 방식으로, 매 기간 동일한 금액의 이자가 발생합니다.', 'Interest is calculated only on the initially deposited principal, so the same amount of interest accrues each period.') },
+            { term: L('복리 (Compound Interest)', 'Compound Interest'), desc: L('발생한 이자를 원금에 합산하여 그 합산액을 다시 원금으로 삼아 이자를 계산하는 방식입니다. 기간이 길어질수록 자산이 기하급수적으로 불어납니다.', 'Earned interest is added to the principal and the sum becomes the new principal; assets grow exponentially over longer periods.') },
+            { term: L('이자소득 과세', 'Interest Income Tax'), desc: L('예금 이자에는 일반과세(15.4%), 세금우대(9.5%), 비과세(0%) 중 하나의 세율이 적용되며, 세율에 따라 실수령액이 크게 달라집니다.', 'Deposit interest is taxed at general (15.4%), tax-preferred (9.5%), or non-taxable (0%); the rate greatly changes the net amount received.') },
           ]} />
       </>
     ),

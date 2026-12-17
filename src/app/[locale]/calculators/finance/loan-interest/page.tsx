@@ -1,11 +1,13 @@
 import MethodNotes from "@/components/calculators/MethodNotes";
-import { en as enDict } from "@/i18n/dictionaries/en";
-import { ko as koDict } from "@/i18n/dictionaries/ko";
 import TermGlossary from "@/components/calculators/TermGlossary";
 
 import type { Metadata } from "next";
 import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./LoanInterestClient";
+import { getDictionary, getPageDict } from "@/i18n/dictionaries";
+import PageDictProvider from "@/i18n/PageDictProvider";
+import { buildLocalizedInfo } from '@/i18n/localizedInfo';
+import { makeL } from '@/i18n/inline';
 
 export function generateMetadata({
   params,
@@ -17,15 +19,15 @@ export function generateMetadata({
 
 
 
-export default function LoanInterestPage({
+function LoanInterestPage({
   params,
 }: {
   params: { locale: string };
 }) {
   const isKo = params.locale === "ko";
-  const dict = isKo ? koDict : enDict;
+  const dict = getDictionary(params.locale);
   const t = dict.loanInterest;
-  const L = (ko: string, en: string) => isKo ? ko : en;
+  const L = makeL(params.locale, 'loan-interest');
   const columns = [L("상환 방식", "Repayment type"), L("첫 달", "First month"), L("마지막 달", "Last month"), L("총이자", "Total interest")];
   const rows = [
     [L("원리금균등", "Equal payment"), L("506,685원", "$506.69"), L("506,685원", "$506.69"), L("82,406,712원", "$82,406.71")],
@@ -33,7 +35,9 @@ export default function LoanInterestPage({
     [L("만기일시(매월 이자 납부)", "Bullet (interest paid monthly)"), L("375,000원", "$375.00"), L("100,375,000원", "$100,375.00"), L("135,000,000원", "$135,000.00")],
   ];
 
-  const infoSection = {
+  const localizedInfo = buildLocalizedInfo(params.locale, 'loan-interest');
+
+  const infoSection = localizedInfo ?? {
     calculatorDescription: (
       <>
         <div dangerouslySetInnerHTML={{ __html: t.descriptionContent }} />
@@ -69,4 +73,15 @@ export default function LoanInterestPage({
   };
 
   return <CalculatorClient infoSection={infoSection} />;
+}
+
+export default function LoanInterestPageWithDict(props: { params: { locale: string } }) {
+  return (
+    <PageDictProvider
+      locale={props.params.locale}
+      sections={getPageDict(props.params.locale, ['loanInterest'])}
+    >
+      <LoanInterestPage {...props} />
+    </PageDictProvider>
+  );
 }
