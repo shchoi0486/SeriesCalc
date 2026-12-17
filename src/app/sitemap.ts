@@ -61,7 +61,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const locale of locales) {
     for (const path of new Set([...staticPaths, ...calcHrefs, ...guidePaths])) {
       if (isAvailable(path, locale)) {
-        const languages = languageAlternates(path);
+        const languages = Object.fromEntries(
+          Object.entries(languageAlternates(path)).map(([lang, href]) => [lang, `${SITE_URL}${href}`]),
+        );
         urls.push({
           url: `${SITE_URL}/${locale}${path}`,
           lastModified: updatedPaths.has(path) ? updated : previous,

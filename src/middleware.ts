@@ -30,8 +30,9 @@ function redirect(req: NextRequest, pathname: string, hash?: string): NextRespon
 
 // 번역이 없거나 시장이 맞지 않는 페이지의 착지점: 같은 카테고리(번역되어 있으면) → 홈
 function fallbackPath(locale: string, segments: string[]): { pathname: string; hash?: string } {
-  if (segments[1] === 'calculators' && segments[2]) {
-    const categoryPath = `/calculators/${segments[2]}`;
+  // segments = ['', locale, 'calculators', category, ...]
+  if (segments[2] === 'calculators' && segments[3]) {
+    const categoryPath = `/calculators/${segments[3]}`;
     if (isAvailable(categoryPath, locale as Locale)) {
       return { pathname: `/${locale}${categoryPath}`, hash: 'unsupported' };
     }

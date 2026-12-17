@@ -836,9 +836,10 @@ export function buildCategoryMetadata(
   >;
   const cat = cats[category];
 
+  const suffix = (cats as unknown as { titleSuffix?: string }).titleSuffix || "Calculators";
   const title = cat?.name
-    ? `${cat.name} Calculators | ${SITE_NAME}`
-    : `${prettify(category)} Calculators | ${SITE_NAME}`;
+    ? `${cat.name} ${suffix}`
+    : `${prettify(category)} ${suffix}`;
   const description =
     cat?.description || `Browse free ${category} calculators on ${SITE_NAME}.`;
 
