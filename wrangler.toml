@@ -6,6 +6,10 @@ workers_dev = false
 preview_urls = false
 assets = { directory = ".open-next/assets", binding = "ASSETS" }
 
+# Workers Cache: HTML 등 Worker 응답을 엣지에서 캐시 (Cache-Control 기준, 버전별 캐시라 배포 시 리셋)
+[cache]
+enabled = true
+
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://seriescalc.com"
 NEXT_PUBLIC_ADSENSE_CLIENT = "ca-pub-7279511347629270"

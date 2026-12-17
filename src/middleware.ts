@@ -50,7 +50,10 @@ function permanentRedirect(req: NextRequest, pathname: string): NextResponse {
   const url = req.nextUrl.clone();
   url.pathname = pathname;
   url.hash = '';
-  return NextResponse.redirect(url, 301);
+  const res = NextResponse.redirect(url, 301);
+  res.headers.set('Cache-Control', 'no-store');
+  res.headers.append('Vary', 'Accept-Language, Cookie');
+  return res;
 }
 
 // 레거시 경로의 착지 로케일: 사용자의 언어가 그 페이지를 지원하면 그 언어, 아니면 en.
