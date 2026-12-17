@@ -66,7 +66,7 @@ export default function InflationCalculator({ infoSection }: InflationCalculator
   const inputSection = (
     <div className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="pastAmount">{isKo ? `과거 금액 (${currencySymbol})` : `Past Amount (${currencySymbol})`}</Label>
+        <Label htmlFor="pastAmount">{isKo ? `과거 금액 (${currencySymbol})` : locale === 'ja' ? `過去の金額 (${currencySymbol})` : locale === 'es' ? `Importe pasado (${currencySymbol})` : `Past Amount (${currencySymbol})`}</Label>
         <Input
           id="pastAmount"
           value={pastAmount}

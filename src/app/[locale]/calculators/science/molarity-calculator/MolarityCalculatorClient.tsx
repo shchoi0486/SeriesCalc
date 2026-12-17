@@ -224,7 +224,7 @@ export default function MolarityCalculatorPage() {
             type="number"
             value={moles}
             onChange={(e) => setMoles(e.target.value)}
-            placeholder={isKo ? '예: 1' : 'e.g. 1'}
+            placeholder={isKo ? '예: 1' : locale === 'ja' ? '例：1' : locale === 'es' ? 'p. ej. 1' : 'e.g. 1'}
           />
         </div>
         <div>
@@ -234,7 +234,7 @@ export default function MolarityCalculatorPage() {
             type="number"
             value={volume}
             onChange={(e) => setVolume(e.target.value)}
-            placeholder={isKo ? '예: 1' : 'e.g. 1'}
+            placeholder={isKo ? '예: 1' : locale === 'ja' ? '例：1' : locale === 'es' ? 'p. ej. 1' : 'e.g. 1'}
           />
         </div>
         <div className="flex space-x-2">
@@ -250,7 +250,7 @@ export default function MolarityCalculatorPage() {
             type="number"
             value={mass}
             onChange={(e) => setMass(e.target.value)}
-            placeholder={isKo ? '예: 58.44' : 'e.g. 58.44'}
+            placeholder={isKo ? '예: 58.44' : locale === 'ja' ? '例：58.44' : locale === 'es' ? 'p. ej. 58.44' : 'e.g. 58.44'}
           />
         </div>
         <div>
@@ -260,7 +260,7 @@ export default function MolarityCalculatorPage() {
             type="number"
             value={molecularWeight}
             onChange={(e) => setMolecularWeight(e.target.value)}
-            placeholder={isKo ? '예: 58.44' : 'e.g. 58.44'}
+            placeholder={isKo ? '예: 58.44' : locale === 'ja' ? '例：58.44' : locale === 'es' ? 'p. ej. 58.44' : 'e.g. 58.44'}
           />
         </div>
         <div>
@@ -270,7 +270,7 @@ export default function MolarityCalculatorPage() {
             type="number"
             value={massVolume}
             onChange={(e) => setMassVolume(e.target.value)}
-            placeholder={isKo ? '예: 1' : 'e.g. 1'}
+            placeholder={isKo ? '예: 1' : locale === 'ja' ? '例：1' : locale === 'es' ? 'p. ej. 1' : 'e.g. 1'}
           />
         </div>
         <div className="flex space-x-2">

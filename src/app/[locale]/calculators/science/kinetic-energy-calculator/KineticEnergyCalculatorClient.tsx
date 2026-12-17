@@ -72,7 +72,7 @@ const KineticEnergyCalculator = () => {
               type="number"
               value={mass}
               onChange={(e) => setMass(Number(e.target.value))}
-              placeholder={isKo ? '예: 10' : 'e.g. 10'}
+              placeholder={isKo ? '예: 10' : locale === 'ja' ? '例：10' : locale === 'es' ? 'p. ej. 10' : 'e.g. 10'}
             />
           </div>
           <div className="space-y-2">
@@ -82,7 +82,7 @@ const KineticEnergyCalculator = () => {
               type="number"
               value={velocity}
               onChange={(e) => setVelocity(Number(e.target.value))}
-              placeholder={isKo ? '예: 5' : 'e.g. 5'}
+              placeholder={isKo ? '예: 5' : locale === 'ja' ? '例：5' : locale === 'es' ? 'p. ej. 5' : 'e.g. 5'}
             />
           </div>
         </>
@@ -95,7 +95,7 @@ const KineticEnergyCalculator = () => {
               type="number"
               value={momentOfInertia}
               onChange={(e) => setMomentOfInertia(Number(e.target.value))}
-              placeholder={isKo ? '예: 0.5' : 'e.g. 0.5'}
+              placeholder={isKo ? '예: 0.5' : locale === 'ja' ? '例：0.5' : locale === 'es' ? 'p. ej. 0.5' : 'e.g. 0.5'}
             />
           </div>
           <div className="space-y-2">
@@ -105,7 +105,7 @@ const KineticEnergyCalculator = () => {
               type="number"
               value={angularVelocity}
               onChange={(e) => setAngularVelocity(Number(e.target.value))}
-              placeholder={isKo ? '예: 10' : 'e.g. 10'}
+              placeholder={isKo ? '예: 10' : locale === 'ja' ? '例：10' : locale === 'es' ? 'p. ej. 10' : 'e.g. 10'}
             />
           </div>
         </>

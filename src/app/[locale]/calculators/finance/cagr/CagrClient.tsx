@@ -71,7 +71,7 @@ export default function CagrCalculator({ infoSection }: CagrCalculatorProps) {
       const year = i;
       const value = startValue * Math.pow(1 + cagrValue / 100, year);
       return {
-        year: isKo ? `${year}년차` : `Year ${year}`,
+        year: isKo ? `${year}년차` : locale === 'ja' ? `${year}年目` : locale === 'es' ? `Año ${year}` : `Year ${year}`,
         value: parseFloat(value.toFixed(0)),
       };
     });

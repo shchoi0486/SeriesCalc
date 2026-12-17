@@ -79,9 +79,9 @@ export default function FractionCalculatorPage({ infoSection }: FractionCalculat
       <Label className="mb-2 block">{label}</Label>
       <div className="flex items-center space-x-2">
         <div className="text-center">
-          <Input type="number" value={num} onChange={e => setNum(e.target.value)} placeholder={isKo ? '분자' : 'Num'} className="w-20 text-center" />
+          <Input type="number" value={num} onChange={e => setNum(e.target.value)} placeholder={L('분자', 'Num')} className="w-20 text-center" />
           <div className="h-px bg-foreground my-1" />
-          <Input type="number" value={den} onChange={e => setDen(e.target.value)} placeholder={isKo ? '분모' : 'Den'} className="w-20 text-center" />
+          <Input type="number" value={den} onChange={e => setDen(e.target.value)} placeholder={L('분모', 'Den')} className="w-20 text-center" />
         </div>
       </div>
     </div>
@@ -143,7 +143,7 @@ export default function FractionCalculatorPage({ infoSection }: FractionCalculat
         </div>
       ) : (
         <div className="text-center py-8">
-          <p className="text-lg text-muted-foreground">{isKo ? '분수를 입력하세요' : 'Enter fractions to calculate'}</p>
+          <p className="text-lg text-muted-foreground">{L('분수를 입력하세요', 'Enter fractions to calculate')}</p>
         </div>
       )}
     </div>
@@ -151,8 +151,8 @@ export default function FractionCalculatorPage({ infoSection }: FractionCalculat
 
   return (
     <CalculatorsLayout
-      title={isKo ? '분수 계산기' : 'Fraction Calculator'}
-      description={isKo ? '두 분수의 사칙연산을 수행하고 기약분수와 소수로 결과를 표시합니다.' : 'Perform arithmetic on two fractions and see the result as a simplified fraction and decimal.'}
+      title={L('분수 계산기', 'Fraction Calculator')}
+      description={L('두 분수의 사칙연산을 수행하고 기약분수와 소수로 결과를 표시합니다.', 'Perform arithmetic on two fractions and see the result as a simplified fraction and decimal.')}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

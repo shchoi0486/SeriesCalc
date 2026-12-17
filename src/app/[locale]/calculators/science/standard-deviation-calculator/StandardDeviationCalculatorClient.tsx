@@ -51,7 +51,7 @@ export default function StandardDeviationCalculatorPage() {
         <Input
           value={input}
           onChange={e => setInput(e.target.value)}
-          placeholder={isKo ? '예: 2, 4, 4, 4, 5, 5, 7, 9' : 'e.g. 2, 4, 4, 4, 5, 5, 7, 9'}
+          placeholder={isKo ? '예: 2, 4, 4, 4, 5, 5, 7, 9' : locale === 'ja' ? '例: 2, 4, 4, 4, 5, 5, 7, 9' : locale === 'es' ? 'p. ej. 2, 4, 4, 4, 5, 5, 7, 9' : 'e.g. 2, 4, 4, 4, 5, 5, 7, 9'}
         />
       </div>
       <div className="flex space-x-2">
@@ -120,7 +120,7 @@ export default function StandardDeviationCalculatorPage() {
         </div>
       ) : (
         <div className="text-center py-8">
-          <p className="text-lg text-muted-foreground">{isKo ? '숫자를 입력하세요' : 'Enter numbers to calculate'}</p>
+          <p className="text-lg text-muted-foreground">{isKo ? '숫자를 입력하세요' : locale === 'ja' ? '数値を入力すると計算結果が表示されます' : locale === 'es' ? 'Introduce los números para ver el resultado' : 'Enter numbers to calculate'}</p>
         </div>
       )}
     </div>
@@ -260,8 +260,8 @@ export default function StandardDeviationCalculatorPage() {
 
   return (
     <CalculatorsLayout
-      title={isKo ? '표준편차 계산기' : 'Standard Deviation Calculator'}
-      description={isKo ? '데이터셋의 평균, 분산, 표준편차를 모집단과 표본으로 구분하여 계산합니다.' : 'Calculate mean, variance, and standard deviation for population and sample datasets.'}
+      title={isKo ? '표준편차 계산기' : locale === 'ja' ? '標準偏差計算機' : locale === 'es' ? 'Calculadora de desviación estándar' : 'Standard Deviation Calculator'}
+      description={isKo ? '데이터셋의 평균, 분산, 표준편차를 모집단과 표본으로 구분하여 계산합니다.' : locale === 'ja' ? 'データの平均・分散・標準偏差を、母集団と標本に分けて計算します。' : locale === 'es' ? 'Calcula la media, la varianza y la desviación estándar como población y como muestra.' : 'Calculate mean, variance, and standard deviation for a population and a sample.'}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

@@ -87,11 +87,27 @@ export default function TriangleCalculatorPage({ infoSection }: TriangleCalculat
 
   const reset = () => { setInputs({}); setResult(null); };
 
-  const inputFields: Record<string, { ko: string; en: string }[]> = {
-    SAS: [{ ko: '변 a', en: 'Side a' }, { ko: '변 b', en: 'Side b' }, { ko: '각 C (도)', en: 'Angle C (°)' }],
-    ASA: [{ ko: '각 A (도)', en: 'Angle A (°)' }, { ko: '변 b', en: 'Side b' }, { ko: '각 B (도)', en: 'Angle B (°)' }],
-    SSS: [{ ko: '변 a', en: 'Side a' }, { ko: '변 b', en: 'Side b' }, { ko: '변 c', en: 'Side c' }],
-    AAS: [{ ko: '각 A (도)', en: 'Angle A (°)' }, { ko: '각 B (도)', en: 'Angle B (°)' }, { ko: '변 a', en: 'Side a' }],
+  const inputFields: Record<string, { ko: string; en: string; ja: string; es: string }[]> = {
+    SAS: [
+      { ko: '변 a', en: 'Side a', ja: '辺 a', es: 'Lado a' },
+      { ko: '변 b', en: 'Side b', ja: '辺 b', es: 'Lado b' },
+      { ko: '각 C (도)', en: 'Angle C (°)', ja: '角 C (°)', es: 'Ángulo C (°)' },
+    ],
+    ASA: [
+      { ko: '각 A (도)', en: 'Angle A (°)', ja: '角 A (°)', es: 'Ángulo A (°)' },
+      { ko: '변 b', en: 'Side b', ja: '辺 b', es: 'Lado b' },
+      { ko: '각 B (도)', en: 'Angle B (°)', ja: '角 B (°)', es: 'Ángulo B (°)' },
+    ],
+    SSS: [
+      { ko: '변 a', en: 'Side a', ja: '辺 a', es: 'Lado a' },
+      { ko: '변 b', en: 'Side b', ja: '辺 b', es: 'Lado b' },
+      { ko: '변 c', en: 'Side c', ja: '辺 c', es: 'Lado c' },
+    ],
+    AAS: [
+      { ko: '각 A (도)', en: 'Angle A (°)', ja: '角 A (°)', es: 'Ángulo A (°)' },
+      { ko: '각 B (도)', en: 'Angle B (°)', ja: '角 B (°)', es: 'Ángulo B (°)' },
+      { ko: '변 a', en: 'Side a', ja: '辺 a', es: 'Lado a' },
+    ],
   };
 
   const inputSection = (
@@ -115,7 +131,7 @@ export default function TriangleCalculatorPage({ infoSection }: TriangleCalculat
       </div>
       {inputFields[mode].map((field) => (
         <div key={field.en}>
-          <Label>{isKo ? field.ko : field.en}</Label>
+          <Label>{isKo ? field.ko : locale === 'ja' ? field.ja : locale === 'es' ? field.es : field.en}</Label>
           <Input type="number" value={inputs[field.en] || ''} onChange={e => update(field.en, e.target.value)} placeholder="0" />
         </div>
       ))}
@@ -154,7 +170,7 @@ export default function TriangleCalculatorPage({ infoSection }: TriangleCalculat
         </div>
       ) : (
         <div className="text-center py-8">
-          <p className="text-lg text-muted-foreground">{isKo ? ' 값을 입력하세요' : 'Enter values to calculate'}</p>
+          <p className="text-lg text-muted-foreground">{L(' 값을 입력하세요', 'Enter values to calculate')}</p>
         </div>
       )}
     </div>
@@ -162,8 +178,8 @@ export default function TriangleCalculatorPage({ infoSection }: TriangleCalculat
 
   return (
     <CalculatorsLayout
-      title={isKo ? '삼각형 계산기' : 'Triangle Calculator'}
-      description={isKo ? 'SAS, ASA, SSS, AAS 모드로 삼각형의 모든 변과 각, 넓이를 계산합니다.' : 'Calculate all sides, angles, and area of a triangle using SAS, ASA, SSS, or AAS modes.'}
+      title={L('삼각형 계산기', 'Triangle Calculator')}
+      description={L('SAS, ASA, SSS, AAS 모드로 삼각형의 모든 변과 각, 넓이를 계산합니다.', 'Calculate all sides, angles, and area of a triangle using SAS, ASA, SSS, or AAS modes.')}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

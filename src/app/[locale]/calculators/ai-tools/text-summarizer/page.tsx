@@ -5,6 +5,7 @@ import { buildCalculatorMetadata } from "@/lib/calculatorSeo";
 import CalculatorClient from "./TextSummarizerClient";
 import PageDictProvider from "@/i18n/PageDictProvider";
 import { getPageDict } from "@/i18n/dictionaries";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -24,7 +25,7 @@ function TextSummarizerPage({
   const isKo = params.locale === "ko";
   const L = (ko: string, en: string) => (isKo ? ko : en);
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'text-summarizer') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground leading-relaxed">

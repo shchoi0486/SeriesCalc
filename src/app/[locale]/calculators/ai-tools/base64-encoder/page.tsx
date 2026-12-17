@@ -5,6 +5,7 @@ import FaqItem from "@/components/calculators/FaqItem";
 import CalculatorClient from "./Base64EncoderClient";
 import PageDictProvider from "@/i18n/PageDictProvider";
 import { getPageDict } from "@/i18n/dictionaries";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -60,7 +61,7 @@ function Base64EncoderPage({
     },
   ];
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'base64-encoder') ?? {
     calculatorDescription: (
       <div className="space-y-4">
         <p>

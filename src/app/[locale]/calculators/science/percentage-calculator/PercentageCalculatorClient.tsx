@@ -73,11 +73,11 @@ export default function PercentageCalculatorPage({ infoSection }: PercentageCalc
       <TabsContent value="mode1" className="space-y-4 mt-4">
         <div>
           <Label>{L('값 (A)', 'Value (A)')}</Label>
-          <Input type="number" value={mode1A} onChange={e => setMode1A(e.target.value)} placeholder={isKo ? '예: 200' : 'e.g. 200'} />
+          <Input type="number" value={mode1A} onChange={e => setMode1A(e.target.value)} placeholder={L('예: 200', 'e.g. 200')} />
         </div>
         <div>
           <Label>{L('퍼센트 (B%)', 'Percentage (B%)')}</Label>
-          <Input type="number" value={mode1B} onChange={e => setMode1B(e.target.value)} placeholder={isKo ? '예: 15' : 'e.g. 15'} />
+          <Input type="number" value={mode1B} onChange={e => setMode1B(e.target.value)} placeholder={L('예: 15', 'e.g. 15')} />
         </div>
         <div className="flex space-x-2">
           <Button onClick={calcMode1} className="flex-1">{L('계산', 'Calculate')}</Button>
@@ -87,11 +87,11 @@ export default function PercentageCalculatorPage({ infoSection }: PercentageCalc
       <TabsContent value="mode2" className="space-y-4 mt-4">
         <div>
           <Label>{L('값 (A)', 'Value (A)')}</Label>
-          <Input type="number" value={mode2A} onChange={e => setMode2A(e.target.value)} placeholder={isKo ? '예: 30' : 'e.g. 30'} />
+          <Input type="number" value={mode2A} onChange={e => setMode2A(e.target.value)} placeholder={L('예: 30', 'e.g. 30')} />
         </div>
         <div>
           <Label>{L('전체 값 (B)', 'Total Value (B)')}</Label>
-          <Input type="number" value={mode2B} onChange={e => setMode2B(e.target.value)} placeholder={isKo ? '예: 200' : 'e.g. 200'} />
+          <Input type="number" value={mode2B} onChange={e => setMode2B(e.target.value)} placeholder={L('예: 200', 'e.g. 200')} />
         </div>
         <div className="flex space-x-2">
           <Button onClick={calcMode2} className="flex-1">{L('계산', 'Calculate')}</Button>
@@ -101,11 +101,11 @@ export default function PercentageCalculatorPage({ infoSection }: PercentageCalc
       <TabsContent value="mode3" className="space-y-4 mt-4">
         <div>
           <Label>{L('원래 값 (A)', 'Original Value (A)')}</Label>
-          <Input type="number" value={mode3A} onChange={e => setMode3A(e.target.value)} placeholder={isKo ? '예: 100000' : 'e.g. 100000'} />
+          <Input type="number" value={mode3A} onChange={e => setMode3A(e.target.value)} placeholder={L('예: 100000', 'e.g. 100000')} />
         </div>
         <div>
           <Label>{L('변화율 (B%, 음수 가능)', 'Change Rate (B%, negative for decrease)')}</Label>
-          <Input type="number" value={mode3B} onChange={e => setMode3B(e.target.value)} placeholder={isKo ? '예: 20 또는 -10' : 'e.g. 20 or -10'} />
+          <Input type="number" value={mode3B} onChange={e => setMode3B(e.target.value)} placeholder={L('예: 20 또는 -10', 'e.g. 20 or -10')} />
         </div>
         <div className="flex space-x-2">
           <Button onClick={calcMode3} className="flex-1">{L('계산', 'Calculate')}</Button>
@@ -125,39 +125,45 @@ export default function PercentageCalculatorPage({ infoSection }: PercentageCalc
       <TabsContent value="mode1" className="mt-4">
         {result1 !== null ? (
           <div className="p-4 bg-muted rounded-lg text-center">
-            <p className="text-sm text-muted-foreground">{isKo ? `${mode1A}의 ${mode1B}%` : `${mode1B}% of ${mode1A}`}</p>
+            <p className="text-sm text-muted-foreground">{isKo ? `${mode1A}의 ${mode1B}%` : locale === 'ja' ? `${mode1A}の${mode1B}%` : locale === 'es' ? `${mode1B}% de ${mode1A}` : `${mode1B}% of ${mode1A}`}</p>
             <p className="text-2xl font-bold">{result1.toLocaleString(undefined, { maximumFractionDigits: 6 })}</p>
           </div>
         ) : (
           <div className="text-center py-8">
-            <p className="text-lg text-muted-foreground">{isKo ? '값을 입력하세요' : 'Enter values to calculate'}</p>
+            <p className="text-lg text-muted-foreground">{L('값을 입력하세요', 'Enter values to calculate')}</p>
           </div>
         )}
       </TabsContent>
       <TabsContent value="mode2" className="mt-4">
         {result2 !== null ? (
           <div className="p-4 bg-muted rounded-lg text-center">
-            <p className="text-sm text-muted-foreground">{isKo ? `${mode2A}는 ${mode2B}의` : `${mode2A} is what % of ${mode2B}`}</p>
+            <p className="text-sm text-muted-foreground">{isKo ? `${mode2A}는 ${mode2B}의` : locale === 'ja' ? `${mode2A}は${mode2B}の` : locale === 'es' ? `${mode2A} es qué % de ${mode2B}` : `${mode2A} is what % of ${mode2B}`}</p>
             <p className="text-2xl font-bold">{result2.toLocaleString(undefined, { maximumFractionDigits: 4 })}%</p>
           </div>
         ) : (
           <div className="text-center py-8">
-            <p className="text-lg text-muted-foreground">{isKo ? '값을 입력하세요' : 'Enter values to calculate'}</p>
+            <p className="text-lg text-muted-foreground">{L('값을 입력하세요', 'Enter values to calculate')}</p>
           </div>
         )}
       </TabsContent>
       <TabsContent value="mode3" className="mt-4">
         {result3 !== null ? (
           <div className="p-4 bg-muted rounded-lg text-center">
-            <p className="text-sm text-muted-foreground">{isKo ? `${mode3A}에서 ${mode3B}% ${parseFloat(mode3B) >= 0 ? '증가' : '감소'}` : `${mode3A} ${parseFloat(mode3B) >= 0 ? 'increased' : 'decreased'} by ${Math.abs(parseFloat(mode3B))}%`}</p>
+            <p className="text-sm text-muted-foreground">{isKo
+              ? `${mode3A}에서 ${mode3B}% ${parseFloat(mode3B) >= 0 ? '증가' : '감소'}`
+              : locale === 'ja'
+              ? `${mode3A} の ${mode3B}% ${parseFloat(mode3B) >= 0 ? '増加' : '減少'}`
+              : locale === 'es'
+              ? `${mode3A} ${parseFloat(mode3B) >= 0 ? 'aumenta' : 'baja'} un ${Math.abs(parseFloat(mode3B))}%`
+              : `${mode3A} ${parseFloat(mode3B) >= 0 ? 'increased' : 'decreased'} by ${Math.abs(parseFloat(mode3B))}%`}</p>
             <p className="text-2xl font-bold">{result3.toLocaleString(undefined, { maximumFractionDigits: 6 })}</p>
             <p className="text-sm text-muted-foreground mt-2">
-              {isKo ? `변화량: ${Math.abs(result3 - parseFloat(mode3A || '0')).toLocaleString(undefined, { maximumFractionDigits: 6 })}` : `Change: ${Math.abs(result3 - parseFloat(mode3A || '0')).toLocaleString(undefined, { maximumFractionDigits: 6 })}`}
+              {isKo ? `변화량: ` : locale === 'ja' ? '変化量: ' : locale === 'es' ? 'Cambio: ' : 'Change: '}{Math.abs(result3 - parseFloat(mode3A || '0')).toLocaleString(undefined, { maximumFractionDigits: 6 })}
             </p>
           </div>
         ) : (
           <div className="text-center py-8">
-            <p className="text-lg text-muted-foreground">{isKo ? '값을 입력하세요' : 'Enter values to calculate'}</p>
+            <p className="text-lg text-muted-foreground">{L('값을 입력하세요', 'Enter values to calculate')}</p>
           </div>
         )}
       </TabsContent>
@@ -166,8 +172,8 @@ export default function PercentageCalculatorPage({ infoSection }: PercentageCalc
 
   return (
     <CalculatorsLayout
-      title={isKo ? '퍼센트 계산기' : 'Percentage Calculator'}
-      description={isKo ? '세 가지 모드로 퍼센트(%) 관련 계산을 간편하게 수행합니다.' : 'Perform percentage calculations easily with three modes.'}
+      title={L('퍼센트 계산기', 'Percentage Calculator')}
+      description={L('세 가지 모드로 퍼센트(%) 관련 계산을 간편하게 수행합니다.', 'Perform percentage calculations easily with three modes.')}
       variant="split"
       inputSection={inputSection}
       resultSection={resultSection}

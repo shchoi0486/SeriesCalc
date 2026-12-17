@@ -112,15 +112,30 @@ for (const p of paths) {
 
   // 3) 인라인 문자열 — infoSection 이후는 본문으로 보고 경고만
   for (const text of perFile) {
-    const infoAt = (() => {
+    // infoSection 객체(중괄호 짝) 안쪽은 ja/es 에서 새로 쓴 본문으로 교체되므로 경고만 낸다.
+    // 그 바깥 — 레이아웃 제목·설명, 결과 영역 등 실제로 화면에 그려지는 UI — 은 오류로 본다.
+    const infoSpan = (() => {
       const m = /const (?:localizedInfo|infoSection)/.exec(text);
-      return m ? m.index : text.length;
+      if (!m) return null;
+      const open = text.indexOf('{', m.index);
+      if (open < 0 || open - m.index > 200) return null;
+      let depth = 0;
+      for (let k = open; k < text.length; k++) {
+        const c = text[k];
+        if (c === '{') depth++;
+        else if (c === '}') {
+          depth--;
+          if (depth === 0) return [open, k];
+        }
+      }
+      return null;
     })();
     for (const { en, index } of scanL(text)) {
       if (hasInline(jaInline, en) && hasInline(esInline, en)) continue;
       const missing = `${!hasInline(jaInline, en) ? 'ja' : ''}${!hasInline(jaInline, en) && !hasInline(esInline, en) ? ',' : ''}${!hasInline(esInline, en) ? 'es' : ''}`;
       const msg = `인라인 번역 누락(${missing}): ${JSON.stringify(en).slice(0, 70)} (${p})`;
-      if (index > infoAt) warnings.push(msg);
+      const inBody = infoSpan && index >= infoSpan[0] && index <= infoSpan[1];
+      if (inBody) warnings.push(msg);
       else errors.push(msg);
     }
   }
