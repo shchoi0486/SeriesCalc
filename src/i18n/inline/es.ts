@@ -42,9 +42,11 @@ const esInline: Record<string, Record<string, string>> = {
     'Calculate how much time has passed since your special day.': 'Calcula cuánto tiempo ha pasado desde una fecha especial.',
   },
   'bmi-calculator': {
+    'Quickly check your current weight status with the Body Mass Index (BMI).': 'Comprueba tu estado de peso con el índice de masa corporal (IMC) a partir de tu altura y tu peso.',
     'BMI Calculator': 'Calculadora de IMC',
   },
   'bmr-calculator': {
+    'Calculate your Basal Metabolic Rate (BMR) and daily energy expenditure (TDEE) by activity level using the Mifflin-St Jeor equation.': 'Calcula tu tasa metabólica basal (TMB) y el gasto diario (TDEE) según tu actividad con la ecuación de Mifflin-St Jeor.',
     'BMR Calculator': 'Calculadora de metabolismo basal (TMB)',
   },
   'json-prettifier': {

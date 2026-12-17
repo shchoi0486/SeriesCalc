@@ -42,9 +42,11 @@ const jaInline: Record<string, Record<string, string>> = {
     'Calculate how much time has passed since your special day.': '大切な日からどれだけ経ったかを計算します。',
   },
   'bmi-calculator': {
+    'Quickly check your current weight status with the Body Mass Index (BMI).': '身長と体重からBMIを計算し、現在の体格の目安を確認します。',
     'BMI Calculator': 'BMI計算機',
   },
   'bmr-calculator': {
+    'Calculate your Basal Metabolic Rate (BMR) and daily energy expenditure (TDEE) by activity level using the Mifflin-St Jeor equation.': 'Mifflin-St Jeor 式で基礎代謝量（BMR）と、活動量別の1日推定消費カロリー（TDEE）を計算します。',
     'BMR Calculator': '基礎代謝（BMR）計算機',
   },
   'json-prettifier': {

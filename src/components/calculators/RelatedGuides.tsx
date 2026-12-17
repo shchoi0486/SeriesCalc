@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BookOpen } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
+import { isAvailable } from '@/data/pageAvailability';
+import type { Locale } from '@/i18n/config';
 
 type GuideLink = { slug: string; ko: string; en: string };
 
@@ -46,6 +48,8 @@ export default function RelatedGuides() {
   const category = segs[2];
   const guides = BY_CATEGORY[category];
   if (!guides || !guides.length) return null;
+  // 가이드는 en·ko 만 번역되어 있다. ja·es 에서는 영어 가이드로 내보내지 않는다.
+  if (!isAvailable('/guides', locale as Locale)) return null;
 
   const isKo = locale === 'ko';
 
