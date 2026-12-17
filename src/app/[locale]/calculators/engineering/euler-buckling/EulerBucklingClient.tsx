@@ -4,6 +4,7 @@ import React from 'react';
 import EulerBucklingCalculator from '@/components/engineering-calculator/EulerBucklingCalculator';
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -20,7 +21,7 @@ export default function EulerBucklingPage({ infoSection }: EulerBucklingPageProp
   const { dict, locale } = useI18n();
   const t = dict?.common?.eulerBuckling;
   const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'euler-buckling');
 
   return (
     <CalculatorLayout

@@ -5,6 +5,8 @@ import CalculatorClient from "./FreeFallClient";
 import { BlockMath } from "react-katex";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -26,13 +28,13 @@ function FreeFallPage({
   const dict = getDictionary(params.locale);
   const unitSystem: string = "metric";
   const imperial = unitSystem === "imperial";
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(params.locale, 'free-fall');
   const t = dict?.freeFall;
   const velUnit = imperial ? 'ft/s' : 'm/s';
   const lenUnit = imperial ? 'ft' : 'm';
   const gVal = imperial ? '32.174 ft/s²' : '9.80665 m/s²';
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'free-fall') ?? {
     calculatorDescription: (
       <div className="space-y-4 leading-relaxed">
         <p>

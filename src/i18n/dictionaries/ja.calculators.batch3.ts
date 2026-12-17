@@ -1,5 +1,5 @@
 /**
- * ja 사전 — 3차 배치(20개 계산기).
+ * ja 사전 — 3차 배치(50개 계산기).
  *
  * 작업용 생성기(scratch/b3_gen.py + scratch/b3_specs)로 만든 파일이다.
  * 1·2차 배치와 deepMerge 로 합친다.
@@ -13,19 +13,49 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
     'asme-b313': 'ASME B31.3 配管圧力・板厚 計算機',
     'asme-section-viii': 'ASME Section VIII 圧力容器 計算機',
     'barlows-formula': 'バーロウの式 計算機',
+    'beam-deflection': 'はり変形 計算機',
+    'bearing-life': '軸受寿命 (L10) 計算機',
     bernoulli: 'ベルヌーイの式 計算機',
+    'carnot-efficiency': 'カルノー効率 計算機',
+    centrifuge: '遠心分離 (RCF) 計算機',
+    'cooling-tower': '冷却塔 計算機',
+    'cyclone-efficiency': 'サイクロン分離 計算機',
+    'din-10220-pipe': 'DIN EN 10220 鋼管 耐圧 計算機',
+    'duct-friction': 'ダクト摩擦損失 計算機',
+    'euler-buckling': 'オイラー座屈荷重 計算機',
     'force-calculator': '力の計算機',
+    'free-fall': '自由落下 計算機',
+    'gear-ratio': '歯車比 計算機',
     'heat-transfer': '熱伝導 計算機',
+    'hydraulic-jump': '跳水 計算機',
     'ideal-gas': '理想気体の状態方程式 計算機',
+    'iso-1127-pipe': 'ISO 1127 ステンレス管 計算機',
+    'iso-2533-atmosphere': 'ISO 2533 標準大気 計算機',
     lmtd: 'LMTD（対数平均温度差）計算機',
+    'mannings-equation': 'マニング式 計算機',
     'meeting-notes': '議事録ジェネレーター',
     'ohms-law': 'オームの法則 計算機',
+    'orifice-flow': 'オリフィス流量 計算機',
     'pipe-friction': '配管摩擦損失 計算機',
     'prompt-generator': 'プロンプト生成ツール',
+    psychrometric: '湿り空気 計算機',
+    'pump-affinity': 'ポンプ相似則 計算機',
+    'radiation-heat': '放射熱伝達 計算機',
+    'rc-circuit': 'RC回路 計算機',
     'reynolds-number': 'レイノルズ数 計算機',
+    'sensible-heat': '顕熱 計算機',
+    'sound-pressure': '音圧レベル距離減衰 計算機',
+    'specific-speed': '比速度 (Ns) 計算機',
+    'spring-rate': 'ばね定数 計算機',
+    'stress-strain': '応力・ひずみ 計算機',
+    'thermal-expansion': '熱膨張 計算機',
     'torque-calculator': 'トルクの計算機',
+    'torque-power': 'トルクと動力 計算機',
+    'tube-pressure-drop': '伝熱管圧力損失 計算機',
+    'u-value': 'U値（熱貫流率）計算機',
     'velocity-calculator': '速度の計算機',
     'voltage-drop': '電圧降下 計算機',
+    'water-hammer': '水撃（ウォーターハンマー）計算機',
   },
   calculatorDescriptions: {
     'ac-power': '交流回路の有効・無効・皮相電力を求めます。',
@@ -35,19 +65,49 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
     'asme-b313': 'ASME B31.3 に基づき配管の許容圧力または必要板厚を求めます。',
     'asme-section-viii': 'ASME Section VIII Div.1 による円筒・球形圧力容器の板厚を求めます。',
     'barlows-formula': 'バーロウの式で配管の降伏圧力・破裂圧力・許容圧力を求めます。',
+    'beam-deflection': '片持ちはり先端の集中荷重による最大変形を求めます。',
+    'bearing-life': 'ISO 281 に基づき転がり軸受の基本定格寿命 L10 を計算します。',
     bernoulli: 'ベルヌーイの式で2点目の流速や圧力を求めます。',
+    'carnot-efficiency': '2つの温度の間で動作する熱機関の理論最大効率を求めます。',
+    centrifuge: 'ローター半径と回転数から相対遠心力（g）を求めます。',
+    'cooling-tower': '水温と湿球温度から冷却塔の温度範囲・アプローチ・効率を求めます。',
+    'cyclone-efficiency': 'Lapple モデルでサイクロンの分離限界粒子径（d50）を求めます。',
+    'din-10220-pipe': '鋼管の寸法と材質から破裂圧力・許容圧力を求めます。',
+    'duct-friction': '角ダクト・丸ダクトの摩擦損失を求めます。',
+    'euler-buckling': 'オイラーの式で柱の座屈臨界荷重を求めます。',
     'force-calculator': '質量と加速度からニュートンの第2法則（F = ma）で力を求めます。',
+    'free-fall': '自由落下する物体の速度と落下距離を求めます。',
+    'gear-ratio': '歯車比と出力回転数・トルクを求めます。',
     'heat-transfer': 'フーリエの法則で材料を伝わる熱量を計算します。',
+    'hydraulic-jump': '開水路の跳水における共役水深とエネルギー損失を求めます。',
     'ideal-gas': '圧力・体積・物質量・温度のうち3つから残りを求めます。',
+    'iso-1127-pipe': 'ISO 1127 ステンレス管の質量と寸法を計算します。',
+    'iso-2533-atmosphere': '高度における大気の温度・圧力・密度を求めます。',
     lmtd: '熱交換器の対数平均温度差を計算します。',
+    'mannings-equation': '開水路の流速と流量をマニング式で求めます。',
     'meeting-notes': '会議の議題・決定・アクション項目をMarkdownの議事録にまとめます。',
     'ohms-law': '電圧・電流・抵抗・電力のうち2つから残りの値を求めます。',
+    'orifice-flow': 'オリフィス板を流れる流量をベルヌーイの式と流出係数から求めます。',
     'pipe-friction': 'ダルシー・ワイスバッハ式で配管の摩擦損失と圧力損失を求めます。',
     'prompt-generator': 'AIツール向けの指示文（プロンプト）を用途別に組み立てます。',
+    psychrometric: '乾球温度と相対湿度から露点・絶対湿度・比エンタルピーを求めます。',
+    'pump-affinity': '回転数が変わったときの流量・揚程・動力の変化を求めます。',
+    'radiation-heat': 'ステファン・ボルツマンの法則で放射熱の正味移動量を求めます。',
+    'rc-circuit': 'RC回路の時定数と最大電荷量を求めます。',
     'reynolds-number': 'レイノルズ数を求めて、流れが層流か乱流かを判定します。',
+    'sensible-heat': '相変化を伴わない温度変化に必要な顕熱量を求めます。',
+    'sound-pressure': '自由音場で距離による音圧レベルの減衰を求めます。',
+    'specific-speed': 'ポンプの比速度から最適な羽根車形式を判定します。',
+    'spring-rate': '圧縮コイルばねのばね定数を求めます。',
+    'stress-strain': '軸荷重を受ける材料の応力・ひずみ・ヤング率を求めます。',
+    'thermal-expansion': '温度変化による材料の線膨張量を求めます。',
     'torque-calculator': '力と回転軸からの距離からトルク（回転力）を求めます。',
+    'torque-power': 'トルクと回転数から機械的動力を求めます。',
+    'tube-pressure-drop': 'ダルシー・ワイスバッハ式で伝熱管内の圧力損失を求めます。',
+    'u-value': '多層壁の熱貫流率（U値）を求めます。',
     'velocity-calculator': '距離と時間、または速度の変化から速さや加速度を求めます。',
     'voltage-drop': '電線サイズ・距離・負荷電流から電圧降下を求めます。',
+    'water-hammer': 'バルブ急閉による最大圧力上昇をジュコフスキーの式で求めます。',
   },
   common: {
     acPower: {
@@ -221,6 +281,55 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'バーロウの式は配管の内圧を寸法と材料強さで関係づけます。P_y = (2 × S_y × t) ÷ D_o、P_t = (2 × S_t × t) ÷ D_o、P_a = (2 × S_y × F_d × F_e × F_t × t) ÷ D_o です。',
       },
     },
+    beamDeflection: {
+      title: 'はり変形 計算機',
+      description: '先端に集中荷重を受ける片持ちはりの最大たわみを計算します。',
+      inputs: {
+        load: '集中荷重 (P)',
+        length: 'はりの長さ (L)',
+        elasticity: 'ヤング率 (E)',
+        inertia: '断面二次モーメント (I)',
+      },
+      results: {
+        maxDeflection: '最大たわみ (δ)',
+      },
+      visualization: {
+        title: 'たわみの図',
+      },
+      units: {
+        load: '荷重の単位',
+        length: '長さの単位',
+        elasticity: 'ヤング率の単位',
+        inertia: '断面二次モーメントの単位',
+        deflection: 'たわみの単位',
+      },
+      details: {
+        title: '📚 片持ちはりのたわみ',
+        description: '最大たわみは自由端で生じ、δ = (P × L³) ÷ (3 × E × I) で求めます。',
+      },
+    },
+    bearingLife: {
+      title: '軸受寿命 (L10) 計算機',
+      description: 'ISO 281 に基づき、転がり軸受の基本定格寿命（L10）を計算します。',
+      inputs: {
+        bearingType: '軸受の種類',
+        dynamicLoad: '基本動定格荷重 (C)',
+        equivalentLoad: '等価動荷重 (P)',
+        speed: '回転速度 (N)',
+      },
+      results: {
+        lifeRevolutions: '回転数での寿命 (L10)',
+        lifeHours: '時間での寿命 (L10h)',
+      },
+      visualization: {
+        title: '軸受寿命と荷重の関係',
+        caption: '青い曲線：荷重が増えるほど時間寿命（L10h）は短くなります。赤い点：現在の使用点で、高さが計算した L10h に当たります。',
+      },
+      details: {
+        title: '📚 ISO 281 の寿命式',
+        description: 'L10 = (C ÷ P)^p（百万回転）。玉軸受は p = 3、ころ軸受は p = 10/3 です。L10 は同じ軸受群のうち90%が疲労はく離を起こさずに回り続けられる寿命を表します。',
+      },
+    },
     bernoulli: {
       title: 'ベルヌーイの式 計算機',
       description: '非圧縮流れのベルヌーイの式を使い、2点目の流速や圧力を計算します。',
@@ -241,6 +350,158 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
       details: {
         title: '📚 ベルヌーイの式',
         description: 'P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂。定常・非圧縮・摩擦なしの流線に沿った流れを前提とします。',
+      },
+    },
+    carnotEfficiency: {
+      title: 'カルノー効率 計算機',
+      description: '2つの熱源温度の間で動作する熱機関の理論最大効率を計算します。',
+      inputs: {
+        th: '高温熱源の温度 (T_H)',
+        tc: '低温熱源の温度 (T_C)',
+      },
+      results: {
+        efficiency: 'カルノー効率 (η)',
+      },
+      visualization: {
+        title: '熱機関の過程',
+      },
+      details: {
+        title: '📚 カルノー効率の式',
+        description: 'η = 1 − (T_C ÷ T_H)。温度は絶対温度（K または °R）で扱います。これはあらゆる熱機関が超えられない上限です。',
+      },
+    },
+    centrifuge: {
+      title: '遠心分離 (RCF) 計算機',
+      description: 'ローター半径と回転数から相対遠心力（RCF）を計算します。',
+      inputs: {
+        radius: 'ローター半径 (r)',
+        speed: '回転速度 (N)',
+      },
+      results: {
+        rcf: '相対遠心力 (RCF)',
+        angularVelocity: '角速度 (ω)',
+      },
+      visualization: {
+        title: '遠心力の図',
+      },
+    },
+    coolingTower: {
+      title: '冷却塔 設計計算機',
+      description: '水と空気の温度から、冷却塔のレンジ・アプローチ・効率を計算します。',
+      inputs: {
+        hotWater: '入口温水温度 (T_hw)',
+        coldWater: '出口冷水温度 (T_cw)',
+        wetBulb: '空気の湿球温度 (T_wb)',
+      },
+      results: {
+        range: '冷却レンジ',
+        approach: 'アプローチ',
+        effectiveness: '効率 (η)',
+      },
+      visualization: {
+        title: '冷却塔の温度分布',
+      },
+      details: {
+        title: '📚 冷却塔の性能',
+        description: 'レンジ = T_hw − T_cw。アプローチ = T_cw − T_wb。効率 = レンジ ÷ (レンジ + アプローチ) × 100%。アプローチが小さいほど、理論限界（湿球温度）に近い温度まで冷やせています。',
+      },
+    },
+    cycloneEfficiency: {
+      title: 'サイクロン分離 計算機',
+      description: 'Lapple モデルを使って、サイクロン分離器の分離限界粒子径（d50）を計算します。',
+      inputs: {
+        diameter: 'サイクロン直径 (D)',
+        inletWidth: '入口幅 (W)',
+        inletVelocity: '入口流速 (Vi)',
+        gasViscosity: 'ガス粘度 (μ)',
+        particleDensity: '粒子密度 (ρp)',
+        gasDensity: 'ガス密度 (ρg)',
+      },
+      results: {
+        cutSize: '分離限界粒子径 (d50)',
+        turns: '有効回転数 (Ne)',
+      },
+      visualization: {
+        title: '分離粒径のチャート',
+      },
+    },
+    din10220Pipe: {
+      title: 'DIN EN 10220 鋼管 耐圧',
+      description: 'DIN EN 10220 の寸法と DIN 材質区分から、継目なし・溶接鋼管の許容圧力と破裂圧力を計算します。',
+      inputs: {
+        outerDiameter: '外径 (D)',
+        thickness: '板厚 (t)',
+        materialGrade: 'DIN 材質区分',
+        safetyFactor: '安全率 (FS)',
+      },
+      results: {
+        burstPressure: '破裂圧力 (P_b)',
+        allowablePressure: '許容圧力 (P_allow)',
+      },
+      visualization: {
+        title: '耐圧能力',
+      },
+    },
+    ductFriction: {
+      title: 'ダクト摩擦損失 計算機',
+      description: '矩形・円形の空気ダクトの摩擦損失を計算します。',
+      inputs: {
+        flowRate: '風量 (Q)',
+        width: 'ダクト幅 (W)',
+        height: 'ダクト高さ (H)',
+        roughness: '絶対粗度 (ε)',
+      },
+      results: {
+        velocity: '風速 (v)',
+        hydraulicDiameter: '相当直径 (Dh)',
+        frictionLoss: '単位長さあたりの摩擦損失',
+      },
+      visualization: {
+        title: 'ダクト断面',
+      },
+    },
+    eulerBuckling: {
+      title: 'オイラー座屈荷重 計算機',
+      description: 'オイラーの式を使って、柱の座屈臨界荷重を計算します。',
+      inputs: {
+        elasticModulus: 'ヤング率 (E)',
+        inertia: '断面二次モーメント (I)',
+        length: '支持間長さ (L)',
+        kFactor: '有効長さ係数 (K)',
+      },
+      results: {
+        criticalLoad: '座屈臨界荷重 (P_cr)',
+      },
+      visualization: {
+        title: '座屈モード',
+      },
+      details: {
+        title: '📚 オイラーの臨界荷重',
+        description: 'P_cr = (π² × E × I) ÷ (K × L)²。細長い柱が座屈せずに支えられる最大の軸圧縮荷重です。',
+      },
+    },
+    gearRatio: {
+      title: '歯車比 計算機',
+      description: '単純な歯車列の歯車比、出力回転数、出力トルクを計算します。',
+      inputs: {
+        teeth1: '原動歯車の歯数 (N₁)',
+        teeth2: '従動歯車の歯数 (N₂)',
+        speed1: '原動歯車の回転数 (RPM₁)',
+        torque1: '原動歯車のトルク (τ₁)',
+      },
+      results: {
+        gearRatio: '歯車比 (GR)',
+        speed2: '従動歯車の回転数 (RPM₂)',
+        torque2: '従動歯車のトルク (τ₂)',
+      },
+      visualization: {
+        title: '歯車列',
+        pause: '一時停止',
+        play: '再生',
+      },
+      details: {
+        title: '📚 歯車比の式',
+        description: '歯車比 = N₂ ÷ N₁。出力回転数 = 入力回転数 ÷ 歯車比。出力トルク = 入力トルク × 歯車比。',
       },
     },
     heatTransfer: {
@@ -273,6 +534,22 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'フーリエの法則：Q = (k × A × ΔT) ÷ d。k は熱伝導率、A は面積、d は厚さです。',
       },
     },
+    hydraulicJump: {
+      title: '跳水 計算機',
+      description: '開水路の跳水について、共役水深とエネルギー損失を計算します。',
+      inputs: {
+        depth: '初期水深 (y₁)',
+        velocity: '初期流速 (v₁)',
+      },
+      results: {
+        froudeNumber: 'フルード数 (Fr₁)',
+        sequentDepth: '共役水深 (y₂)',
+        energyLoss: 'エネルギー損失 (ΔE)',
+      },
+      visualization: {
+        title: '跳水の縦断形状',
+      },
+    },
     idealGas: {
       title: '理想気体 計算機',
       description: '圧力 (P)、体積 (V)、物質量 (n)、温度 (T) のうち3つを入力すると、残りの値を計算します。',
@@ -299,6 +576,37 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
         description: '理想気体の状態方程式（PV = nRT）は、仮想的な理想気体の状態を表す式です。',
       },
     },
+    iso1127Pipe: {
+      title: 'ISO 1127 ステンレス管',
+      description: 'ISO 1127 に基づくステンレス鋼管の単位質量と流路断面積を計算します。',
+      inputs: {
+        outerDiameter: '外径 (D)',
+        thickness: '板厚 (t)',
+      },
+      results: {
+        weight: '単位質量 (W)',
+        flowArea: '内側流路断面積',
+      },
+      visualization: {
+        title: '管の断面',
+      },
+    },
+    iso2533Atmosphere: {
+      title: 'ISO 2533 標準大気',
+      description: 'ISO 2533 に基づき、指定高度の大気特性（温度・圧力・密度）を計算します。',
+      inputs: {
+        altitude: '高度 (h)',
+      },
+      results: {
+        temperature: '温度 (T)',
+        pressure: '圧力 (P)',
+        density: '空気密度 (ρ)',
+        speedOfSound: '音速 (a)',
+      },
+      visualization: {
+        title: '大気の分布',
+      },
+    },
     lmtd: {
       title: 'LMTD 計算機',
       description: '熱交換器の対数平均温度差（LMTD）を計算します。',
@@ -318,6 +626,28 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
         title: '温度分布',
       },
     },
+    manningsEquation: {
+      title: 'マニング式 計算機',
+      description: 'マニング式を使って、開水路の流速と流量を計算します。',
+      inputs: {
+        roughness: 'マニングの粗度係数 (n)',
+        area: '流積 (A)',
+        wettedPerimeter: '潤辺 (P)',
+        slope: '水路勾配 (S)',
+      },
+      results: {
+        hydraulicRadius: '径深 (R)',
+        velocity: '流速 (V)',
+        discharge: '流量 (Q)',
+      },
+      visualization: {
+        title: '開水路の断面',
+      },
+      details: {
+        title: '📚 マニング式',
+        description: 'SI 単位系では V = (1 ÷ n) × R^(2/3) × S^(1/2)、ヤード・ポンド法では V = (1.486 ÷ n) × R^(2/3) × S^(1/2) です。R = A ÷ P（径深）で、流量 Q = V × A です。',
+      },
+    },
     ohmsLaw: {
       title: 'オームの法則 計算機',
       description: '電圧 (V)、電流 (I)、抵抗 (R)、電力 (P) のうち2つを入力すると、残りの値を計算します。',
@@ -335,6 +665,26 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
       details: {
         title: '📚 オームの法則の公式と理論',
         description: 'オームの法則では、導体を流れる電流は両端の電圧に比例します。',
+      },
+    },
+    orificeFlow: {
+      title: 'オリフィス流量 計算機',
+      description: 'ベルヌーイの原理と流出係数から、オリフィス板を通過する流体の流量を計算します。',
+      inputs: {
+        pipeDiameter: '配管径 (D)',
+        orificeDiameter: 'オリフィス径 (d)',
+        pressureDrop: '差圧 (ΔP)',
+        density: '流体の密度 (ρ)',
+        dischargeCoefficient: '流出係数 (Cd)',
+      },
+      results: {
+        betaRatio: '口径比 (β)',
+        areaOrifice: 'オリフィス面積',
+        velocity: 'オリフィス流速',
+        flowRate: '体積流量 (Q)',
+      },
+      visualization: {
+        title: 'オリフィス流れの図',
       },
     },
     pipeFriction: {
@@ -357,6 +707,89 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
       details: {
         title: '📚 ダルシー・ワイスバッハ式',
         description: 'ダルシー・ワイスバッハ式は、配管の摩擦による損失水頭・圧力損失を平均流速と結びつける式です。非圧縮性流体を前提とします。',
+      },
+    },
+    psychrometric: {
+      title: '湿り空気 計算機',
+      description: '乾球温度と相対湿度から、露点・絶対湿度・比エンタルピーなどの湿り空気の性状を計算します。',
+      inputs: {
+        dryBulb: '乾球温度 (T_db)',
+        relativeHumidity: '相対湿度 (RH)',
+      },
+      results: {
+        dewPoint: '露点 (T_dp)',
+        humidityRatio: '絶対湿度 (W)',
+        enthalpy: '比エンタルピー (h)',
+      },
+      visualization: {
+        title: '空気の状態',
+      },
+      details: {
+        title: '📚 湿り空気の式',
+        description: '標準大気圧（101.325 kPa）を前提とします。蒸気圧は Magnus-Tetens の式で求め、エンタルピーは乾き空気の顕熱と水蒸気の潜熱を合わせて計算します。',
+      },
+    },
+    pumpAffinity: {
+      title: 'ポンプ相似則 計算機',
+      description: '回転数や羽根車径が変わったときのポンプ性能（流量・揚程・動力）の変化を計算します。',
+      inputs: {
+        speed1: '初期回転数 (N₁)',
+        flow1: '初期流量 (Q₁)',
+        head1: '初期揚程 (H₁)',
+        power1: '初期動力 (P₁)',
+        speed2: '目標回転数 (N₂)',
+      },
+      results: {
+        flow2: '新しい流量 (Q₂)',
+        head2: '新しい揚程 (H₂)',
+        power2: '新しい動力 (P₂)',
+      },
+      visualization: {
+        title: '性能変化の比較',
+      },
+      details: {
+        title: '📚 遠心ポンプの相似則',
+        description: '流量：Q₂ = Q₁ × (N₂ ÷ N₁)。揚程：H₂ = H₁ × (N₂ ÷ N₁)²。動力：P₂ = P₁ × (N₂ ÷ N₁)³。幾何学的に相似なポンプに適用されます。',
+      },
+    },
+    radiationHeat: {
+      title: '放射熱伝達 計算機',
+      description: 'ステファン・ボルツマンの法則を使って、物体と周囲の間の正味の放射熱移動量を計算します。',
+      inputs: {
+        emissivity: '放射率 (ε)',
+        area: '表面積 (A)',
+        t1: '物体の温度 (T₁)',
+        t2: '周囲の温度 (T₂)',
+      },
+      results: {
+        heatTransfer: '正味の熱移動量 (Q)',
+      },
+      visualization: {
+        title: '放射の過程',
+      },
+      details: {
+        title: '📚 ステファン・ボルツマンの法則',
+        description: '正味の放射熱 Q = ε × σ × A × (T₁⁴ − T₂⁴)。σ はステファン・ボルツマン定数（5.67×10⁻⁸ W/m²K⁴）で、温度は絶対温度（K または °R）で扱います。',
+      },
+    },
+    rcCircuit: {
+      title: 'RC回路 計算機',
+      description: '抵抗とコンデンサからなる回路の時定数と最大電荷量を計算します。',
+      inputs: {
+        resistance: '抵抗 (R)',
+        capacitance: '静電容量 (C)',
+        voltage: '電源電圧 (V)',
+      },
+      results: {
+        timeConstant: '時定数 (τ)',
+        maxCharge: '最大電荷量 (Q)',
+      },
+      visualization: {
+        title: 'コンデンサの充電曲線',
+      },
+      details: {
+        title: '📚 RC回路の式',
+        description: '時定数 τ = R × C。最大電荷量 Q = C × V。充電中のコンデンサ電圧は V_c(t) = V × (1 − e^(−t/τ)) です。',
       },
     },
     reynoldsNumber: {
@@ -395,6 +828,192 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'レイノルズ数は流れの状態を予測する無次元量です。Re = ρ × v × D ÷ μ で求め、2300 未満が層流、2300〜4000 が遷移域、4000 を超えると乱流とみなします。',
       },
     },
+    sensibleHeat: {
+      title: '顕熱 計算機',
+      description: '相変化なしで物質の温度を変えるのに必要な顕熱量を計算します。',
+      inputs: {
+        massFlow: '質量流量 (m)',
+        specificHeat: '比熱 (C_p)',
+        t1: '入口温度 (T₁)',
+        t2: '出口温度 (T₂)',
+      },
+      results: {
+        heatLoad: '顕熱負荷 (Q)',
+      },
+      visualization: {
+        title: '加熱・冷却の過程',
+      },
+      details: {
+        title: '📚 顕熱の式',
+        description: '顕熱は Q = m × C_p × ΔT で求めます。物質に相変化がない場合に成り立ちます。',
+      },
+    },
+    soundPressure: {
+      title: '音圧レベル (SPL) 距離計算機',
+      description: '逆2乗則を使って、自由音場での距離による音圧レベルの減衰を計算します。',
+      inputs: {
+        l1: '基準の音圧レベル (L₁)',
+        r1: '基準距離 (r₁)',
+        r2: '対象距離 (r₂)',
+      },
+      results: {
+        l2: '対象距離での音圧レベル (L₂)',
+        attenuation: '減衰量',
+      },
+      visualization: {
+        title: '音の減衰曲線',
+      },
+      details: {
+        title: '📚 音の逆2乗則',
+        description: 'L₂ = L₁ − 20 × log₁₀(r₂ ÷ r₁)。反射のない自由音場では、点音源からの距離が2倍になるたびに音圧レベルは6 dB下がります。',
+      },
+    },
+    specificSpeed: {
+      title: 'ポンプ比速度 計算機',
+      description: 'ポンプの比速度を計算し、最適な羽根車形式（半径流・混流・軸流）を判定します。',
+      inputs: {
+        speed: 'ポンプ回転数 (N)',
+        flow: '最高効率点の流量 (Q)',
+        head: '1段あたりの揚程 (H)',
+      },
+      results: {
+        specificSpeed: '比速度 (N_s)',
+        impellerType: '推奨羽根車',
+      },
+      visualization: {
+        title: '羽根車の選定チャート',
+      },
+      details: {
+        title: '📚 比速度の式',
+        description: 'N_s = N × √Q ÷ H^0.75。比速度はポンプ羽根車の形式と寸法比率を分類する無次元指標です。',
+      },
+    },
+    springRate: {
+      title: 'ばね定数 計算機',
+      description: '圧縮コイルばねのばね定数（レート）を計算します。',
+      inputs: {
+        wireDiameter: '線径 (d)',
+        outerDiameter: '外径 (D_o)',
+        activeCoils: '有効巻数 (n_a)',
+        shearModulus: '横弾性係数 (G)',
+      },
+      results: {
+        springRate: 'ばね定数 (k)',
+        meanDiameter: '平均径 (D)',
+      },
+      visualization: {
+        title: 'ばねの寸法',
+      },
+      details: {
+        title: '📚 ばね定数の式',
+        description: 'ばね定数は k = (G × d⁴) ÷ (8 × D³ × n_a) で求めます。D は平均径（D_o − d）です。',
+      },
+    },
+    stressStrain: {
+      title: '応力・ひずみ 計算機',
+      description: '軸方向の荷重を受ける材料の応力・ひずみ・ヤング率を計算します。',
+      inputs: {
+        force: '作用荷重 (F)',
+        area: '断面積 (A)',
+        originalLength: '元の長さ (L₀)',
+        changeLength: '長さの変化 (ΔL)',
+      },
+      results: {
+        stress: '応力 (σ)',
+        strain: 'ひずみ (ε)',
+        youngsModulus: 'ヤング率 (E)',
+      },
+      visualization: {
+        title: '変形の可視化',
+      },
+      details: {
+        title: '📚 応力とひずみの式',
+        description: '応力 σ = F ÷ A、ひずみ ε = ΔL ÷ L₀、ヤング率 E = σ ÷ ε です。',
+      },
+    },
+    thermalExpansion: {
+      title: '熱膨張 計算機',
+      description: '温度変化による材料の線膨張量を計算します。',
+      inputs: {
+        material: '材料',
+        custom: '任意入力',
+        aluminum: 'アルミニウム',
+        copper: '銅',
+        steel: '鋼',
+        concrete: 'コンクリート',
+        glass: 'ガラス',
+        coefficient: '線膨張係数 (α)',
+        length: '元の長さ (L₀)',
+        t1: '初期温度 (T₁)',
+        t2: '最終温度 (T₂)',
+      },
+      results: {
+        changeInLength: '長さの変化 (ΔL)',
+        finalLength: '最終長さ (L₁)',
+      },
+      visualization: {
+        title: '熱膨張の図',
+      },
+      details: {
+        title: '📚 線膨張',
+        description: '線膨張は温度変化による材料の長さの変化で、ΔL = α × L₀ × ΔT で求めます。',
+      },
+    },
+    torquePower: {
+      title: 'トルク・動力 計算機',
+      description: 'トルクと回転数から機械的動力を計算します。',
+      inputs: {
+        torque: 'トルク (τ)',
+        speed: '回転数 (N)',
+      },
+      results: {
+        power: '機械的動力 (P)',
+      },
+      visualization: {
+        title: '動力とトルクの関係',
+      },
+    },
+    tubePressureDrop: {
+      title: '伝熱管の圧力損失',
+      description: 'ダルシー・ワイスバッハ式を使って、伝熱管内の圧力損失を計算します。',
+      inputs: {
+        length: '管長さ (L)',
+        diameter: '内径 (D)',
+        velocity: '流体速度 (v)',
+        density: '流体の密度 (ρ)',
+        frictionFactor: '摩擦係数 (f)',
+      },
+      results: {
+        pressureDrop: '圧力損失 (ΔP)',
+        headLoss: '損失水頭 (h_f)',
+      },
+      visualization: {
+        title: '圧力損失の分布',
+      },
+    },
+    uValue: {
+      title: 'U値（熱貫流率）計算機',
+      description: '多層の壁や窓の総合熱伝達率（U値）を計算します。',
+      inputs: {
+        insideH: '室内側熱伝達率 (h_i)',
+        outsideH: '室外側熱伝達率 (h_o)',
+        layer1K: '層1の熱伝導率 (k₁)',
+        layer1D: '層1の厚さ (d₁)',
+        layer2K: '層2の熱伝導率 (k₂)',
+        layer2D: '層2の厚さ (d₂)',
+      },
+      results: {
+        totalR: '合計熱抵抗 (R_t)',
+        uValue: '熱貫流率 (U値)',
+      },
+      visualization: {
+        title: '壁の熱分布',
+      },
+      details: {
+        title: '📚 U値と熱抵抗',
+        description: '合計熱抵抗 R_t = 1/h_i + (d₁/k₁) + (d₂/k₂) + … + 1/h_o、U値 = 1 ÷ R_t。U値が小さいほど断熱性能が高いことを示します。',
+      },
+    },
     voltageDrop: {
       title: '電圧降下 計算機',
       description: '電線のサイズ、距離、負荷電流から回路の電圧降下を計算します。',
@@ -423,6 +1042,26 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
         description: '電圧降下はオームの法則（V = I × R）から求めます。単相は V_drop = 2 × I × R × L ÷ 1000、三相は V_drop = √3 × I × R × L ÷ 1000 です。',
       },
     },
+    waterHammer: {
+      title: '水撃（圧力サージ）計算機',
+      description: 'バルブを急に閉めたときに生じる最大の圧力上昇をジュコフスキーの式で計算します。',
+      inputs: {
+        density: '流体の密度 (ρ)',
+        waveSpeed: '圧力波の伝播速度 (a)',
+        initialVelocity: '閉止前の流速 (v₁)',
+        finalVelocity: '閉止後の流速 (v₂)',
+      },
+      results: {
+        pressureSurge: '圧力上昇 (ΔP)',
+      },
+      visualization: {
+        title: 'バルブ閉止時の衝撃波',
+      },
+      details: {
+        title: '📚 ジュコフスキーの式',
+        description: 'ΔP = ρ × a × Δv。流速の急変で圧力波が管内を伝わります。破損を避けるには、2L/a より長い時間をかけてゆっくり閉める必要があります。',
+      },
+    },
   },
   forceCalculator: {
     title: '力の計算機',
@@ -433,6 +1072,33 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
     resetBtn: 'リセット',
     resultLabel: '計算された力',
     placeholder: '「計算する」を押すと結果が表示されます。',
+  },
+  freeFall: {
+    title: '自由落下 計算機',
+    description: '自由落下する物体の速度と落下距離を計算します。',
+    inputs: {
+      time: '落下時間',
+      initialVelocity: '初速度',
+      initialHeight: '初期高さ（任意）',
+    },
+    results: {
+      finalVelocity: '最終速度',
+      distanceTraveled: '落下距離',
+      timeToGround: '地面までの時間',
+      enterValues: '計算する値を入力してください。',
+    },
+    visualization: {
+      title: '速度と落下距離の時間変化',
+      velocity: '速度',
+      distance: '距離',
+      time: '時間',
+      tableTitle: '自由落下データ表',
+    },
+    details: {
+      title: '📚 自由落下の式と理論',
+      description: '空気抵抗がない（真空中の）条件での値です。形状や表面積によっては空気抵抗が無視できません。',
+      formulaTitle: '使用する式',
+    },
   },
   meetingNotes: {
     title: '議事録ジェネレーター',

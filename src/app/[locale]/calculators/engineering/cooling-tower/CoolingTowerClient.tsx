@@ -4,6 +4,7 @@ import React from 'react';
 import CoolingTowerCalculator from '@/components/engineering-calculator/CoolingTowerCalculator';
 import CalculatorLayout from '@/components/engineering-calculator/CalculatorLayout';
 import { useI18n } from '@/i18n/I18nProvider';
+import { makeL } from '@/i18n/inline';
 
 interface InfoSection {
   calculatorDescription: React.ReactNode;
@@ -20,7 +21,7 @@ export default function CoolingTowerPage({ infoSection }: CoolingTowerPageProps)
   const { dict, locale } = useI18n();
   const t = dict?.common?.coolingTower;
   const ko = locale === 'ko';
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(locale, 'cooling-tower');
 
   return (
     <CalculatorLayout

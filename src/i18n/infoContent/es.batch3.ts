@@ -108,6 +108,36 @@ export const esContentBatch3: InfoContent = {
       },
     ],
   },
+  'beam-deflection': {
+    description: '<p>Calculadora de la flecha máxima en el extremo de una viga en voladizo sometida a una carga puntual. Con la carga, la longitud, el módulo elástico y el momento de inercia se obtiene la deformación.</p><p>Sirve para comprobar la rigidez de piezas mecánicas o de estructuras provisionales frente a un límite de flecha.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>δ = (P × L³) ÷ (3 × E × I)</strong></p><p>Ejemplo: P = 1 kN, L = 2 m, E = 200 GPa e I = 1.000 cm⁴ dan δ ≈ 0,013 m (13 mm).</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>La longitud al cubo:</strong> duplicar la longitud multiplica la flecha por 8; acortar el vano es lo más eficaz.</li><li><strong>Sube el canto:</strong> aumentar el momento de inercia con una sección más alta rinde mucho.</li><li><strong>Límites habituales:</strong> en estructura se admite del orden de L/300 a L/500.</li></ul>',
+    faq: [
+      {
+        q: '¿Vale la misma fórmula para una viga apoyada?',
+        a: 'No. Con apoyos en ambos extremos y carga centrada, δ = P × L³ ÷ (48 × E × I), unas 16 veces menor.',
+      },
+      {
+        q: '¿Incluye la deformación por cortante?',
+        a: 'No, solo la flexión. En vigas cortas y altas el cortante puede dejar de ser despreciable.',
+      },
+    ],
+  },
+  'bearing-life': {
+    description: '<p>Calculadora que aplica la ecuación de vida nominal ISO 281 para saber cuánto dura un rodamiento, tanto en revoluciones como en horas. Permite cambiar entre bolas y rodillos mediante el exponente.</p><p>Ayuda a planificar el mantenimiento y a decidir si conviene un rodamiento mayor.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>L10 = (C ÷ P)<sup>p</sup></strong> (millones de revoluciones)<br><strong>L10h = 10⁶ × L10 ÷ (60 × N)</strong> (horas)</p><p>Ejemplo: C = 30 kN, P = 5 kN y N = 1.500 rpm en un rodamiento de bolas dan L10 = 6³ = 216 millones de revoluciones y unas 2.400 horas.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>La carga manda:</strong> duplicar la carga reduce la vida a unas 1/8 en rodamientos de bolas.</li><li><strong>Lubricación y limpieza:</strong> el L10 supone condiciones ideales; sin lubricación adecuada la vida real baja.</li><li><strong>Objetivos típicos:</strong> en máquinas de servicio continuo se manejan 20.000 a 40.000 horas.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué significa L10 exactamente?',
+        a: 'Que el 90% de un grupo de rodamientos idénticos completa esa vida sin fatiga; el otro 10% falla antes.',
+      },
+      {
+        q: '¿Por qué la vida real es menor?',
+        a: 'Por montaje, lubricación insuficiente, contaminación o desequilibrio. L10 es un valor teórico de referencia.',
+      },
+    ],
+  },
   bernoulli: {
     description: '<p>Calculadora que resuelve la relación entre presión, velocidad y altura en dos puntos de una misma línea de corriente. Con las condiciones del punto 1 y la presión y la altura del punto 2 se obtiene la velocidad en el punto 2.</p><p>Sirve para estimar el caudal en un venturi o una boquilla, el cambio de presión en un estrechamiento o la velocidad de salida de un depósito.</p>',
     formula: '<h3>Fórmula</h3><p><strong>P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂</strong></p><p>Despejando v₂: <strong>v₂ = √(2 × [(P₁ − P₂) ÷ ρ + ½v₁² + g(h₁ − h₂)])</strong></p><p>Ejemplo: una salida 5 m por debajo de la superficie libre (P₁ = P₂ = presión atmosférica, v₁ ≈ 0) da v₂ = √(2 × 9,81 × 5) ≈ 9,9 m/s.</p>',
@@ -120,6 +150,111 @@ export const esContentBatch3: InfoContent = {
       {
         q: '¿Por qué el resultado sale negativo?',
         a: 'Significa que con esos datos esa velocidad no es posible (la diferencia de presión o de altura es demasiado grande). Revisa los valores y la cota.',
+      },
+    ],
+  },
+  'carnot-efficiency': {
+    description: '<p>Calculadora del rendimiento máximo teórico del ciclo de Carnot a partir de las temperaturas de los dos focos, aplicando η = 1 − T_C/T_H en kelvin.</p><p>Sirve de referencia al evaluar motores o plantas de potencia: indica hasta dónde podría acercarse el rendimiento real.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>η = 1 − (T_C ÷ T_H)</strong> (temperaturas absolutas en K)</p><p>Ejemplo: 600 K y 300 K dan η = 1 − 300 ÷ 600 = 0,5 (50 %).<br>Bajando el foco frío a 273 K el rendimiento sube al 54,5 %.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Usa kelvin:</strong> con grados Celsius el resultado no es válido (T[K] = t[℃] + 273,15).</li><li><strong>Subir el foco caliente rinde más:</strong> cambia más la relación que bajar el frío.</li><li><strong>Nunca se alcanza:</strong> por rozamiento y pérdidas, el rendimiento real siempre es menor.</li></ul>',
+    faq: [
+      {
+        q: '¿Puede llegar al 100 %?',
+        a: 'Solo si el foco frío estuviera en el cero absoluto, algo imposible. Por eso el rendimiento de Carnot siempre es menor que 100 %.',
+      },
+      {
+        q: '¿Sirve para una bomba de calor?',
+        a: 'El principio es el mismo, pero una bomba de calor se evalúa con el COP: COP = T_H ÷ (T_H − T_C).',
+      },
+    ],
+  },
+  centrifuge: {
+    description: '<p>Calculadora de la fuerza centrífuga relativa (RCF, en ×g) a partir del radio del rotor y las revoluciones por minuto. Permite convertir una condición publicada en g a las rpm de tu equipo.</p><p>Es la forma de reproducir protocolos de separación de células o proteínas entre centrífugas distintas.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>RCF = 1,118 × 10⁻⁵ × r × N²</strong> (r en cm, N en rpm)</p><p>Ejemplo: un rotor de 10 cm a 5.000 rpm genera RCF ≈ 2.795 ×g.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Mide desde el eje:</strong> usa la posición del tubo, normalmente el radio máximo.</li><li><strong>Registra en g:</strong> si el protocolo va en g, se reproduce igual con otro equipo.</li><li><strong>Al cuadrado:</strong> duplicar las rpm multiplica por cuatro la fuerza.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué diferencia hay entre RCF y rpm?',
+        a: 'Las rpm son las vueltas por minuto; la RCF expresa la fuerza real como múltiplo de la gravedad. Con las mismas rpm, un rotor mayor da más RCF.',
+      },
+      {
+        q: '¿Para qué sirve la velocidad angular?',
+        a: 'Se usa en cálculos físicos: ω = 2πN ÷ 60 rad/s, y RCF = ω² × r ÷ g.',
+      },
+    ],
+  },
+  'cooling-tower': {
+    description: '<p>Calculadora que obtiene el salto térmico, la aproximación y la eficacia de una torre de refrigeración con las temperaturas de entrada y salida del agua y el bulbo húmedo del aire.</p><p>Permite valorar cuánto se acerca la torre a su límite teórico y diagnosticar falta de refrigeración en verano.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>Salto = T_hw − T_cw</strong><br><strong>Aproximación = T_cw − T_wb</strong><br><strong>Eficacia = salto ÷ (salto + aproximación) × 100 %</strong></p><p>Ejemplo: de 37 ℃ a 32 ℃ con bulbo húmedo de 27 ℃ da salto 5 ℃, aproximación 5 ℃ y eficacia del 50 %.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Aproximación de 3 a 5 ℃:</strong> bajarla más exige una torre mayor.</li><li><strong>El verano reduce la capacidad:</strong> con bulbo húmedo alto sube la temperatura mínima alcanzable.</li><li><strong>Caudal y aire:</strong> si falta salto térmico, revisa el equilibrio entre agua circulante y ventilación.</li></ul>',
+    faq: [
+      {
+        q: '¿Se puede enfriar por debajo del bulbo húmedo?',
+        a: 'No. Por el propio principio de evaporación, la aproximación tiende a cero pero nunca lo alcanza.',
+      },
+      {
+        q: '¿Qué revisar si la eficacia es baja?',
+        a: 'Filtros sucios, reparto desigual del agua, ventiladores con poca capacidad o exceso de caudal.',
+      },
+    ],
+  },
+  'cyclone-efficiency': {
+    description: '<p>Calculadora del tamaño de corte d50 de un ciclón (el diámetro del que se captura el 50%) con el modelo de Lapple, que también informa de las vueltas efectivas del gas.</p><p>Sirve para evaluar la capacidad de un separador o para dimensionar un ciclón según el tamaño de partícula del polvo.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>Ne ≈ 1 ÷ [1 − (W ÷ D)]</strong> (vueltas efectivas según la relación ancho/diámetro)</p><p><strong>d50 = √[ 9 × μ × W ÷ (2 × π × Ne × Vi × (ρp − ρg)) ]</strong></p><p>Ejemplo: D = 0,3 m, W = 0,06 m, Vi = 15 m/s, μ = 1,8×10⁻⁵ Pa·s y ρp = 2.000 kg/m³ dan un d50 de unos 2-3 μm.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Más velocidad, mejor corte:</strong> pero la pérdida de carga crece con el cuadrado de la velocidad.</li><li><strong>Ciclones pequeños en paralelo:</strong> con el mismo caudal mejoran la separación.</li><li><strong>d50 es el punto del 50%:</strong> parte de las partículas menores también se captura.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué es exactamente el d50?',
+        a: 'El diámetro para el que la mitad de las partículas se separa y la otra mitad pasa. Es el valor que resume el rendimiento del ciclón.',
+      },
+      {
+        q: '¿Por qué no coincide con la medición?',
+        a: 'El modelo de Lapple es idealizado: no considera aglomeración, reentrada de polvo ni distribución irregular en la entrada.',
+      },
+    ],
+  },
+  'din-10220-pipe': {
+    description: '<p>Calculadora que obtiene la presión de rotura y la presión admisible de un tubo de acero a partir de las dimensiones de DIN EN 10220 y la calidad del material (por ejemplo St 37.0/S235), con el coeficiente de seguridad que elijas.</p><p>Útil al trabajar con normativa europea de tubería o al comprobar la presión de una línea existente.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>P_b = (2 × S × t) ÷ D</strong> (S: resistencia a la tracción del material)<br><strong>P_allow = P_b ÷ FS</strong></p><p>Ejemplo: diámetro exterior 88,9 mm, espesor 5 mm y S235 (360 MPa) dan P_b ≈ 40,5 MPa; con FS = 2 la admisible es unos 20 MPa.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Sigue el código:</strong> cada servicio exige un coeficiente distinto; en tubería general se usan de 1,5 a 3.</li><li><strong>Tolerancias:</strong> el espesor real puede ser menor que el nominal; calcular con el mínimo queda del lado seguro.</li><li><strong>Temperatura:</strong> a alta temperatura baja la resistencia de diseño.</li></ul>',
+    faq: [
+      {
+        q: '¿St 37.0 y S235 son lo mismo?',
+        a: 'En la práctica sí: la antigua designación St 37.0 corresponde a S235, con un límite elástico de unos 235 MPa.',
+      },
+      {
+        q: '¿Vale para tubo soldado?',
+        a: 'Sí, pero conviene incluir la eficiencia de la soldadura en el coeficiente de seguridad o aplicar un factor de junta.',
+      },
+    ],
+  },
+  'duct-friction': {
+    description: '<p>Calculadora que obtiene la velocidad del aire, el diámetro hidráulico y la pérdida por metro en un conducto a partir del caudal, las dimensiones y la rugosidad. Los conductos rectangulares se convierten a diámetro equivalente.</p><p>Sirve para dimensionar conductos de climatización y estimar la presión estática necesaria del ventilador.</p>',
+    formula: '<h3>Fórmula</h3><p>Diámetro equivalente: <strong>Dh = 4 × (W × H) ÷ (2 × (W + H))</strong></p><p>Pérdida: <strong>ΔP/L = f × (1 ÷ Dh) × (ρ × v² ÷ 2)</strong></p><p>Ejemplo: 1 m³/s en 0,5 m × 0,3 m da 6,7 m/s de velocidad y Dh ≈ 0,375 m.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Velocidades típicas:</strong> 5-8 m/s en conducto principal y 3-5 m/s en ramales.</li><li><strong>La pérdida va con v²:</strong> bajar la velocidad reduce ruido y pérdidas a la vez.</li><li><strong>Codos y derivaciones:</strong> sus pérdidas se suman aparte como pérdidas locales.</li></ul>',
+    faq: [
+      {
+        q: '¿Sirve para conducto circular?',
+        a: 'Puedes usar el mismo ancho y alto para aproximar, pero lo correcto es introducir el diámetro directamente en la fórmula de tubo circular.',
+      },
+      {
+        q: '¿Qué rugosidad uso?',
+        a: '0,15 mm para chapa galvanizada; menos en acero inoxidable o PVC.',
+      },
+    ],
+  },
+  'euler-buckling': {
+    description: '<p>Calculadora de la carga crítica de pandeo de una columna esbelta con la fórmula de Euler. El factor de longitud efectiva K permite reflejar apoyos articulados, empotrados o en voladizo.</p><p>Se usa para revisar secciones a compresión, espesores de perfiles y la seguridad de puntales provisionales.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>P_cr = (π² × E × I) ÷ (K × L)²</strong></p><p>Valores de K: articulado-articulado 1,0; empotrado-empotrado 0,5; empotrado-articulado 0,7; empotrado-libre 2,0.</p><p>Ejemplo: E = 200 GPa, I = 500 cm⁴, L = 3 m y K = 1,0 dan P_cr ≈ 1.097 kN.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Va con el cuadrado de la longitud:</strong> duplicarla reduce la carga crítica a la cuarta parte.</li><li><strong>Esbeltez:</strong> Euler vale para columnas esbeltas; las cortas y gruesas fallan por fluencia.</li><li><strong>Coeficiente de seguridad:</strong> la carga admisible es P_cr dividido entre 2 o más.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué es el pandeo?',
+        a: 'Es la flexión lateral que sufre un elemento comprimido antes de alcanzar la resistencia del material; típico en piezas esbeltas.',
+      },
+      {
+        q: '¿Cómo elijo K?',
+        a: 'Según las condiciones de apoyo reales. Elegir un valor optimista deja el cálculo del lado inseguro.',
       },
     ],
   },
@@ -138,6 +273,36 @@ export const esContentBatch3: InfoContent = {
       },
     ],
   },
+  'free-fall': {
+    description: '<p>Calculadora de la velocidad y la distancia de un objeto en caída libre, con g = 9,81 m/s² y sin resistencia del aire.</p><p>Sirve para estudiar física o para estimar tiempos y velocidades de caída en situaciones prácticas.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>v = v₀ + g t</strong><br><strong>y = v₀ t + ½ g t²</strong> (g = 9,81 m/s²)</p><p>Ejemplo: 3 s desde el reposo dan v ≈ 29,4 m/s y unos 44,1 m de caída.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Sin aire:</strong> en la realidad existe velocidad terminal, más notoria en objetos ligeros y de mucha superficie.</li><li><strong>Desde una altura:</strong> el tiempo es t = √(2h ÷ g).</li><li><strong>La gravedad varía:</strong> hay cerca de un 0,5 % de diferencia entre polos y ecuador.</li></ul>',
+    faq: [
+      {
+        q: '¿Cae más rápido un objeto pesado?',
+        a: 'En el vacío no. En el aire, uno pesado y pequeño cae antes porque la resistencia le afecta menos.',
+      },
+      {
+        q: '¿Y si lanzo hacia arriba?',
+        a: 'Introduce la velocidad inicial con signo positivo: el cálculo incluye la subida y la posterior caída.',
+      },
+    ],
+  },
+  'gear-ratio': {
+    description: '<p>Calculadora que obtiene la relación de transmisión, la velocidad y el par de salida a partir de los dientes de dos engranajes. Muestra con claridad que al reducir la velocidad aumenta el par.</p><p>Sirve para elegir motorreductores o para valorar la desmultiplicación en bicicletas y robots.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>Relación GR = N₂ ÷ N₁</strong><br><strong>RPM₂ = RPM₁ ÷ GR</strong><br><strong>τ₂ = τ₁ × GR</strong></p><p>Ejemplo: 20 y 60 dientes con 1.500 rpm y 10 N·m de entrada dan GR = 3, 500 rpm y 30 N·m de salida.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Reducir multiplica el par:</strong> un tercio de velocidad supone casi el triple de par (sin contar pérdidas).</li><li><strong>Varias etapas:</strong> se multiplican las relaciones de cada etapa.</li><li><strong>Rendimiento:</strong> el par real se reduce por el rendimiento de los engranajes (en rectos, en torno al 97%).</li></ul>',
+    faq: [
+      {
+        q: '¿Relación y reducción son lo mismo?',
+        a: 'Se usan casi como sinónimos: un valor mayor que 1 reduce la velocidad y menor que 1 la aumenta.',
+      },
+      {
+        q: '¿Y si los engranajes tienen los mismos dientes?',
+        a: 'La relación es 1: no cambian ni velocidad ni par, solo el sentido de giro.',
+      },
+    ],
+  },
   'heat-transfer': {
     description: '<p>Calculadora del calor que atraviesa una pared o un aislante. Con el área, el espesor, la conductividad y la diferencia de temperatura entre caras se obtienen la potencia térmica (W) y el flujo de calor (W/m²).</p><p>Sirve para decidir espesores de aislamiento o estimar las pérdidas y el riesgo de condensación de un equipo.</p>',
     formula: '<h3>Fórmula</h3><p><strong>Q = k × A × (T₁ − T₂) ÷ d</strong></p><p>El flujo por unidad de superficie es <strong>q = Q ÷ A = k × ΔT ÷ d</strong>.</p><p>Ejemplo: aislante de 0,04 W/(m·K) con 0,05 m de espesor, 10 m² y 20 K de diferencia dan Q = 0,04 × 10 × 20 ÷ 0,05 = 160 W.</p>',
@@ -150,6 +315,21 @@ export const esContentBatch3: InfoContent = {
       {
         q: '¿Cómo se calcula una pared de varias capas?',
         a: 'Suma las resistencias térmicas d ÷ k de cada capa y divide la diferencia de temperatura entre la suma total.',
+      },
+    ],
+  },
+  'hydraulic-jump': {
+    description: '<p>Calculadora del número de Froude, la profundidad conjugada y la pérdida de energía de un resalto hidráulico, el cambio brusco de régimen en un canal abierto.</p><p>Se emplea en el diseño de cuencos amortiguadores y en el análisis hidráulico de vertederos y escalones.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>Fr₁ = v₁ ÷ √(g × y₁)</strong><br><strong>y₂ = (y₁ ÷ 2) × (√(1 + 8 × Fr₁²) − 1)</strong><br><strong>ΔE = (y₂ − y₁)³ ÷ (4 × y₁ × y₂)</strong></p><p>Ejemplo: 0,3 m de calado y 6 m/s dan Fr₁ ≈ 3,5 e y₂ ≈ 1,3 m, con una pérdida de energía notable.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Exige Fr > 1:</strong> el resalto aparece en régimen supercrítico; en subcrítico no ocurre.</li><li><strong>Amortigua energía:</strong> al reducir la velocidad protege el cauce aguas abajo.</li><li><strong>Altura del canal:</strong> la profundidad conjugada define el resguardo necesario aguas abajo.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué es la profundidad conjugada?',
+        a: 'La profundidad aguas abajo que tiene la misma energía específica que la inicial; se usa para dimensionar el canal tras el resalto.',
+      },
+      {
+        q: '¿A dónde va la energía perdida?',
+        a: 'Se disipa como calor por la turbulencia y los remolinos: es la base del efecto amortiguador del resalto.',
       },
     ],
   },
@@ -168,6 +348,36 @@ export const esContentBatch3: InfoContent = {
       },
     ],
   },
+  'iso-1127-pipe': {
+    description: '<p>Calculadora que obtiene el peso por metro y la sección interior de paso de un tubo de acero inoxidable a partir de sus dimensiones ISO 1127.</p><p>Sirve para estimar pesos en el pedido de material y para comprobar el caudal que admite una línea existente.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>W = π × (D − t) × t × ρ ÷ 1000</strong> (D y t en mm, ρ = 7,93 g/cm³)<br><strong>A = π × (D − 2t)² ÷ 4</strong></p><p>Ejemplo: 50,8 mm de diámetro y 1,6 mm de espesor dan unos 1,95 kg/m y una sección de paso de 1.770 mm².</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Más espesor, más peso:</strong> al subir la presión admisible también suben peso y coste.</li><li><strong>Usa el diámetro interior:</strong> para caudal, resta dos veces el espesor.</li><li><strong>Densidad según aleación:</strong> los austeníticos rondan 7,93 g/cm³; los dúplex, algo más.</li></ul>',
+    faq: [
+      {
+        q: '¿Es lo mismo que un tubo JIS?',
+        a: 'Las series son parecidas, pero las tolerancias y tablas cambian: revisa la norma del proyecto.',
+      },
+      {
+        q: '¿En qué unidad sale el peso?',
+        a: 'En kg/m, es decir, por metro de tubo. Multiplicando por la longitud total tienes el peso completo.',
+      },
+    ],
+  },
+  'iso-2533-atmosphere': {
+    description: '<p>Calculadora de las propiedades del aire a una altitud determinada con el modelo de atmósfera estándar ISO 2533 (troposfera, de −2 a 11 km): temperatura, presión, densidad y velocidad del sonido.</p><p>Se usa en el análisis de prestaciones de aeronaves y drones, o para estimar el aire disponible en obras a gran altitud.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>T = 288,15 − 0,0065 × h</strong> (h en m, T en K)<br><strong>P = 101325 × (T ÷ 288,15)<sup>5,2561</sup></strong><br><strong>ρ = P ÷ (287,05 × T)</strong> y <strong>a = √(1,4 × 287,05 × T)</strong></p><p>Ejemplo: a 1.000 m, T ≈ 281,7 K (8,5 ℃), P ≈ 89,9 kPa y densidad de unos 1,11 kg/m³.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>A más altura, aire más fino:</strong> a 1.000 m la densidad baja un 9 % y el rendimiento de motores y ventiladores también.</li><li><strong>Rango válido:</strong> la fórmula cubre la troposfera (hasta unos 11 km); la estratosfera usa otras expresiones.</li><li><strong>Temperatura estándar:</strong> no refleja el día real, solo el modelo medio.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué es la atmósfera estándar?',
+        a: 'Un modelo medio de referencia para aviación e ingeniería, con 15 ℃ y 101,325 kPa al nivel del mar y una ley de variación con la altura.',
+      },
+      {
+        q: '¿Para qué sirve la velocidad del sonido?',
+        a: 'Se deduce de la temperatura y sirve de referencia para el número de Mach en aerodinámica.',
+      },
+    ],
+  },
   lmtd: {
     description: '<p>Calculadora que obtiene la diferencia de temperatura media logarítmica (LMTD) a partir de las temperaturas de entrada y salida de ambos lados del intercambiador. Permite alternar entre flujo en contracorriente y en paralelo para comparar su eficacia.</p><p>Es el valor central al estimar la superficie de intercambio, tanto en el diseño como al comprobar la capacidad de un equipo existente.</p>',
     formula: '<h3>Fórmula</h3><p><strong>ΔT₁ = T<sub>h,in</sub> − T<sub>c,out</sub></strong> y <strong>ΔT₂ = T<sub>h,out</sub> − T<sub>c,in</sub></strong> (en contracorriente)</p><p><strong>LMTD = (ΔT₁ − ΔT₂) ÷ ln(ΔT₁ ÷ ΔT₂)</strong></p><p>Ejemplo: caliente de 90 a 60 ℃ y frío de 20 a 50 ℃ en contracorriente dan ΔT₁ = 40 y ΔT₂ = 40, con LMTD = 40 ℃.<br>Si ambos extremos coinciden, no hace falta dividir por el logaritmo: se usa ese valor.</p>',
@@ -180,6 +390,21 @@ export const esContentBatch3: InfoContent = {
       {
         q: '¿Qué hago si ΔT₁ y ΔT₂ son iguales?',
         a: 'En ese caso el LMTD es directamente ese valor común; el cociente del logaritmo sería 1 y no hace falta calcularlo.',
+      },
+    ],
+  },
+  'mannings-equation': {
+    description: '<p>Calculadora que obtiene el radio hidráulico, la velocidad y el caudal de un canal abierto a partir de la rugosidad, la sección, el perímetro mojado y la pendiente.</p><p>Sirve para comprobar la capacidad de canales de riego o drenaje y el caudal de un canal existente.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>R = A ÷ P</strong> (radio hidráulico)<br><strong>V = (1 ÷ n) × R<sup>2/3</sup> × S<sup>1/2</sup></strong> (SI)<br><strong>Q = V × A</strong></p><p>Ejemplo: A = 2 m², P = 5 m, n = 0,013 y S = 0,001 dan R = 0,4 m, V ≈ 1,04 m/s y Q ≈ 2,1 m³/s.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Elige bien n:</strong> hormigón 0,013-0,015; canal de tierra en torno a 0,025.</li><li><strong>Radio hidráulico:</strong> un canal más profundo con la misma pendiente aumenta el caudal.</li><li><strong>Unidades:</strong> en el sistema imperial el coeficiente es 1,486.</li></ul>',
+    faq: [
+      {
+        q: '¿Para qué tipo de canal sirve?',
+        a: 'Para flujo uniforme en canal abierto. En tramos con cambios bruscos o resalto hace falta otro análisis.',
+      },
+      {
+        q: '¿Dónde consulto n?',
+        a: 'Hay tablas de valores típicos en manuales; conviene ajustarlo al estado real del revestimiento.',
       },
     ],
   },
@@ -213,6 +438,21 @@ export const esContentBatch3: InfoContent = {
       },
     ],
   },
+  'orifice-flow': {
+    description: '<p>Calculadora del caudal que pasa por un diafragma a partir de la caída de presión, con la relación de diámetros β y el coeficiente de descarga Cd.</p><p>Sirve para especificar caudalímetros de presión diferencial o para comprobar la lectura de uno existente.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>β = d ÷ D</strong><br><strong>A = π × d² ÷ 4</strong><br><strong>Q = Cd × A × √(2 × ΔP ÷ ρ)</strong></p><p>Ejemplo: D = 100 mm, d = 50 mm, ΔP = 20 kPa, ρ = 1000 kg/m³ y Cd = 0,61 dan Q ≈ 0,0068 m³/s (unos 24,5 m³/h).</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>β entre 0,2 y 0,75:</strong> fuera de ese rango la precisión baja.</li><li><strong>Cd depende del diseño:</strong> en un diafragma estándar ronda 0,6.</li><li><strong>Tramo recto:</strong> sin suficiente tubería recta aguas arriba la asimetría del flujo introduce error.</li></ul>',
+    faq: [
+      {
+        q: '¿Dónde se mide la presión diferencial?',
+        a: 'Entre la presión estática aguas arriba y la zona de vena contracta, según la posición de tomas que indique la norma.',
+      },
+      {
+        q: '¿Sirve para gases?',
+        a: 'Sí, aplicando un factor de expansión y tomando la densidad en las condiciones de entrada.',
+      },
+    ],
+  },
   'pipe-friction': {
     description: '<p>Calculadora de la pérdida por fricción en una tubería. Con la longitud, el diámetro interior, la velocidad, el factor de fricción y la densidad se obtienen a la vez la pérdida de carga (m) y la caída de presión (kPa).</p><p>Es uno de los datos clave para dimensionar la altura de una bomba y también sirve para revisar el diámetro o valorar ahorros energéticos.</p>',
     formula: '<h3>Fórmula</h3><p><strong>h_f = f × (L ÷ D) × (v² ÷ 2g)</strong><br><strong>ΔP = f × (L ÷ D) × (ρ × v² ÷ 2)</strong></p><p>Ejemplo: L = 50 m, D = 0,05 m, v = 2 m/s, f = 0,02 y ρ = 1000 kg/m³ dan h_f ≈ 4,1 m y ΔP ≈ 40 kPa.</p>',
@@ -243,6 +483,66 @@ export const esContentBatch3: InfoContent = {
       },
     ],
   },
+  psychrometric: {
+    description: '<p>Calculadora que obtiene el punto de rocío, la humedad absoluta y la entalpía específica a partir de la temperatura seca y la humedad relativa.</p><p>Es útil para el diseño de climatización, la evaluación del confort, el dimensionado de deshumidificación y la previsión de condensación en ventanas.</p>',
+    formula: '<h3>Fórmula</h3><p>Presión de saturación (Magnus-Tetens): <strong>P_ws = 0,61078 × exp(17,27 × T ÷ (T + 237,3))</strong> [kPa]</p><p>Humedad absoluta: <strong>W = 0,622 × P_w ÷ (P − P_w)</strong>; el punto de rocío se despeja de P_w.</p><p>Ejemplo: 25 ℃ y 50 % dan rocío ≈ 13,9 ℃ y humedad absoluta ≈ 9,9 g/kg.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Condensación:</strong> si una superficie está por debajo del punto de rocío aparecen gotas, típico en ventanas y tuberías frías.</li><li><strong>Calefacción:</strong> al subir la temperatura con el mismo vapor, la humedad relativa baja.</li><li><strong>Altitud:</strong> en altura la presión real difiere de la estándar, así que toma el resultado como referencia.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué diferencia hay entre humedad relativa y absoluta?',
+        a: 'La relativa es el porcentaje respecto al máximo posible a esa temperatura; la absoluta son los gramos de vapor por kilo de aire seco.',
+      },
+      {
+        q: '¿Cuál es una zona de confort?',
+        a: 'Habitualmente entre 20 y 26 ℃ con una humedad relativa del 40 al 60 %.',
+      },
+    ],
+  },
+  'pump-affinity': {
+    description: '<p>Calculadora que aplica las leyes de similitud para estimar caudal, altura y potencia de una bomba centrífuga al cambiar la velocidad de giro. Muestra en cifras el ahorro de un variador de frecuencia.</p><p>Sirve para ajustar la capacidad de una bomba y para justificar la reducción de consumo eléctrico.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>Q₂ = Q₁ × (N₂ ÷ N₁)</strong><br><strong>H₂ = H₁ × (N₂ ÷ N₁)²</strong><br><strong>P₂ = P₁ × (N₂ ÷ N₁)³</strong></p><p>Ejemplo: bajar al 80 % de velocidad deja el caudal al 80 %, la altura al 64 % y la potencia al 51 %.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>La potencia va al cubo:</strong> pequeñas reducciones de velocidad ahorran mucha energía.</li><li><strong>Mejor variador que válvula:</strong> estrangular con válvula apenas reduce la potencia.</li><li><strong>Límites:</strong> las leyes suponen semejanza geométrica; a velocidades muy bajas el rendimiento cae.</li></ul>',
+    faq: [
+      {
+        q: '¿Vale igual al recortar el rodete?',
+        a: 'Sí, usando la relación de diámetros (Q∝D, H∝D², P∝D³).',
+      },
+      {
+        q: '¿Qué pasa si bajo demasiado la velocidad?',
+        a: 'Puede faltar altura y no alcanzar el caudal requerido; revisa la altura geométrica y las pérdidas.',
+      },
+    ],
+  },
+  'radiation-heat': {
+    description: '<p>Calculadora del calor neto intercambiado por radiación entre un objeto y su entorno, aplicando Stefan-Boltzmann con la emisividad y la superficie indicadas.</p><p>Sirve para estimar pérdidas de hornos y tuberías calientes, valorar aislamientos o dimensionar calefactores infrarrojos.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>Q = ε × σ × A × (T₁⁴ − T₂⁴)</strong> (σ = 5,67×10⁻⁸ W/m²K⁴)</p><p>Ejemplo: ε = 0,9, A = 1 m², T₁ = 373 K (100 ℃) y T₂ = 293 K (20 ℃) dan Q ≈ 620 W.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>La temperatura a la cuarta:</strong> el peso de la radiación crece muy rápido con la temperatura.</li><li><strong>La emisividad depende de la superficie:</strong> pintura negra ronda 0,9 y el metal pulido baja hasta 0,05.</li><li><strong>Trabaja en kelvin:</strong> con grados Celsius el resultado se desvía mucho.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué emisividad elijo?',
+        a: 'Depende del material y su acabado: superficies pintadas unos 0,9; aluminio o acero inoxidable pulidos, por debajo de 0,1.',
+      },
+      {
+        q: '¿Incluye la convección?',
+        a: 'No, solo radiación. La pérdida real suma la convección, que se calcula aparte con su coeficiente.',
+      },
+    ],
+  },
+  'rc-circuit': {
+    description: '<p>Calculadora que obtiene la constante de tiempo y la carga máxima de un circuito RC a partir de la resistencia, la capacidad y la tensión de la fuente.</p><p>Resulta práctica para circuitos temporizadores, filtros y antirrebote de interruptores.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>τ = R × C</strong> (R en Ω, C en F, τ en segundos)<br><strong>Q = C × V</strong> (Q en culombios)</p><p>Ejemplo: R = 10 kΩ y C = 100 μF dan τ = 1 s; a los 5τ (unos 5 s) la carga está prácticamente completa.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Cinco constantes:</strong> la carga alcanza más del 99 % a los 5τ.</li><li><strong>Filtros:</strong> la frecuencia de corte es f = 1 ÷ (2πRC).</li><li><strong>Unidades:</strong> 1 μF son 10⁻⁶ F; olvidar la conversión desvía mucho el resultado.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué representa la constante de tiempo?',
+        a: 'El tiempo que tarda el condensador en alcanzar el 63 % de su tensión final durante la carga.',
+      },
+      {
+        q: '¿La descarga usa el mismo valor?',
+        a: 'Sí. En la descarga, τ es el tiempo en bajar hasta el 37 % de la tensión inicial.',
+      },
+    ],
+  },
   'reynolds-number': {
     description: '<p>Calculadora que indica si el fluido que circula por una tubería o un conducto está en régimen laminar (ordenado) o turbulento (caótico). Con la densidad, la velocidad, el diámetro interior y la viscosidad se obtiene el número de Reynolds.</p><p>Como las fórmulas de pérdida de carga y de transmisión de calor cambian según el régimen, es el primer dato que conviene comprobar al diseñar tuberías o intercambiadores.</p>',
     formula: '<h3>Fórmula</h3><p><strong>Re = (ρ × v × D) ÷ μ</strong> (ρ en kg/m³, v en m/s, D en m, μ en Pa·s)</p><p>Criterios: menos de 2300 laminar, 2300-4000 transitorio, más de 4000 turbulento.<br>Ejemplo: ρ = 1000 kg/m³, v = 1 m/s, D = 0,05 m y μ = 0,001 Pa·s dan Re = 50.000, es decir, flujo turbulento.</p>',
@@ -258,6 +558,96 @@ export const esContentBatch3: InfoContent = {
       },
     ],
   },
+  'sensible-heat': {
+    description: '<p>Calculadora de la potencia térmica necesaria para calentar o enfriar un fluido, a partir del caudal másico, el calor específico y la diferencia de temperatura.</p><p>Sirve para dimensionar intercambiadores, resistencias calefactoras o cargas de climatización.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>Q = m × C_p × (T₂ − T₁)</strong></p><p>Ejemplo: 1 kg/s de agua de 20 a 60 ℃ con C_p = 4,18 kJ/(kg·K) exige Q = 1 × 4,18 × 40 = 167 kW.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Cambios de fase:</strong> si hay ebullición o congelación, suma el calor latente.</li><li><strong>C_p variable:</strong> con grandes saltos térmicos conviene usar el calor específico medio.</li><li><strong>Caudal:</strong> kg/s y kg/h no son intercambiables; revisa la unidad.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué diferencia hay entre calor sensible y latente?',
+        a: 'El sensible cambia la temperatura; el latente se emplea en el cambio de fase y no altera la temperatura.',
+      },
+      {
+        q: '¿Vale para gases?',
+        a: 'Sí, usando el calor específico a presión constante y suponiendo que la presión no varía mucho.',
+      },
+    ],
+  },
+  'sound-pressure': {
+    description: '<p>Calculadora que estima cuánto baja el nivel de presión sonora al alejarse de la fuente, aplicando la ley del inverso del cuadrado en campo libre.</p><p>Ayuda a prever el ruido de una máquina en el puesto de trabajo o a valorar el efecto de una pantalla acústica.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>L₂ = L₁ − 20 × log₁₀(r₂ ÷ r₁)</strong></p><p>Ejemplo: una fuente de 85 dB a 1 m da 85 − 20 × log₁₀4 ≈ 73 dB a 4 m. Cada duplicación de distancia resta unos 6 dB.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>En interior baja menos:</strong> las reflexiones hacen que el valor medido sea mayor que el calculado.</li><li><strong>Regla de 6 dB:</strong> duplicar la distancia resta 6 dB; útil en campo.</li><li><strong>Varias fuentes:</strong> se suman energías, así que dos máquinas iguales suben unos 3 dB.</li></ul>',
+    faq: [
+      {
+        q: '¿Cómo se perciben 6 dB menos?',
+        a: 'Como la mitad de sonoridad, aproximadamente. Con 10 dB menos la sensación se reduce aún más claramente.',
+      },
+      {
+        q: '¿Sirve para fuentes directivas?',
+        a: 'En el eje y en campo libre es una buena aproximación; con fuerte directividad hace falta corregir por dirección.',
+      },
+    ],
+  },
+  'specific-speed': {
+    description: '<p>Calculadora que obtiene la velocidad específica de una bomba a partir de la velocidad, el caudal y la altura, e indica el tipo de rodete más adecuado.</p><p>Ayuda en la primera fase de selección de una bomba para acertar con la familia de rodetes.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>N_s = N × √Q ÷ H<sup>0,75</sup></strong></p><p>Orientación: valores bajos corresponden a rodetes radiales (poco caudal, mucha altura), los medios a rodetes mixtos y los altos a rodetes axiales (mucho caudal, poca altura).</p><p>Ejemplo: N = 1.750 rpm, Q = 0,05 m³/s y H = 30 m dan N_s ≈ 56, cercano a radial.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Caudal y altura:</strong> a más caudal y menos altura, más axial resulta el rodete.</li><li><strong>Rendimiento:</strong> si el tipo no encaja con la velocidad específica, el rendimiento baja.</li><li><strong>Bombas multietapa:</strong> calcula con la altura por etapa.</li></ul>',
+    faq: [
+      {
+        q: '¿La velocidad específica tiene unidades?',
+        a: 'Dependiendo de la definición se adimensionaliza; en la práctica también se usan valores con unidades. Compara siempre con la misma definición.',
+      },
+      {
+        q: '¿Qué implica una velocidad específica alta?',
+        a: 'Un diseño más axial: mucho caudal, poca altura y, a menudo, menor margen frente a cavitación.',
+      },
+    ],
+  },
+  'spring-rate': {
+    description: '<p>Calculadora de la constante elástica de un muelle helicoidal a compresión a partir de sus dimensiones y del material, con el diámetro medio calculado automáticamente.</p><p>Sirve para elegir muelles en un diseño mecánico o para comprobar uno existente.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>k = (G × d⁴) ÷ (8 × D³ × n_a)</strong> (D = D_o − d)</p><p>Ejemplo: d = 2 mm, D_o = 20 mm, n_a = 10 y G = 78.500 MPa (acero para muelles) dan k ≈ 0,68 N/mm.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>El alambre a la cuarta:</strong> un poco más de diámetro endurece mucho el muelle.</li><li><strong>Más espiras, menos rigidez:</strong> la constante baja de forma proporcional.</li><li><strong>Altura sólida:</strong> con gran deformación las espiras se tocan y el muelle se vuelve más rígido.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué son las espiras activas?',
+        a: 'Las que realmente flexan, sin contar las de los extremos cerrados. No coinciden con el número total.',
+      },
+      {
+        q: '¿Qué G uso?',
+        a: 'Unos 78.500 MPa para acero de muelles y 68.600 MPa para inoxidable (SUS304).',
+      },
+    ],
+  },
+  'stress-strain': {
+    description: '<p>Calculadora que obtiene la tensión, la deformación unitaria y el módulo de Young de una pieza sometida a tracción o compresión.</p><p>Sirve para comprobar resultados de ensayo o estimar la deformación de un elemento estructural.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>σ = F ÷ A</strong> (tensión en Pa)<br><strong>ε = ΔL ÷ L₀</strong> (deformación, adimensional)<br><strong>E = σ ÷ ε</strong> (módulo de Young en Pa)</p><p>Ejemplo: 10 kN sobre 100 mm² con un alargamiento de 0,5 mm en 1 m dan σ = 100 MPa, ε = 0,0005 y E = 200 GPa, típico del acero.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Régimen elástico:</strong> por encima del límite elástico la proporción se pierde y la fórmula no vale.</li><li><strong>Unidades:</strong> con N y mm² la tensión sale directamente en MPa.</li><li><strong>Margen de seguridad:</strong> en diseño se trabaja muy por debajo de la tensión admisible.</li></ul>',
+    faq: [
+      {
+        q: '¿La deformación tiene unidades?',
+        a: 'No, es adimensional. En la práctica se expresa en microdeformaciones (10⁻⁶).',
+      },
+      {
+        q: '¿Por qué no coincide con el valor del material?',
+        a: 'Por errores de medida, deformación plástica o efecto de la forma de la probeta; usa el tramo lineal elástico.',
+      },
+    ],
+  },
+  'thermal-expansion': {
+    description: '<p>Calculadora de la dilatación lineal de un material por efecto de la temperatura. Al elegir el material se carga su coeficiente y se obtienen la variación y la longitud final.</p><p>Sirve para prever el alargamiento de tuberías, las juntas de puentes o la deformación de equipos de precisión.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>ΔL = α × L₀ × (T₂ − T₁)</strong><br><strong>L₁ = L₀ + ΔL</strong></p><p>Ejemplo: 10 m de acero (α ≈ 12×10⁻⁶ /K) de 20 a 60 ℃ se alargan 12×10⁻⁶ × 10 × 40 = 4,8 mm.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Varía mucho por material:</strong> el aluminio dilata casi el doble que el acero.</li><li><strong>Prever holguras:</strong> en tuberías se usan liras o juntas de dilatación.</li><li><strong>Usa la diferencia:</strong> trabaja con ΔT, no con temperaturas absolutas.</li></ul>',
+    faq: [
+      {
+        q: '¿En qué unidades se da α?',
+        a: 'En 1/K (o 1/℃), normalmente expresado en 10⁻⁶ /K.',
+      },
+      {
+        q: '¿Y la dilatación superficial o volumétrica?',
+        a: 'Se aproximan con 2α y 3α respectivamente; esta calculadora trabaja solo la longitud.',
+      },
+    ],
+  },
   'torque-calculator': {
     description: '<p>El par (o torque) mide la capacidad de una fuerza para hacer girar un objeto alrededor de un eje. A diferencia de un empuje lineal, aquí importa no solo la fuerza, sino también <strong>la distancia entre el eje y el punto donde se aplica</strong>.</p><p>Por eso una puerta se abre con facilidad empujando el picaporte, lejos de las bisagras, y cuesta mucho más empujando cerca de ellas. Se usa en motores, apriete de tornillos, pedales de bicicleta y cualquier sistema que gire.</p>',
     formula: '<h3>Fórmula</h3><p><strong>τ = F × r</strong> (τ: par en N·m, F: fuerza en N, r: distancia al eje en m)</p><p>Ejemplo: una llave de 0,3 m de brazo con 100 N de fuerza produce 100 × 0,3 = 30 N·m.<br>Con la misma fuerza a 0,6 m se obtienen 60 N·m: el doble de par sin esfuerzo extra.</p>',
@@ -270,6 +660,51 @@ export const esContentBatch3: InfoContent = {
       {
         q: '¿Desde dónde se mide la distancia?',
         a: 'Desde el eje de giro (la bisagra o el centro del tornillo) hasta el punto donde actúa la fuerza, medida en perpendicular.',
+      },
+    ],
+  },
+  'torque-power': {
+    description: '<p>Calculadora que obtiene la potencia mecánica transmitida por un eje a partir del par y la velocidad de giro.</p><p>Es útil para verificar la potencia de motores y reductores o para evaluar la capacidad de una máquina.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>P = τ × 2π × N ÷ 60</strong> (P en W, τ en N·m, N en rpm)</p><p>Fórmula rápida: <strong>P [kW] ≈ τ [N·m] × N [rpm] ÷ 9550</strong>.</p><p>Ejemplo: 50 N·m a 1.450 rpm equivalen a unos 7,6 kW.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Recuerda el 9550:</strong> es la conversión habitual entre kW, N·m y rpm.</li><li><strong>Rendimiento:</strong> con reductor hace falta algo más de potencia por las pérdidas.</li><li><strong>Arranque:</strong> al acelerar se necesita más par que en régimen nominal.</li></ul>',
+    faq: [
+      {
+        q: '¿Qué diferencia hay entre par y potencia?',
+        a: 'El par mide la fuerza de giro; la potencia, el trabajo por unidad de tiempo. A más revoluciones, la misma potencia exige menos par.',
+      },
+      {
+        q: '¿Si no gira, la potencia es cero?',
+        a: 'Sí, según la fórmula. Cuando hace falta par de retención se evalúa por par, no por potencia.',
+      },
+    ],
+  },
+  'tube-pressure-drop': {
+    description: '<p>Calculadora de la pérdida de presión y de carga dentro de los tubos de un intercambiador, a partir de la longitud, el diámetro, la velocidad, la densidad y el factor de fricción.</p><p>Ayuda a estimar la altura necesaria de la bomba y a revisar el diámetro o el número de pasos.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>ΔP = f × (L ÷ D) × (ρ × v² ÷ 2)</strong><br><strong>h_f = f × (L ÷ D) × (v² ÷ 2g)</strong></p><p>Ejemplo: L = 3 m, D = 20 mm, v = 1,5 m/s, ρ = 1000 kg/m³ y f = 0,025 dan ΔP ≈ 4,2 kPa.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Más pasos, más pérdida:</strong> al subir la velocidad la pérdida crece con el cuadrado.</li><li><strong>Suciedad:</strong> la incrustación reduce el diámetro y aumenta la pérdida.</li><li><strong>Accesorios:</strong> entradas, codos y retornos suman pérdidas locales.</li></ul>',
+    faq: [
+      {
+        q: '¿De dónde saco el factor de fricción?',
+        a: 'Del diagrama de Moody o de Colebrook con el Reynolds y la rugosidad; en turbulento suele estar entre 0,02 y 0,03.',
+      },
+      {
+        q: '¿Pérdida de carga y de presión son lo mismo?',
+        a: 'Describen el mismo fenómeno: una en metros de columna y otra en pascales. Se convierten multiplicando por ρg.',
+      },
+    ],
+  },
+  'u-value': {
+    description: '<p>Calculadora de la resistencia térmica total y la transmitancia (valor U) de muros, cubiertas o ventanas de varias capas, incluyendo los coeficientes de convección interior y exterior.</p><p>Permite comparar soluciones de aislamiento y comprobar requisitos de eficiencia energética.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>R_t = 1/h_i + d₁/k₁ + d₂/k₂ + … + 1/h_o</strong><br><strong>U = 1 ÷ R_t</strong> (W/m²K)</p><p>Ejemplo: interior 8 y exterior 23 W/m²K, aislante de 0,04 W/mK y 0,1 m, hormigón de 1,6 W/mK y 0,15 m dan U ≈ 0,35 W/m²K.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>Menor U, mejor aislamiento:</strong> comparar valores U resume la calidad de la solución.</li><li><strong>El aislante manda:</strong> la mayor parte de la resistencia está en esa capa.</li><li><strong>No confundas R y U:</strong> la resistencia y su inversa; cuida las unidades.</li></ul>',
+    faq: [
+      {
+        q: '¿Sirve para ventanas?',
+        a: 'Sí, tratando vidrio, cámara de aire y marco como capas, y considerando los puentes térmicos del marco.',
+      },
+      {
+        q: '¿Puedo evaluar condensaciones?',
+        a: 'Con el valor U solo no; hace falta comparar la temperatura de cada capa con el punto de rocío.',
       },
     ],
   },
@@ -300,6 +735,21 @@ export const esContentBatch3: InfoContent = {
       {
         q: '¿Sobre qué tensión se calcula el porcentaje?',
         a: 'Sobre la tensión nominal del circuito. Si es de 200 V, una caída de 10 V equivale al 5 %.',
+      },
+    ],
+  },
+  'water-hammer': {
+    description: '<p>Calculadora de la sobrepresión (golpe de ariete) que aparece al detener bruscamente el flujo en una tubería, mediante la ecuación de Joukowsky.</p><p>Sirve para decidir la velocidad de cierre de válvulas y para comprobar el margen de presión de tuberías y soportes.</p>',
+    formula: '<h3>Fórmula</h3><p><strong>ΔP = ρ × a × (v₁ − v₂)</strong> (ρ en kg/m³, a en m/s)</p><p>Ejemplo: ρ = 1000 kg/m³, a = 1.200 m/s y una parada de 2 m/s dan ΔP = 2,4 MPa.</p>',
+    tips: '<h3>Consejos de uso</h3><ul><li><strong>El tiempo de cierre manda:</strong> cerrar en más de 2L/a reduce mucho la sobrepresión.</li><li><strong>La celeridad depende del tubo:</strong> 1.000-1.300 m/s en acero y varios cientos en plástico.</li><li><strong>Ventajas de aire:</strong> una bolsa de aire reduce la celeridad y amortigua el golpe.</li></ul>',
+    faq: [
+      {
+        q: '¿Por qué se produce?',
+        a: 'Porque la energía cinética del flujo se convierte en presión al frenarse de golpe, por cierre de válvula o parada de bomba.',
+      },
+      {
+        q: '¿Cuánto sube la presión?',
+        a: 'La sobrepresión se suma a la presión de servicio; si supera la de diseño puede romper la tubería o dañar apoyos.',
       },
     ],
   },

@@ -5,6 +5,8 @@ import CalculatorClient from "./CycloneEfficiencyClient";
 import { BlockMath } from "react-katex";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -24,9 +26,9 @@ function CycloneEfficiencyPage({
   const isKo = params.locale === "ko";
   const ko = isKo;
   const d = getDictionary(params.locale);
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(params.locale, 'cyclone-efficiency');
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'cyclone-efficiency') ?? {
     calculatorDescription: (
       <div className="space-y-4 leading-relaxed">
         <p>

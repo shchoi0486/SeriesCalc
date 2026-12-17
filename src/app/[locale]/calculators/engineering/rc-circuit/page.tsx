@@ -5,6 +5,8 @@ import CalculatorClient from "./RcCircuitClient";
 import { BlockMath } from "react-katex";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -24,10 +26,10 @@ function RcCircuitPage({
   const isKo = params.locale === "ko";
   const ko = isKo;
   const dict = getDictionary(params.locale);
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(params.locale, 'rc-circuit');
   const t = dict?.common?.rcCircuit;
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'rc-circuit') ?? {
     calculatorDescription: (
       <div className="space-y-4 leading-relaxed">
         <p>

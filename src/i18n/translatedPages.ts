@@ -114,6 +114,45 @@ export const TRANSLATED_CALCULATOR_PATHS: string[] = [
   '/calculators/engineering/asme-section-viii',
   '/calculators/engineering/barlows-formula',
 
+  // 3차 배치 — 공학(기계·열·분리)
+  '/calculators/engineering/beam-deflection',
+  '/calculators/engineering/bearing-life',
+  '/calculators/engineering/carnot-efficiency',
+  '/calculators/engineering/centrifuge',
+  '/calculators/engineering/cooling-tower',
+  '/calculators/engineering/cyclone-efficiency',
+  '/calculators/engineering/din-10220-pipe',
+
+  // 3차 배치 — 공학(유체·HVAC)
+  '/calculators/engineering/duct-friction',
+  '/calculators/engineering/euler-buckling',
+  '/calculators/engineering/gear-ratio',
+  '/calculators/engineering/hydraulic-jump',
+  '/calculators/engineering/iso-1127-pipe',
+  '/calculators/engineering/iso-2533-atmosphere',
+  '/calculators/engineering/mannings-equation',
+
+  // 3차 배치 — 공학(열전달·계측·전기)
+  '/calculators/engineering/orifice-flow',
+  '/calculators/engineering/psychrometric',
+  '/calculators/engineering/pump-affinity',
+  '/calculators/engineering/radiation-heat',
+  '/calculators/engineering/rc-circuit',
+  '/calculators/engineering/sensible-heat',
+  '/calculators/engineering/sound-pressure',
+
+  // 3차 배치 — 공학(고체·에너지·단열)
+  '/calculators/engineering/specific-speed',
+  '/calculators/engineering/spring-rate',
+  '/calculators/engineering/stress-strain',
+  '/calculators/engineering/thermal-expansion',
+  '/calculators/engineering/torque-power',
+  '/calculators/engineering/tube-pressure-drop',
+  '/calculators/engineering/u-value',
+
+  '/calculators/engineering/water-hammer',
+  '/calculators/engineering/free-fall',
+
   // 3차 배치 — 과학(물리 기본)
   '/calculators/science/force-calculator',
   '/calculators/science/torque-calculator',

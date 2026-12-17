@@ -1,5 +1,5 @@
 /**
- * es 사전 — 3차 배치(20개 계산기).
+ * es 사전 — 3차 배치(50개 계산기).
  *
  * 작업용 생성기(scratch/b3_gen.py + scratch/b3_specs)로 만든 파일이다.
  * 1·2차 배치와 deepMerge 로 합친다.
@@ -13,19 +13,49 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
     'asme-b313': 'Calculadora de presión y espesor ASME B31.3',
     'asme-section-viii': 'Calculadora de recipientes ASME Sección VIII',
     'barlows-formula': 'Calculadora de la fórmula de Barlow',
+    'beam-deflection': 'はりたわみ 計算機',
+    'bearing-life': 'Calculadora de vida útil de rodamientos',
     bernoulli: 'Calculadora de la ecuación de Bernoulli',
+    'carnot-efficiency': 'Calculadora de rendimiento de Carnot',
+    centrifuge: 'Calculadora de centrífuga (RCF)',
+    'cooling-tower': 'Calculadora de torre de refrigeración',
+    'cyclone-efficiency': 'Calculadora de ciclón separador',
+    'din-10220-pipe': 'Calculadora de presión de tubos DIN EN 10220',
+    'duct-friction': 'Calculadora de pérdida en conductos',
+    'euler-buckling': 'Calculadora de pandeo de Euler',
     'force-calculator': 'Calculadora de fuerza',
+    'free-fall': 'Calculadora de caída libre',
+    'gear-ratio': 'Calculadora de relación de transmisión',
     'heat-transfer': 'Calculadora de conducción de calor',
+    'hydraulic-jump': 'Calculadora de resalto hidráulico',
     'ideal-gas': 'Calculadora de los gases ideales',
+    'iso-1127-pipe': 'Calculadora de tubo de acero inoxidable ISO 1127',
+    'iso-2533-atmosphere': 'Calculadora de atmósfera estándar ISO 2533',
     lmtd: 'Calculadora LMTD (diferencia media logarítmica)',
+    'mannings-equation': 'Calculadora de la ecuación de Manning',
     'meeting-notes': 'Generador de actas de reunión',
     'ohms-law': 'Calculadora de la ley de Ohm',
+    'orifice-flow': 'Calculadora de caudal en orificio',
     'pipe-friction': 'Calculadora de pérdida de carga en tuberías',
     'prompt-generator': 'Generador de prompts',
+    psychrometric: 'Calculadora psicrométrica',
+    'pump-affinity': 'Calculadora de leyes de similitud de bombas',
+    'radiation-heat': 'Calculadora de radiación térmica',
+    'rc-circuit': 'Calculadora de circuito RC',
     'reynolds-number': 'Calculadora del número de Reynolds',
+    'sensible-heat': 'Calculadora de calor sensible',
+    'sound-pressure': 'Calculadora de nivel de presión sonora',
+    'specific-speed': 'Calculadora de velocidad específica',
+    'spring-rate': 'Calculadora de constante de muelle',
+    'stress-strain': 'Calculadora de tensión y deformación',
+    'thermal-expansion': 'Calculadora de dilatación térmica',
     'torque-calculator': 'Calculadora de par',
+    'torque-power': 'Calculadora de par y potencia',
+    'tube-pressure-drop': 'Calculadora de pérdida de presión en tubos',
+    'u-value': 'Calculadora de transmitancia U',
     'velocity-calculator': 'Calculadora de velocidad',
     'voltage-drop': 'Calculadora de caída de tensión',
+    'water-hammer': 'Calculadora de golpe de ariete',
   },
   calculatorDescriptions: {
     'ac-power': 'Obtén la potencia activa, reactiva y aparente de un circuito de corriente alterna.',
@@ -35,19 +65,49 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
     'asme-b313': 'Calcula la presión admisible o el espesor necesario de una tubería según ASME B31.3.',
     'asme-section-viii': 'Espesor de recipientes cilíndricos y esféricos según ASME Sección VIII Div. 1.',
     'barlows-formula': 'Calcula la presión de fluencia, de rotura y admisible de una tubería con Barlow.',
+    'beam-deflection': 'Calcula la flecha máxima de una viga en voladizo con carga puntual en el extremo.',
+    'bearing-life': 'Calcula la vida nominal básica (L10) de rodamientos según ISO 281.',
     bernoulli: 'Obtiene la velocidad o la presión en un segundo punto con la ecuación de Bernoulli.',
+    'carnot-efficiency': 'Calcula el rendimiento máximo teórico de una máquina térmica entre dos temperaturas.',
+    centrifuge: 'Calcula la fuerza centrífuga relativa (en g) a partir del radio del rotor y las rpm.',
+    'cooling-tower': 'Calcula el salto térmico, la aproximación y la eficacia de una torre de refrigeración.',
+    'cyclone-efficiency': 'Calcula el tamaño de corte (d50) de un ciclón con el modelo de Lapple.',
+    'din-10220-pipe': 'Calcula la presión de rotura y admisible de un tubo de acero según su dimensiones y material.',
+    'duct-friction': 'Calcula la pérdida por fricción en conductos de aire rectangulares o circulares.',
+    'euler-buckling': 'Calcula la carga crítica de pandeo de una columna con la fórmula de Euler.',
     'force-calculator': 'Calcula la fuerza con la segunda ley de Newton (F = ma) a partir de la masa y la aceleración.',
+    'free-fall': 'Calcula la velocidad y la distancia recorrida por un objeto en caída libre.',
+    'gear-ratio': 'Calcula la relación de transmisión, la velocidad y el par de salida de engranajes.',
     'heat-transfer': 'Calcula el calor que atraviesa un material con la ley de Fourier.',
+    'hydraulic-jump': 'Calcula la profundidad conjugada y la pérdida de energía de un resalto hidráulico.',
     'ideal-gas': 'Con tres de presión, volumen, moles o temperatura calcula el valor que falta.',
+    'iso-1127-pipe': 'Calcula el peso y las dimensiones de un tubo de acero inoxidable ISO 1127.',
+    'iso-2533-atmosphere': 'Calcula temperatura, presión y densidad del aire a una altitud dada.',
     lmtd: 'Calcula la diferencia de temperatura media logarítmica de un intercambiador.',
+    'mannings-equation': 'Calcula la velocidad y el caudal en un canal abierto con la ecuación de Manning.',
     'meeting-notes': 'Convierte los temas, acuerdos y tareas de una reunión en un acta en Markdown.',
     'ohms-law': 'Con dos de los valores de tensión, corriente, resistencia o potencia se calculan los demás.',
+    'orifice-flow': 'Calcula el caudal por un diafragma de orificio con Bernoulli y el coeficiente de descarga.',
     'pipe-friction': 'Calcula la pérdida de carga y de presión por fricción con Darcy-Weisbach.',
     'prompt-generator': 'Crea indicaciones (prompts) para herramientas de IA según el uso y el nivel de detalle.',
+    psychrometric: 'Calcula punto de rocío, humedad absoluta y entalpía a partir de temperatura y humedad relativa.',
+    'pump-affinity': 'Calcula cómo cambian caudal, altura y potencia al variar la velocidad de giro.',
+    'radiation-heat': 'Calcula la transferencia neta de calor por radiación con Stefan-Boltzmann.',
+    'rc-circuit': 'Calcula la constante de tiempo y la carga máxima de un circuito RC.',
     'reynolds-number': 'Calcula el número de Reynolds para saber si el flujo es laminar o turbulento.',
+    'sensible-heat': 'Calcula el calor sensible necesario para cambiar la temperatura sin cambio de fase.',
+    'sound-pressure': 'Calcula la atenuación del nivel sonoro con la distancia (ley del inverso del cuadrado).',
+    'specific-speed': 'Calcula la velocidad específica de una bomba y el tipo de rodete recomendado.',
+    'spring-rate': 'Calcula la constante elástica de un muelle helicoidal a compresión.',
+    'stress-strain': 'Calcula tensión, deformación unitaria y módulo de Young bajo carga axial.',
+    'thermal-expansion': 'Calcula la dilatación lineal de un material por cambio de temperatura.',
     'torque-calculator': 'Calcula el par (torque) a partir de la fuerza y la distancia al eje de giro.',
+    'torque-power': 'Calcula la potencia mecánica a partir del par y la velocidad de giro.',
+    'tube-pressure-drop': 'Calcula la pérdida de presión en el interior de tubos de intercambiadores.',
+    'u-value': 'Calcula la transmitancia térmica (valor U) de un cerramiento multicapa.',
     'velocity-calculator': 'Obtiene la velocidad o la aceleración a partir de la distancia y el tiempo, o de la variación de velocidad.',
     'voltage-drop': 'Calcula la caída de tensión según la sección del cable, la distancia y la corriente.',
+    'water-hammer': 'Calcula el pico de presión por cierre rápido de válvula con la ecuación de Joukowsky.',
   },
   common: {
     acPower: {
@@ -221,6 +281,55 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'Barlow relaciona la presión interna con las dimensiones y la resistencia del material: P_y = (2 × S_y × t) ÷ D_o, P_t = (2 × S_t × t) ÷ D_o y P_a = (2 × S_y × F_d × F_e × F_t × t) ÷ D_o.',
       },
     },
+    beamDeflection: {
+      title: 'Calculadora de flecha en vigas',
+      description: 'Calcula la flecha máxima de una viga en voladizo con una carga puntual en el extremo libre.',
+      inputs: {
+        load: 'Carga puntual (P)',
+        length: 'Longitud de la viga (L)',
+        elasticity: 'Módulo elástico (E)',
+        inertia: 'Momento de inercia (I)',
+      },
+      results: {
+        maxDeflection: 'Flecha máxima (δ)',
+      },
+      visualization: {
+        title: 'Diagrama de flecha',
+      },
+      units: {
+        load: 'Unidad de carga',
+        length: 'Unidad de longitud',
+        elasticity: 'Unidad de módulo elástico',
+        inertia: 'Unidad de inercia',
+        deflection: 'Unidad de flecha',
+      },
+      details: {
+        title: '📚 Flecha en voladizo',
+        description: 'La flecha máxima se produce en el extremo libre y se calcula con δ = (P × L³) ÷ (3 × E × I).',
+      },
+    },
+    bearingLife: {
+      title: 'Calculadora de vida útil (L10)',
+      description: 'Calcula la vida nominal básica (L10) de rodamientos según la norma ISO 281.',
+      inputs: {
+        bearingType: 'Tipo de rodamiento',
+        dynamicLoad: 'Capacidad de carga dinámica (C)',
+        equivalentLoad: 'Carga dinámica equivalente (P)',
+        speed: 'Velocidad de giro (N)',
+      },
+      results: {
+        lifeRevolutions: 'Vida en revoluciones (L10)',
+        lifeHours: 'Vida en horas (L10h)',
+      },
+      visualization: {
+        title: 'Vida frente a carga',
+        caption: 'Curva azul: la vida en horas (L10h) baja al aumentar la carga. Punto rojo: el punto de trabajo actual, cuya altura es el L10h calculado.',
+      },
+      details: {
+        title: '📚 Ecuación de vida ISO 281',
+        description: 'L10 = (C ÷ P)^p en millones de revoluciones. Para rodamientos de bolas p = 3 y para rodamientos de rodillos p = 10/3. L10 es la vida que alcanza el 90% de un grupo de rodamientos iguales antes del descascarillado por fatiga.',
+      },
+    },
     bernoulli: {
       title: 'Calculadora de Bernoulli',
       description: 'Calcula la velocidad o la presión en un segundo punto con la ecuación de Bernoulli para flujo incompresible.',
@@ -241,6 +350,158 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
       details: {
         title: '📚 Ecuación de Bernoulli',
         description: 'P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂. Supone flujo estacionario, incompresible y sin fricción a lo largo de una línea de corriente.',
+      },
+    },
+    carnotEfficiency: {
+      title: 'Calculadora de rendimiento de Carnot',
+      description: 'Calcula el rendimiento máximo teórico de una máquina térmica que opera entre dos focos de temperatura.',
+      inputs: {
+        th: 'Temperatura del foco caliente (T_H)',
+        tc: 'Temperatura del foco frío (T_C)',
+      },
+      results: {
+        efficiency: 'Rendimiento de Carnot (η)',
+      },
+      visualization: {
+        title: 'Proceso de la máquina térmica',
+      },
+      details: {
+        title: '📚 Fórmula de Carnot',
+        description: 'η = 1 − (T_C ÷ T_H). Las temperaturas deben estar en escala absoluta (K o °R). Es el límite que ninguna máquina térmica puede superar.',
+      },
+    },
+    centrifuge: {
+      title: 'Calculadora de centrífuga (RCF)',
+      description: 'Calcula la fuerza centrífuga relativa (RCF) a partir del radio del rotor y la velocidad de giro.',
+      inputs: {
+        radius: 'Radio del rotor (r)',
+        speed: 'Velocidad de giro (N)',
+      },
+      results: {
+        rcf: 'Fuerza centrífuga relativa (RCF)',
+        angularVelocity: 'Velocidad angular (ω)',
+      },
+      visualization: {
+        title: 'Diagrama de fuerza centrífuga',
+      },
+    },
+    coolingTower: {
+      title: 'Calculadora de torre de refrigeración',
+      description: 'Calcula el salto térmico, la aproximación y la eficacia de una torre de refrigeración a partir de las temperaturas del agua y del aire.',
+      inputs: {
+        hotWater: 'Temperatura del agua caliente (T_hw)',
+        coldWater: 'Temperatura del agua fría (T_cw)',
+        wetBulb: 'Temperatura de bulbo húmedo (T_wb)',
+      },
+      results: {
+        range: 'Salto térmico',
+        approach: 'Aproximación',
+        effectiveness: 'Eficacia (η)',
+      },
+      visualization: {
+        title: 'Perfil de temperatura de la torre',
+      },
+      details: {
+        title: '📚 Prestaciones de la torre',
+        description: 'Salto = T_hw − T_cw. Aproximación = T_cw − T_wb. Eficacia = salto ÷ (salto + aproximación) × 100 %. Cuanto menor es la aproximación, más cerca se está del límite teórico (bulbo húmedo).',
+      },
+    },
+    cycloneEfficiency: {
+      title: 'Calculadora de ciclón',
+      description: 'Calcula el tamaño de corte (d50) de un separador ciclónico con el modelo de Lapple.',
+      inputs: {
+        diameter: 'Diámetro del ciclón (D)',
+        inletWidth: 'Ancho de entrada (W)',
+        inletVelocity: 'Velocidad de entrada (Vi)',
+        gasViscosity: 'Viscosidad del gas (μ)',
+        particleDensity: 'Densidad de partícula (ρp)',
+        gasDensity: 'Densidad del gas (ρg)',
+      },
+      results: {
+        cutSize: 'Tamaño de corte (d50)',
+        turns: 'Vueltas efectivas (Ne)',
+      },
+      visualization: {
+        title: 'Gráfico de tamaño de corte',
+      },
+    },
+    din10220Pipe: {
+      title: 'Presión de tubos DIN EN 10220',
+      description: 'Calcula la presión admisible y de rotura de tubos de acero sin soldadura o soldados con dimensiones DIN EN 10220 y calidades DIN.',
+      inputs: {
+        outerDiameter: 'Diámetro exterior (D)',
+        thickness: 'Espesor de pared (t)',
+        materialGrade: 'Calidad del material DIN',
+        safetyFactor: 'Coeficiente de seguridad (FS)',
+      },
+      results: {
+        burstPressure: 'Presión de rotura (P_b)',
+        allowablePressure: 'Presión admisible (P_allow)',
+      },
+      visualization: {
+        title: 'Capacidad de presión',
+      },
+    },
+    ductFriction: {
+      title: 'Calculadora de pérdida en conductos',
+      description: 'Calcula la pérdida por fricción en conductos de aire rectangulares o circulares.',
+      inputs: {
+        flowRate: 'Caudal de aire (Q)',
+        width: 'Ancho del conducto (W)',
+        height: 'Alto del conducto (H)',
+        roughness: 'Rugosidad absoluta (ε)',
+      },
+      results: {
+        velocity: 'Velocidad del aire (v)',
+        hydraulicDiameter: 'Diámetro hidráulico (Dh)',
+        frictionLoss: 'Pérdida por metro',
+      },
+      visualization: {
+        title: 'Sección del conducto',
+      },
+    },
+    eulerBuckling: {
+      title: 'Calculadora de pandeo de Euler',
+      description: 'Calcula la carga crítica de pandeo de una columna con la fórmula de Euler.',
+      inputs: {
+        elasticModulus: 'Módulo de Young (E)',
+        inertia: 'Momento de inercia (I)',
+        length: 'Longitud sin arriostrar (L)',
+        kFactor: 'Factor de longitud efectiva (K)',
+      },
+      results: {
+        criticalLoad: 'Carga crítica de pandeo (P_cr)',
+      },
+      visualization: {
+        title: 'Modo de pandeo',
+      },
+      details: {
+        title: '📚 Carga crítica de Euler',
+        description: 'P_cr = (π² × E × I) ÷ (K × L)². Es la máxima carga axial que una columna esbelta soporta sin pandear.',
+      },
+    },
+    gearRatio: {
+      title: 'Calculadora de engranajes',
+      description: 'Calcula la relación de transmisión, la velocidad de salida y el par de salida de un tren de engranajes simple.',
+      inputs: {
+        teeth1: 'Dientes del engranaje motor (N₁)',
+        teeth2: 'Dientes del engranaje conducido (N₂)',
+        speed1: 'Velocidad del motor (RPM₁)',
+        torque1: 'Par del motor (τ₁)',
+      },
+      results: {
+        gearRatio: 'Relación de transmisión (GR)',
+        speed2: 'Velocidad de salida (RPM₂)',
+        torque2: 'Par de salida (τ₂)',
+      },
+      visualization: {
+        title: 'Tren de engranajes',
+        pause: 'Pausa',
+        play: 'Reproducir',
+      },
+      details: {
+        title: '📚 Fórmula de la relación',
+        description: 'Relación = N₂ ÷ N₁. Velocidad de salida = velocidad de entrada ÷ relación. Par de salida = par de entrada × relación.',
       },
     },
     heatTransfer: {
@@ -273,6 +534,22 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'Ley de Fourier: Q = (k × A × ΔT) ÷ d, donde k es la conductividad térmica, A el área y d el espesor.',
       },
     },
+    hydraulicJump: {
+      title: 'Calculadora de resalto hidráulico',
+      description: 'Calcula la profundidad conjugada y la pérdida de energía en un resalto hidráulico en canal abierto.',
+      inputs: {
+        depth: 'Profundidad inicial (y₁)',
+        velocity: 'Velocidad inicial (v₁)',
+      },
+      results: {
+        froudeNumber: 'Número de Froude (Fr₁)',
+        sequentDepth: 'Profundidad conjugada (y₂)',
+        energyLoss: 'Pérdida de energía (ΔE)',
+      },
+      visualization: {
+        title: 'Perfil del resalto',
+      },
+    },
     idealGas: {
       title: 'Calculadora de gases ideales',
       description: 'Introduce tres de los valores presión (P), volumen (V), moles (n) y temperatura (T) para calcular el restante.',
@@ -299,6 +576,37 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'La ley de los gases ideales (PV = nRT) es la ecuación de estado de un gas ideal hipotético.',
       },
     },
+    iso1127Pipe: {
+      title: 'Tubo inoxidable ISO 1127',
+      description: 'Calcula el peso por metro y la sección interior de un tubo de acero inoxidable según ISO 1127.',
+      inputs: {
+        outerDiameter: 'Diámetro exterior (D)',
+        thickness: 'Espesor de pared (t)',
+      },
+      results: {
+        weight: 'Peso unitario (W)',
+        flowArea: 'Sección interior de paso',
+      },
+      visualization: {
+        title: 'Sección del tubo',
+      },
+    },
+    iso2533Atmosphere: {
+      title: 'Atmósfera estándar ISO 2533',
+      description: 'Calcula las propiedades atmosféricas (temperatura, presión y densidad) a una altitud dada según ISO 2533.',
+      inputs: {
+        altitude: 'Altitud (h)',
+      },
+      results: {
+        temperature: 'Temperatura (T)',
+        pressure: 'Presión (P)',
+        density: 'Densidad del aire (ρ)',
+        speedOfSound: 'Velocidad del sonido (a)',
+      },
+      visualization: {
+        title: 'Perfil atmosférico',
+      },
+    },
     lmtd: {
       title: 'Calculadora LMTD',
       description: 'Calcula la diferencia de temperatura media logarítmica (LMTD) de un intercambiador de calor.',
@@ -318,6 +626,28 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
         title: 'Perfil de temperatura',
       },
     },
+    manningsEquation: {
+      title: 'Ecuación de Manning',
+      description: 'Calcula la velocidad y el caudal de un canal abierto con la ecuación de Manning.',
+      inputs: {
+        roughness: 'Coeficiente de rugosidad (n)',
+        area: 'Sección de flujo (A)',
+        wettedPerimeter: 'Perímetro mojado (P)',
+        slope: 'Pendiente del canal (S)',
+      },
+      results: {
+        hydraulicRadius: 'Radio hidráulico (R)',
+        velocity: 'Velocidad (V)',
+        discharge: 'Caudal (Q)',
+      },
+      visualization: {
+        title: 'Sección del canal',
+      },
+      details: {
+        title: '📚 Ecuación de Manning',
+        description: 'En unidades SI: V = (1 ÷ n) × R^(2/3) × S^(1/2); en unidades imperiales: V = (1,486 ÷ n) × R^(2/3) × S^(1/2). R = A ÷ P y Q = V × A.',
+      },
+    },
     ohmsLaw: {
       title: 'Calculadora de la ley de Ohm',
       description: 'Introduce dos de los valores tensión (V), corriente (I), resistencia (R) o potencia (P) para calcular el resto.',
@@ -335,6 +665,26 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
       details: {
         title: '📚 Fórmulas y teoría de la ley de Ohm',
         description: 'La ley de Ohm indica que la corriente que atraviesa un conductor es proporcional a la tensión entre sus extremos.',
+      },
+    },
+    orificeFlow: {
+      title: 'Calculadora de caudal en orificio',
+      description: 'Calcula el caudal de fluido a través de un diafragma de orificio con el principio de Bernoulli y el coeficiente de descarga.',
+      inputs: {
+        pipeDiameter: 'Diámetro de tubería (D)',
+        orificeDiameter: 'Diámetro del orificio (d)',
+        pressureDrop: 'Caída de presión (ΔP)',
+        density: 'Densidad del fluido (ρ)',
+        dischargeCoefficient: 'Coeficiente de descarga (Cd)',
+      },
+      results: {
+        betaRatio: 'Relación de diámetros (β)',
+        areaOrifice: 'Área del orificio',
+        velocity: 'Velocidad en el orificio',
+        flowRate: 'Caudal volumétrico (Q)',
+      },
+      visualization: {
+        title: 'Esquema del flujo en orificio',
       },
     },
     pipeFriction: {
@@ -357,6 +707,89 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
       details: {
         title: '📚 Ecuación de Darcy-Weisbach',
         description: 'La ecuación de Darcy-Weisbach relaciona la pérdida de carga y la caída de presión por fricción con la velocidad media del fluido en régimen incompresible.',
+      },
+    },
+    psychrometric: {
+      title: 'Calculadora psicrométrica',
+      description: 'Calcula las propiedades del aire húmedo (punto de rocío, humedad absoluta y entalpía) a partir de la temperatura de bulbo seco y la humedad relativa.',
+      inputs: {
+        dryBulb: 'Temperatura de bulbo seco (T_db)',
+        relativeHumidity: 'Humedad relativa (RH)',
+      },
+      results: {
+        dewPoint: 'Punto de rocío (T_dp)',
+        humidityRatio: 'Humedad absoluta (W)',
+        enthalpy: 'Entalpía específica (h)',
+      },
+      visualization: {
+        title: 'Estado del aire',
+      },
+      details: {
+        title: '📚 Ecuaciones psicrométricas',
+        description: 'Se supone presión atmosférica estándar (101,325 kPa). La presión de vapor se calcula con Magnus-Tetens y la entalpía suma el calor sensible del aire seco y el latente del vapor.',
+      },
+    },
+    pumpAffinity: {
+      title: 'Calculadora de similitud de bombas',
+      description: 'Calcula los cambios de prestaciones (caudal, altura y potencia) de una bomba centrífuga al variar la velocidad o el diámetro del rodete.',
+      inputs: {
+        speed1: 'Velocidad inicial (N₁)',
+        flow1: 'Caudal inicial (Q₁)',
+        head1: 'Altura inicial (H₁)',
+        power1: 'Potencia inicial (P₁)',
+        speed2: 'Velocidad objetivo (N₂)',
+      },
+      results: {
+        flow2: 'Nuevo caudal (Q₂)',
+        head2: 'Nueva altura (H₂)',
+        power2: 'Nueva potencia (P₂)',
+      },
+      visualization: {
+        title: 'Comparación de prestaciones',
+      },
+      details: {
+        title: '📚 Leyes de similitud',
+        description: 'Caudal: Q₂ = Q₁ × (N₂ ÷ N₁). Altura: H₂ = H₁ × (N₂ ÷ N₁)². Potencia: P₂ = P₁ × (N₂ ÷ N₁)³. Se aplican a bombas geométricamente semejantes.',
+      },
+    },
+    radiationHeat: {
+      title: 'Calculadora de radiación térmica',
+      description: 'Calcula la transferencia neta de calor por radiación entre un objeto y su entorno con la ley de Stefan-Boltzmann.',
+      inputs: {
+        emissivity: 'Emisividad (ε)',
+        area: 'Superficie (A)',
+        t1: 'Temperatura del objeto (T₁)',
+        t2: 'Temperatura del entorno (T₂)',
+      },
+      results: {
+        heatTransfer: 'Calor neto transferido (Q)',
+      },
+      visualization: {
+        title: 'Proceso de radiación',
+      },
+      details: {
+        title: '📚 Ley de Stefan-Boltzmann',
+        description: 'Calor neto: Q = ε × σ × A × (T₁⁴ − T₂⁴). σ es la constante de Stefan-Boltzmann (5,67×10⁻⁸ W/m²K⁴) y las temperaturas deben ir en escala absoluta (K o °R).',
+      },
+    },
+    rcCircuit: {
+      title: 'Calculadora de circuito RC',
+      description: 'Calcula la constante de tiempo y la carga máxima de un circuito resistencia-condensador.',
+      inputs: {
+        resistance: 'Resistencia (R)',
+        capacitance: 'Capacidad (C)',
+        voltage: 'Tensión de la fuente (V)',
+      },
+      results: {
+        timeConstant: 'Constante de tiempo (τ)',
+        maxCharge: 'Carga máxima (Q)',
+      },
+      visualization: {
+        title: 'Curva de carga del condensador',
+      },
+      details: {
+        title: '📚 Ecuaciones del circuito RC',
+        description: 'Constante de tiempo τ = R × C. Carga máxima Q = C × V. La tensión del condensador durante la carga es V_c(t) = V × (1 − e^(−t/τ)).',
       },
     },
     reynoldsNumber: {
@@ -395,6 +828,192 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'El número de Reynolds es una magnitud adimensional que predice el régimen del flujo. Re = ρ × v × D ÷ μ; por debajo de 2300 el flujo es laminar, entre 2300 y 4000 es transitorio y por encima de 4000 es turbulento.',
       },
     },
+    sensibleHeat: {
+      title: 'Calculadora de calor sensible',
+      description: 'Calcula la carga de calor sensible necesaria para variar la temperatura de una sustancia sin cambio de fase.',
+      inputs: {
+        massFlow: 'Caudal másico (m)',
+        specificHeat: 'Calor específico (C_p)',
+        t1: 'Temperatura inicial (T₁)',
+        t2: 'Temperatura final (T₂)',
+      },
+      results: {
+        heatLoad: 'Carga de calor sensible (Q)',
+      },
+      visualization: {
+        title: 'Proceso de calentamiento o enfriamiento',
+      },
+      details: {
+        title: '📚 Fórmula del calor sensible',
+        description: 'Q = m × C_p × ΔT. Se aplica cuando la sustancia no cambia de fase.',
+      },
+    },
+    soundPressure: {
+      title: 'Nivel de presión sonora (SPL)',
+      description: 'Calcula la atenuación del nivel de presión sonora con la distancia en campo libre mediante la ley del inverso del cuadrado.',
+      inputs: {
+        l1: 'Nivel inicial (L₁)',
+        r1: 'Distancia de referencia (r₁)',
+        r2: 'Distancia objetivo (r₂)',
+      },
+      results: {
+        l2: 'Nivel a la distancia objetivo (L₂)',
+        attenuation: 'Atenuación',
+      },
+      visualization: {
+        title: 'Curva de atenuación',
+      },
+      details: {
+        title: '📚 Ley del inverso del cuadrado',
+        description: 'L₂ = L₁ − 20 × log₁₀(r₂ ÷ r₁). En campo libre, sin reflexiones, el nivel baja 6 dB cada vez que se duplica la distancia a la fuente puntual.',
+      },
+    },
+    specificSpeed: {
+      title: 'Velocidad específica de bomba',
+      description: 'Calcula la velocidad específica de la bomba para determinar el tipo de rodete óptimo (radial, mixto o axial).',
+      inputs: {
+        speed: 'Velocidad de la bomba (N)',
+        flow: 'Caudal en el punto óptimo (Q)',
+        head: 'Altura por etapa en el punto óptimo (H)',
+      },
+      results: {
+        specificSpeed: 'Velocidad específica (N_s)',
+        impellerType: 'Rodete recomendado',
+      },
+      visualization: {
+        title: 'Gráfico de selección de rodete',
+      },
+      details: {
+        title: '📚 Fórmula de velocidad específica',
+        description: 'N_s = N × √Q ÷ H^0,75. Es un índice adimensional que clasifica los rodetes según su forma y proporciones.',
+      },
+    },
+    springRate: {
+      title: 'Constante de muelle',
+      description: 'Calcula la constante elástica (rigidez) de un muelle helicoidal a compresión.',
+      inputs: {
+        wireDiameter: 'Diámetro del alambre (d)',
+        outerDiameter: 'Diámetro exterior (D_o)',
+        activeCoils: 'Espiras activas (n_a)',
+        shearModulus: 'Módulo de cortadura (G)',
+      },
+      results: {
+        springRate: 'Constante (k)',
+        meanDiameter: 'Diámetro medio (D)',
+      },
+      visualization: {
+        title: 'Geometría del muelle',
+      },
+      details: {
+        title: '📚 Fórmula de la constante',
+        description: 'k = (G × d⁴) ÷ (8 × D³ × n_a), donde D es el diámetro medio (D_o − d).',
+      },
+    },
+    stressStrain: {
+      title: 'Tensión y deformación',
+      description: 'Calcula la tensión, la deformación unitaria y el módulo de Young de un material sometido a carga axial.',
+      inputs: {
+        force: 'Fuerza aplicada (F)',
+        area: 'Sección transversal (A)',
+        originalLength: 'Longitud inicial (L₀)',
+        changeLength: 'Variación de longitud (ΔL)',
+      },
+      results: {
+        stress: 'Tensión (σ)',
+        strain: 'Deformación unitaria (ε)',
+        youngsModulus: 'Módulo de Young (E)',
+      },
+      visualization: {
+        title: 'Visualización de la deformación',
+      },
+      details: {
+        title: '📚 Fórmulas de tensión y deformación',
+        description: 'Tensión σ = F ÷ A, deformación ε = ΔL ÷ L₀ y módulo de Young E = σ ÷ ε.',
+      },
+    },
+    thermalExpansion: {
+      title: 'Calculadora de dilatación térmica',
+      description: 'Calcula la dilatación lineal de un material debida al cambio de temperatura.',
+      inputs: {
+        material: 'Material',
+        custom: 'Personalizado',
+        aluminum: 'Aluminio',
+        copper: 'Cobre',
+        steel: 'Acero',
+        concrete: 'Hormigón',
+        glass: 'Vidrio',
+        coefficient: 'Coeficiente de dilatación (α)',
+        length: 'Longitud inicial (L₀)',
+        t1: 'Temperatura inicial (T₁)',
+        t2: 'Temperatura final (T₂)',
+      },
+      results: {
+        changeInLength: 'Variación de longitud (ΔL)',
+        finalLength: 'Longitud final (L₁)',
+      },
+      visualization: {
+        title: 'Diagrama de dilatación',
+      },
+      details: {
+        title: '📚 Dilatación lineal',
+        description: 'La dilatación lineal es el cambio de longitud por temperatura: ΔL = α × L₀ × ΔT.',
+      },
+    },
+    torquePower: {
+      title: 'Par y potencia',
+      description: 'Calcula la potencia mecánica a partir del par y la velocidad de giro.',
+      inputs: {
+        torque: 'Par (τ)',
+        speed: 'Velocidad de giro (N)',
+      },
+      results: {
+        power: 'Potencia mecánica (P)',
+      },
+      visualization: {
+        title: 'Relación par-potencia',
+      },
+    },
+    tubePressureDrop: {
+      title: 'Pérdida de presión en tubos',
+      description: 'Calcula la pérdida de presión en el interior de tubos de intercambiadores con Darcy-Weisbach.',
+      inputs: {
+        length: 'Longitud del tubo (L)',
+        diameter: 'Diámetro interior (D)',
+        velocity: 'Velocidad del fluido (v)',
+        density: 'Densidad del fluido (ρ)',
+        frictionFactor: 'Factor de fricción (f)',
+      },
+      results: {
+        pressureDrop: 'Caída de presión (ΔP)',
+        headLoss: 'Pérdida de carga (h_f)',
+      },
+      visualization: {
+        title: 'Perfil de pérdida de presión',
+      },
+    },
+    uValue: {
+      title: 'Transmitancia térmica (U)',
+      description: 'Calcula el coeficiente global de transmisión de calor (valor U) de un cerramiento de varias capas.',
+      inputs: {
+        insideH: 'Coef. de convección interior (h_i)',
+        outsideH: 'Coef. de convección exterior (h_o)',
+        layer1K: 'Conductividad capa 1 (k₁)',
+        layer1D: 'Espesor capa 1 (d₁)',
+        layer2K: 'Conductividad capa 2 (k₂)',
+        layer2D: 'Espesor capa 2 (d₂)',
+      },
+      results: {
+        totalR: 'Resistencia total (R_t)',
+        uValue: 'Transmitancia (valor U)',
+      },
+      visualization: {
+        title: 'Perfil térmico del muro',
+      },
+      details: {
+        title: '📚 Valor U y resistencia térmica',
+        description: 'Resistencia total R_t = 1/h_i + (d₁/k₁) + (d₂/k₂) + … + 1/h_o y U = 1 ÷ R_t. Cuanto menor es el valor U, mejor es el aislamiento.',
+      },
+    },
     voltageDrop: {
       title: 'Calculadora de caída de tensión',
       description: 'Calcula la caída de tensión de un circuito a partir de la sección del cable, la distancia y la corriente de carga.',
@@ -423,6 +1042,26 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
         description: 'La caída de tensión se obtiene con la ley de Ohm (V = I × R). En monofásico: V_drop = 2 × I × R × L ÷ 1000. En trifásico: V_drop = √3 × I × R × L ÷ 1000.',
       },
     },
+    waterHammer: {
+      title: 'Golpe de ariete (sobrepresión)',
+      description: 'Calcula el pico de presión producido por el cierre rápido de una válvula con la ecuación de Joukowsky.',
+      inputs: {
+        density: 'Densidad del fluido (ρ)',
+        waveSpeed: 'Velocidad de onda (a)',
+        initialVelocity: 'Velocidad inicial (v₁)',
+        finalVelocity: 'Velocidad final (v₂)',
+      },
+      results: {
+        pressureSurge: 'Sobrepresión (ΔP)',
+      },
+      visualization: {
+        title: 'Onda de choque por cierre',
+      },
+      details: {
+        title: '📚 Ecuación de Joukowsky',
+        description: 'ΔP = ρ × a × Δv. El cambio brusco de velocidad genera una onda de presión que recorre la tubería. Para evitar daños, el cierre debe durar más de 2L/a.',
+      },
+    },
   },
   forceCalculator: {
     title: 'Calculadora de fuerza',
@@ -433,6 +1072,33 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
     resetBtn: 'Restablecer',
     resultLabel: 'Fuerza calculada',
     placeholder: 'Pulsa «Calcular» para ver el resultado.',
+  },
+  freeFall: {
+    title: 'Calculadora de caída libre',
+    description: 'Calcula la velocidad y la distancia recorrida por un objeto en caída libre.',
+    inputs: {
+      time: 'Tiempo de caída',
+      initialVelocity: 'Velocidad inicial',
+      initialHeight: 'Altura inicial (opcional)',
+    },
+    results: {
+      finalVelocity: 'Velocidad final',
+      distanceTraveled: 'Distancia recorrida',
+      timeToGround: 'Tiempo hasta el suelo',
+      enterValues: 'Introduce los valores para calcular.',
+    },
+    visualization: {
+      title: 'Velocidad y distancia frente al tiempo',
+      velocity: 'Velocidad',
+      distance: 'Distancia',
+      time: 'Tiempo',
+      tableTitle: 'Tabla de datos de caída libre',
+    },
+    details: {
+      title: '📚 Fórmulas de la caída libre',
+      description: 'Los valores suponen ausencia de resistencia del aire (vacío). Según la forma y la superficie, la resistencia puede ser importante.',
+      formulaTitle: 'Fórmulas empleadas',
+    },
   },
   meetingNotes: {
     title: 'Generador de actas de reunión',

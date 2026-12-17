@@ -5,6 +5,8 @@ import CalculatorClient from "./Din10220PipeClient";
 import { BlockMath } from "react-katex";
 import { getDictionary, getPageDict } from "@/i18n/dictionaries";
 import PageDictProvider from "@/i18n/PageDictProvider";
+import { makeL } from "@/i18n/inline";
+import { buildLocalizedInfo } from "@/i18n/localizedInfo";
 
 export function generateMetadata({
   params,
@@ -24,10 +26,10 @@ function Din10220PipePage({
   const isKo = params.locale === "ko";
   const ko = isKo;
   const dict = getDictionary(params.locale);
-  const L = (koText: string, enText: string) => (ko ? koText : enText);
+  const L = makeL(params.locale, 'din-10220-pipe');
   const t = dict?.common?.din10220Pipe;
 
-  const infoSection = {
+  const infoSection = buildLocalizedInfo(params.locale, 'din-10220-pipe') ?? {
     calculatorDescription: (
       <div className="space-y-4 leading-relaxed">
         <p>

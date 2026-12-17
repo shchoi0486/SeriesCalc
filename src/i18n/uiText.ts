@@ -89,6 +89,25 @@ const ja: UiMap = {
   'Ideal Gas Law Calculator': '理想気体の状態方程式 計算機',
   'Solve for pressure, volume, moles, or temperature using the ideal gas law.':
     '理想気体の状態方程式（PV = nRT）で圧力・体積・物質量・温度の関係を解きます。',
+  'Gear Ratio Calculator':
+    '歯車比 計算機',
+  'Calculate the gear ratio, output speed, and output torque of a simple gear train.':
+    '単純な歯車列の歯車比・出力回転数・出力トルクを計算します。',
+  'Hydraulic Jump Calculator':
+    '跳水 計算機',
+  'Calculate sequent depth and energy loss in an open channel hydraulic jump.':
+    '開水路の跳水における共役水深とエネルギー損失を計算します。',
+  'ISO 1127 Stainless Steel Tube':
+    'ISO 1127 ステンレス管',
+  'Calculate weight and dimensions of stainless steel tubes according to ISO 1127.':
+    'ISO 1127 に基づくステンレス鋼管の質量と寸法を計算します。',
+  'ISO 2533 Standard Atmosphere':
+    'ISO 2533 標準大気',
+  'Calculate atmospheric properties at various altitudes based on the ISO 2533 standard model.':
+    'ISO 2533 の標準大気モデルで、各高度の大気特性を計算します。',
+  'Free Fall Calculator': '自由落下 計算機',
+  'Calculate final velocity and distance from initial velocity and fall time.':
+    '初速度と落下時間から最終速度と落下距離を計算します。',
 };
 
 const es: UiMap = {
@@ -171,6 +190,25 @@ const es: UiMap = {
   'Ideal Gas Law Calculator': 'Calculadora de gases ideales',
   'Solve for pressure, volume, moles, or temperature using the ideal gas law.':
     'Resuelve presión, volumen, moles o temperatura con la ley de los gases ideales.',
+  'Gear Ratio Calculator':
+    'Calculadora de engranajes',
+  'Calculate the gear ratio, output speed, and output torque of a simple gear train.':
+    'Calcula la relación de transmisión, la velocidad y el par de salida de un tren simple.',
+  'Hydraulic Jump Calculator':
+    'Calculadora de resalto hidráulico',
+  'Calculate sequent depth and energy loss in an open channel hydraulic jump.':
+    'Calcula la profundidad conjugada y la pérdida de energía de un resalto hidráulico.',
+  'ISO 1127 Stainless Steel Tube':
+    'Tubo inoxidable ISO 1127',
+  'Calculate weight and dimensions of stainless steel tubes according to ISO 1127.':
+    'Calcula el peso y las dimensiones de tubos de acero inoxidable según ISO 1127.',
+  'ISO 2533 Standard Atmosphere':
+    'Atmósfera estándar ISO 2533',
+  'Calculate atmospheric properties at various altitudes based on the ISO 2533 standard model.':
+    'Calcula las propiedades atmosféricas a distintas altitudes con el modelo ISO 2533.',
+  'Free Fall Calculator': 'Calculadora de caída libre',
+  'Calculate final velocity and distance from initial velocity and fall time.':
+    'Calcula la velocidad final y la distancia a partir de la velocidad inicial y el tiempo de caída.',
 };
 
 const MAPS: Record<string, UiMap> = { ja, es };
