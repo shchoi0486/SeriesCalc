@@ -6,6 +6,7 @@
  */
 export const esCalculatorSectionsBatch2: Record<string, unknown> = {
   calculatorNames: {
+    'conversion-page': 'Conversión rápida de unidades',
     'base64-decoder': 'Decodificador Base64',
     'base64-encoder': 'Codificador Base64',
     cagr: 'Calculadora de CAGR',
@@ -48,6 +49,7 @@ export const esCalculatorSectionsBatch2: Record<string, unknown> = {
     'weight-loss': 'Calculadora de pérdida de peso',
   },
   calculatorDescriptions: {
+    'conversion-page': 'Convierte al momento unidades de longitud, peso, volumen y temperatura.',
     'base64-decoder': 'Devuelve una cadena Base64 a texto plano.',
     'base64-encoder': 'Convierte texto plano a formato Base64.',
     cagr: 'Calcula la tasa de crecimiento anual compuesta de una inversión.',

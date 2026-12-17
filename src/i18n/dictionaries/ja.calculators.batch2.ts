@@ -6,6 +6,7 @@
  */
 export const jaCalculatorSectionsBatch2: Record<string, unknown> = {
   calculatorNames: {
+    'conversion-page': 'かんたん単位変換',
     'base64-decoder': 'Base64デコード',
     'base64-encoder': 'Base64エンコード',
     cagr: 'CAGR計算機（年平均成長率）',
@@ -48,6 +49,7 @@ export const jaCalculatorSectionsBatch2: Record<string, unknown> = {
     'weight-loss': '減量カロリー計算機',
   },
   calculatorDescriptions: {
+    'conversion-page': '長さ・重さ・体積・温度などの単位をその場で換算します。',
     'base64-decoder': 'Base64文字列をプレーンテキストに戻します。',
     'base64-encoder': 'プレーンテキストをBase64形式に変換します。',
     cagr: '投資の年平均成長率（CAGR）を計算します。',
