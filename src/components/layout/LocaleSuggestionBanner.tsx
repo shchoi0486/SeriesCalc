@@ -66,7 +66,13 @@ const CLOSE_LABEL: Record<Locale, string> = {
   es: 'Cerrar',
 };
 
-const LOCALE_NAME: Record<Locale, string> = { ko: '한국어', en: 'English', ja: '日本語', es: 'Español' };
+// 안내 문구의 언어 이름은 **화면 언어**로 표기한다(예: 일본어 화면 →「韓国語」).
+const LOCALE_NAME_IN: Record<Locale, Record<Locale, string>> = {
+  ko: { ko: '한국어', en: '영어', ja: '일본어', es: '스페인어' },
+  en: { ko: 'Korean', en: 'English', ja: 'Japanese', es: 'Spanish' },
+  ja: { ko: '韓国語', en: '英語', ja: '日本語', es: 'スペイン語' },
+  es: { ko: 'coreano', en: 'inglés', ja: 'japonés', es: 'español' },
+};
 
 const BOT_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|headless|python-requests/i;
 
@@ -119,7 +125,7 @@ export default function LocaleSuggestionBanner() {
       <div className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-lg">
         <span aria-hidden="true">🌐</span>
         <p className="min-w-0 flex-1 text-sm text-foreground">
-          {MESSAGES[uiLocale](LOCALE_NAME[suggested])}
+          {MESSAGES[uiLocale](LOCALE_NAME_IN[uiLocale][suggested])}
         </p>
         <Link
           href={href}

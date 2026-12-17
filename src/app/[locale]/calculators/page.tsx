@@ -9,24 +9,24 @@ type CatDict = Record<string, { name?: string; description?: string }>;
 
 const COPY: Record<Locale, { title: string; description: string; heading: string }> = {
   en: {
-    title: "All Calculators | SeriesCalc",
+    title: "All Calculators",
     description:
       "Browse free calculators by category: finance, engineering, daily life, unit conversion and more.",
     heading: "All Calculators",
   },
   ko: {
-    title: "모든 계산기 | SeriesCalc",
+    title: "모든 계산기",
     description: "금융, 공학, 생활, 단위 변환 등 카테고리별 무료 계산기를 한곳에서 찾아보세요.",
     heading: "모든 계산기",
   },
   ja: {
-    title: "計算機一覧 | SeriesCalc",
+    title: "計算機一覧",
     description:
       "金融・工学・暮らし・単位変換など、カテゴリー別に無料の計算機を探せます。",
     heading: "計算機一覧",
   },
   es: {
-    title: "Todas las calculadoras | SeriesCalc",
+    title: "Todas las calculadoras",
     description:
       "Explora calculadoras gratuitas por categoría: finanzas, ingeniería, vida diaria, conversión de unidades y más.",
     heading: "Todas las calculadoras",
