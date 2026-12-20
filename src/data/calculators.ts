@@ -77,6 +77,10 @@ export const calculatorCategories = [
           { emoji: '📈',  id: 'stock-compound-interest', name: '주식 복리 계산기', href: '/calculators/finance/stock-compound-interest' },
           { emoji: '📈',  id: 'cagr', name: 'CAGR 계산기', href: '/calculators/finance/cagr' },
           { emoji: '🪙',  id: '401k', name: '401(k) / Roth IRA Calculator', href: '/calculators/finance/401k', locales: ['en'] },
+          { emoji: '💵',  id: 'dividend-calculator', name: '배당·DRIP 계산기', href: '/calculators/finance/dividend-calculator' },
+          { emoji: '🔥',  id: 'dividend-fire', name: '배당 FIRE 계산기', href: '/calculators/finance/dividend-fire' },
+          { emoji: '📉',  id: 'stock-average-calculator', name: '주식 물타기·본전 계산기', href: '/calculators/finance/stock-average-calculator' },
+          { emoji: '🧾',  id: 'capital-gains-tax', name: '미국 양도소득세 계산기 (2026)', href: '/calculators/finance/capital-gains-tax' },
         ],
       },
       {

@@ -38,6 +38,11 @@ export const TRANSLATED_CALCULATOR_PATHS: string[] = [
   '/calculators/finance/inflation-calculator',
   '/calculators/finance/interest-rate-calculator',
   '/calculators/finance/regular-installment-savings',
+  // 2026-12 미국 주식·배당·양도세 계산기 4종
+  '/calculators/finance/dividend-calculator',
+  '/calculators/finance/dividend-fire',
+  '/calculators/finance/stock-average-calculator',
+  '/calculators/finance/capital-gains-tax',
   // conversion
   '/calculators/conversion/unit-converter',
   '/calculators/conversion/speed-converter',
@@ -172,5 +177,12 @@ const translatedPathSet: Record<TranslatedLocale, Set<string>> = {
 export function isTranslatedPath(href: string, locale: Locale): boolean {
   if (locale !== 'ja' && locale !== 'es') return true;
   const clean = href === '/' ? '' : href.replace(/\/+$/, '');
-  return translatedPathSet[locale].has(clean);
+  if (translatedPathSet[locale].has(clean)) return true;
+  // 종목별 배당 계산기 서브페이지(/calculators/finance/dividend-calculator/<ticker>)는
+  // 본체 페이지가 번역되어 있으면 같은 4개 언어로 제공한다.
+  const dividendPrefix = '/calculators/finance/dividend-calculator/';
+  if (clean.startsWith(dividendPrefix) && clean.length > dividendPrefix.length) {
+    return translatedPathSet[locale].has('/calculators/finance/dividend-calculator');
+  }
+  return false;
 }

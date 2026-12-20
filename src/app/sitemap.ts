@@ -4,6 +4,7 @@ import { calculatorCategories } from "@/data/calculators";
 import { isAvailable, languageAlternates } from "@/data/pageAvailability";
 import { US_STATES_2026 } from "@/data/usStates2026";
 import { US_OCCUPATIONS } from "@/data/us1099Occupations";
+import { DIVIDEND_ASSETS, dividendAssetSlug } from "@/data/stockCalculators";
 
 const SITE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL || "https://seriescalc.com").replace(/\/$/, "");
@@ -45,17 +46,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   for (const path of taxPaths) calcHrefs.add(path);
 
+  // Dividend calculator pSEO pages: 50 US dividend stocks and ETFs.
+  const dividendBase = "/calculators/finance/dividend-calculator";
+  const dividendTickerPaths = DIVIDEND_ASSETS.map(
+    (asset) => `${dividendBase}/${dividendAssetSlug(asset.ticker)}`,
+  );
+  for (const path of dividendTickerPaths) calcHrefs.add(path);
+
   const urls: MetadataRoute.Sitemap = [];
   const previous = new Date("2026-12-09T00:00:00.000Z");
-  const updated = new Date("2026-12-17T00:00:00.000Z");
+  const updated = new Date("2026-12-20T00:00:00.000Z");
   const updatedPaths = new Set([
-    "", "/calculators", "/calculators/life", "/calculators/science",
+    "", "/calculators", "/calculators/finance", "/calculators/life", "/calculators/science",
     "/calculators/life/color-picker", "/calculators/finance/loan-interest",
     "/calculators/finance/salary", "/calculators/engineering/npsh",
     "/guides/mortgage-repayment-types", "/guides/salary-take-home", "/guides/npsh-cavitation",
     "/guides/salary-take-home-table", "/guides/pump-selection", "/guides/jeonse-vs-wolse",
     taxBase,
     ...taxPaths,
+    dividendBase,
+    ...dividendTickerPaths,
+    "/calculators/finance/dividend-fire",
+    "/calculators/finance/stock-average-calculator",
+    "/calculators/finance/capital-gains-tax",
   ]);
 
   for (const locale of locales) {

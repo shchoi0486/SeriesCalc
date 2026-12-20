@@ -1109,6 +1109,10 @@
   },
   calculatorNames: {
     '1099-tax-calculator': '1099 Tax Calculator (2026)',
+    'dividend-calculator': 'Dividend & DRIP Calculator',
+    'dividend-fire': 'Dividend FIRE Calculator',
+    'stock-average-calculator': 'Stock Average Down Calculator',
+    'capital-gains-tax': 'Capital Gains Tax Calculator (2026)',
     'loan-interest': 'Loan Interest Calculator',
     'early-repayment-fee': 'Early Repayment Fee Calculator',
     dti: 'DTI Calculator',
@@ -1288,6 +1292,14 @@
   calculatorDescriptions: {
     '1099-tax-calculator':
       'Estimate 2026 US federal income tax, 15.3% self-employment tax, the QBI deduction, state income tax and quarterly estimated payments on 1099 income.',
+    'dividend-calculator':
+      'Project US dividend income with DRIP: portfolio value, annual dividends, yield on cost and the DRIP bonus year by year.',
+    'dividend-fire':
+      'Find the portfolio you need for monthly dividend income and how many years it takes to get there.',
+    'stock-average-calculator':
+      'Calculate the new average price after buying more shares and the rise needed to break even from the current price.',
+    'capital-gains-tax':
+      'Estimate 2026 US short-term and long-term capital gains tax, the 3.8% NIIT and state tax on a sale.',
     tank: 'Calculate the volume, capacity, and related figures of a tank.',
     npsh: "Calculate a pump's Net Positive Suction Head (NPSH) to prevent cavitation.",
     'pump-power': 'Calculate the power required to operate a pump.',

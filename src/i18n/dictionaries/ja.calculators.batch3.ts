@@ -6,6 +6,10 @@
  */
 export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
   calculatorNames: {
+    'dividend-calculator': '配当・DRIP計算機',
+    'dividend-fire': '配当FIRE計算機',
+    'stock-average-calculator': '株の買い増し・損益分岐点計算機',
+    'capital-gains-tax': '米国キャピタルゲイン税計算機（2026）',
     'ac-power': '交流電力 計算機',
     'api-650-tank': 'API 650 タンク板厚 計算機',
     'api-gravity': 'API 比重 計算機',
@@ -59,6 +63,10 @@ export const jaCalculatorSectionsBatch3: Record<string, unknown> = {
     'water-hammer': '水撃（ウォーターハンマー）計算機',
   },
   calculatorDescriptions: {
+    'dividend-calculator': '配当と再投資（DRIP）で評価額・配当金・取得利回りを年ごとに試算します。',
+    'dividend-fire': '毎月の配当収入に必要な資産と到達年数を計算します。',
+    'stock-average-calculator': '買い増し後の平均取得単価と損益分岐点までの上昇率を計算します。',
+    'capital-gains-tax': '米国2026年の短期・長期のキャピタルゲイン税、NIIT、州税を概算します。',
     'ac-power': '交流回路の有効・無効・皮相電力を求めます。',
     'api-650-tank': 'API 650 に基づく貯蔵タンク側板の必要最小板厚を求めます。',
     'api-gravity': '石油製品の API 比重・比重・密度を相互に換算します。',

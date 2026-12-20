@@ -6,6 +6,10 @@
  */
 export const esCalculatorSectionsBatch3: Record<string, unknown> = {
   calculatorNames: {
+    'dividend-calculator': 'Calculadora de dividendos y DRIP',
+    'dividend-fire': 'Calculadora FIRE de dividendos',
+    'stock-average-calculator': 'Calculadora de promedio a la baja y punto de equilibrio',
+    'capital-gains-tax': 'Calculadora de impuesto sobre ganancias de capital (2026)',
     'ac-power': 'Calculadora de potencia en corriente alterna',
     'api-650-tank': 'Calculadora de espesor API 650',
     'api-gravity': 'Calculadora de gravedad API',
@@ -59,6 +63,10 @@ export const esCalculatorSectionsBatch3: Record<string, unknown> = {
     'water-hammer': 'Calculadora de golpe de ariete',
   },
   calculatorDescriptions: {
+    'dividend-calculator': 'Proyecta valor, dividendos y rendimiento sobre costo año a año con DRIP.',
+    'dividend-fire': 'Calcula la cartera necesaria para un dividendo mensual y los años que faltan.',
+    'stock-average-calculator': 'Calcula el nuevo precio promedio tras comprar más y la subida para el punto de equilibrio.',
+    'capital-gains-tax': 'Estima el impuesto federal 2026 a corto y largo plazo, el NIIT del 3.8% y el estado.',
     'ac-power': 'Obtén la potencia activa, reactiva y aparente de un circuito de corriente alterna.',
     'api-650-tank': 'Calcula el espesor mínimo del cuerpo de un tanque de almacenamiento según API 650.',
     'api-gravity': 'Convierte entre gravedad API, densidad relativa y densidad de productos petrolíferos.',

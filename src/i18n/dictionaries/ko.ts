@@ -1111,6 +1111,10 @@ export const ko: Dictionary = {
   },
   calculatorNames: {
     '1099-tax-calculator': '1099 세금 계산기 (미국, 2026)',
+    'dividend-calculator': '배당·DRIP 계산기',
+    'dividend-fire': '배당 FIRE 계산기',
+    'stock-average-calculator': '주식 물타기·본전 계산기',
+    'capital-gains-tax': '미국 양도소득세 계산기 (2026)',
     'loan-interest': '대출 이자 계산기',
     'early-repayment-fee': '중도상환수수료 계산기',
     dti: 'DTI 계산기',
@@ -1288,6 +1292,14 @@ export const ko: Dictionary = {
   calculatorDescriptions: {
     '1099-tax-calculator':
       '미국 1099 소득의 2026년 연방 소득세·자영업세(15.3%)·QBI 공제·주 소득세와 분기 예납액을 계산합니다.',
+    'dividend-calculator':
+      '미국 배당·DRIP 재투자 계산기. 연도별 포트폴리오 가치, 배당금, 원금 배당수익률, DRIP 보너스를 계산합니다.',
+    'dividend-fire':
+      '배당으로 목표 월 소득을 만들기 위해 필요한 자산과 예상 도달 연수를 계산합니다.',
+    'stock-average-calculator':
+      '추가 매수 후 새 평단가와 현재가 대비 본전까지 필요한 상승률을 계산합니다.',
+    'capital-gains-tax':
+      '미국 2026년 단기·장기 양도소득세, 3.8% NIIT, 주세를 계산합니다.',
     tank: '탱크의 부피, 용량 및 관련 수치를 계산합니다.',
     npsh: '펌프의 유효흡입수두(NPSH)를 계산하여 캐비테이션을 방지합니다.',
     'pump-power': '펌프 작동에 필요한 동력을 계산합니다.',
