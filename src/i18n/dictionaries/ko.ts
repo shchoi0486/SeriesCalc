@@ -3353,7 +3353,7 @@ export const ko: Dictionary = {
       adequate: '충족',
       inadequate: '부족',
       analysisTitle: '공식 구성요소 분석',
-      formulaText: 'NPSH Available = (Psurf - Pvap) / (ρ × g) {sign} Z - Hl',
+      formulaText: 'NPSH Available = (Psurf - Pvap) / (ρ × g) + Z - Hf',
       formulaDesc: '= 압력 헤드 {signDesc} - 마찰 손실',
       signDescAbove: '+ 정압 수두',
       signDescBelow: '- 흡입 양정',
@@ -3381,15 +3381,15 @@ export const ko: Dictionary = {
           <div>
             <h4 class="font-bold text-lg mb-2 border-l-4 border-green-500 pl-3">NPSHa (가용 순흡입수두)</h4>
             <div class="p-4 bg-muted rounded-lg">
-              <p class="text-center font-mono text-lg">NPSHa = Ps/ρg + Vs²/2g - Pv/ρg ± Hs</p>
+              <p class="text-center font-mono text-lg">NPSHa = (Psurf - Pvap) / (ρ × g) + Z - Hf</p>
             </div>
             <ul class="mt-4 space-y-2 text-sm">
-              <li><strong>Ps</strong>: 흡입 측 절대 압력 (Pa)</li>
+              <li><strong>Psurf</strong>: 탱크 액면의 절대 압력 (Pa)</li>
               <li><strong>ρ</strong>: 유체 밀도 (kg/m³)</li>
               <li><strong>g</strong>: 중력 가속도 (9.81 m/s²)</li>
-              <li><strong>Vs</strong>: 흡입관 내 유속 (m/s)</li>
-              <li><strong>Pv</strong>: 유체의 증기압 (Pa)</li>
-              <li><strong>Hs</strong>: 흡입 수두 (positive = below pump, negative = above pump)</li>
+              <li><strong>Hf</strong>: 흡입관 마찰 손실 수두 (m)</li>
+              <li><strong>Pvap</strong>: 유체의 증기압 (Pa)</li>
+              <li><strong>Z</strong>: 액면과 펌프 입구의 높이 차 (액면이 위면 양수, 아래면 음수)</li>
             </ul>
           </div>
         </div>
@@ -3414,7 +3414,7 @@ export const ko: Dictionary = {
           <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
             <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-3">NPSH Available 공식</h4>
             <div class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
-              <p><strong>NPSH Available = (Psurf - Pvap)/(ρ×g) - Z - Hf</strong></p>
+              <p><strong>NPSH Available = (Psurf - Pvap)/(ρ×g) + Z - Hf</strong></p>
               <p>• Psurf: 표면 압력 = Patm + Pres (Pa)</p>
               <p>• Pvap: 증기압 (Pa)</p>
               <p>• ρ: 액체 밀도 (kg/m³)</p>

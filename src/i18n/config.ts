@@ -16,6 +16,15 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
+/** Prefix site-relative content links once; explicit locale links keep their destination. */
+export function localizeHref(href: string, locale: Locale): string {
+  if (!href.startsWith('/') || href.startsWith('//')) return href;
+  const firstSegment = href.split(/[/?#]/, 2)[1];
+  if (firstSegment && isLocale(firstSegment)) return href;
+  const suffix = href.split(/[?#]/, 1)[0] === '/' ? href.slice(1) : href;
+  return `/${locale}${suffix}`;
+}
+
 export function isBaseLocale(value: string): value is BaseLocale {
   return (baseLocales as readonly string[]).includes(value);
 }

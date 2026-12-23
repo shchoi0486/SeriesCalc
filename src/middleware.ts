@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { locales, defaultLocale, isLocale, type Locale } from '@/i18n/config';
-import { isAvailable } from '@/data/pageAvailability';
+import { footerInfoLocale, isAvailable } from '@/data/pageAvailability';
 
 // 쿠키 → Accept-Language(지원 언어와 일치하는 것 우선) → 기본 en
 function detectLocale(req: NextRequest): string {
@@ -104,6 +104,19 @@ export function middleware(req: NextRequest) {
   if (maybeLocale && isLocale(maybeLocale)) {
     const pagePath = segments.length > 2 ? '/' + segments.slice(2).join('/') : '';
     const cleanPagePath = pagePath.replace(/\/+$/, '');
+
+    // Links published before the locale-prefix fix may still be bookmarked.
+    if ((maybeLocale === 'ja' || maybeLocale === 'es') && segments[2] === maybeLocale) {
+      const unprefixed = ('/' + segments.slice(3).join('/')).replace(/\/+$/, '');
+      if (!unprefixed || isAvailable(unprefixed, maybeLocale)) {
+        return permanentRedirect(req, `/${maybeLocale}${unprefixed}`);
+      }
+    }
+
+    const infoLocale = footerInfoLocale(cleanPagePath, maybeLocale);
+    if (infoLocale && infoLocale !== maybeLocale) {
+      return redirect(req, `/${infoLocale}${cleanPagePath}`);
+    }
 
     // 계산기·정적 페이지: 이 로케일에 없으면(시장 불일치 또는 미번역) 카테고리/홈으로 안내
     if (cleanPagePath && !isAvailable(cleanPagePath, maybeLocale as Locale)) {

@@ -876,7 +876,7 @@ export default function NPSHCalculator({ dict }: { dict?: any }) {
             <h4 className="text-lg font-semibold mb-3 text-gray-800 dark:text-gray-200">{dict?.results?.analysisTitle || "Formula Component Analysis"}</h4>
             <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-4">
               <p className="font-mono text-sm text-center bg-white dark:bg-gray-800 p-3 rounded border">
-                 {dict?.results?.formulaText ? dict.results.formulaText.replace('{sign}', tankPosition === 'above' ? '+' : '-') : `NPSH Available = (Psurf - Pvap) / (ρ × g) ${tankPosition === 'above' ? '+' : '-'} Z - Hl`}
+                 {dict?.results?.formulaText || "NPSH Available = (Psurf - Pvap) / (ρ × g) + Z - Hf"}
               </p>
               <p className="text-xs text-gray-600 dark:text-gray-400 text-center mt-2">
                  {dict?.results?.formulaDesc ? dict.results.formulaDesc.replace('{signDesc}', tankPosition === 'above' ? (dict?.results?.signDescAbove || "+ Static Head") : (dict?.results?.signDescBelow || "- Suction Lift")) : `= Pressure Head ${tankPosition === 'above' ? '+ Static Head' : '- Suction Lift'} - Friction Loss`}
@@ -965,7 +965,7 @@ export default function NPSHCalculator({ dict }: { dict?: any }) {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span>{dict?.results?.summaryPosition || "Position Head"} ({tankPosition === 'above' ? '+' : '-'}Z):</span>
+                <span>{dict?.results?.summaryPosition || "Position Head"} (Z):</span>
                 <span className={tankPosition === 'above' 
                   ? 'text-green-600 dark:text-green-400' 
                   : 'text-orange-600 dark:text-orange-400'}>

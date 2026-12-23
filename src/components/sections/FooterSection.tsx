@@ -1,8 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { Facebook, Youtube, Linkedin, Twitter, Instagram } from 'lucide-react';
-import type { Dictionary, Locale } from '@/i18n/config';
-import { isAvailable } from '@/data/pageAvailability';
+import { isLocale, type Dictionary } from '@/i18n/config';
+import { footerInfoLocale, isAvailable } from '@/data/pageAvailability';
 
 const T = {
   tagline: {
@@ -27,7 +26,16 @@ interface FooterSectionProps {
 
 const FooterSection: React.FC<FooterSectionProps> = ({ dict, locale }) => {
   const f = dict.footer;
-  const lp = (path: string) => `/${locale}${path}`;
+  const currentLocale = isLocale(locale) ? locale : 'en';
+  const lp = (path: string) => `/${currentLocale}${path}`;
+  const infoLink = (path: string, label: string) => {
+    const targetLocale = footerInfoLocale(path, currentLocale) ?? currentLocale;
+    return (
+      <Link href={`/${targetLocale}${path}`} hrefLang={targetLocale} className="text-muted-foreground hover:text-foreground">
+        {label}{targetLocale !== currentLocale && <span lang="en"> (English)</span>}
+      </Link>
+    );
+  };
 
   return (
     <footer className="bg-card py-12 md:py-16 lg:py-10 mt-20 border-t border-border">
@@ -48,20 +56,20 @@ const FooterSection: React.FC<FooterSectionProps> = ({ dict, locale }) => {
             <div>
               <h3 className="text-lg font-semibold text-card-foreground mb-4">{f.about}</h3>
               <ul className="space-y-2">
-                <li><Link href={lp('/about')} className="text-muted-foreground hover:text-foreground">{f.about}</Link></li>
-                <li><Link href={lp('/editorial-policy')} className="text-muted-foreground hover:text-foreground">{t('editorialPolicy', locale)}</Link></li>
-                <li><Link href={lp('/contact')} className="text-muted-foreground hover:text-foreground">{f.contact}</Link></li>
+                <li>{infoLink('/about', f.about)}</li>
+                <li>{infoLink('/editorial-policy', t('editorialPolicy', locale))}</li>
+                <li>{infoLink('/contact', f.contact)}</li>
               </ul>
             </div>
             <div>
               <h3 className="text-lg font-semibold text-card-foreground mb-4">{f.privacyPolicy}</h3>
               <ul className="space-y-2">
-                <li><Link href={lp('/privacy-policy')} className="text-muted-foreground hover:text-foreground">{f.privacyPolicy}</Link></li>
-                <li><Link href={lp('/terms-of-service')} className="text-muted-foreground hover:text-foreground">{f.termsOfService}</Link></li>
+                <li>{infoLink('/privacy-policy', f.privacyPolicy)}</li>
+                <li>{infoLink('/terms-of-service', f.termsOfService)}</li>
               </ul>
             </div>
             <div>
-              {isAvailable('/guides', locale as Locale) && (
+              {isAvailable('/guides', currentLocale) && (
               <>
               <h3 className="text-lg font-semibold text-card-foreground mb-4">{t('guides', locale)}</h3>
               <ul className="space-y-2">

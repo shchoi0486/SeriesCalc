@@ -3471,7 +3471,7 @@
       adequate: 'Adequate',
       inadequate: 'Inadequate',
       analysisTitle: 'Formula Component Analysis',
-      formulaText: 'NPSH Available = (Psurf - Pvap) / (ρ × g) {sign} Z - Hl',
+      formulaText: 'NPSH Available = (Psurf - Pvap) / (ρ × g) + Z - Hf',
       formulaDesc: '= Pressure Head {signDesc} - Friction Loss',
       signDescAbove: '+ Static Head',
       signDescBelow: '- Suction Lift',
@@ -3499,15 +3499,15 @@
           <div>
             <h4 class="font-bold text-lg mb-2 border-l-4 border-green-500 pl-3">NPSHa (Net Positive Suction Head Available)</h4>
             <div class="p-4 bg-muted rounded-lg">
-              <p class="text-center font-mono text-lg">NPSHa = Ps/ρg + Vs²/2g - Pv/ρg ± Hs</p>
+              <p class="text-center font-mono text-lg">NPSHa = (Psurf - Pvap) / (ρ × g) + Z - Hf</p>
             </div>
             <ul class="mt-4 space-y-2 text-sm">
-              <li><strong>Ps</strong>: Absolute pressure at suction (Pa)</li>
+              <li><strong>Psurf</strong>: Absolute pressure at the liquid surface (Pa)</li>
               <li><strong>ρ</strong>: Fluid density (kg/m³)</li>
               <li><strong>g</strong>: Acceleration due to gravity (9.81 m/s²)</li>
-              <li><strong>Vs</strong>: Flow velocity at suction (m/s)</li>
-              <li><strong>Pv</strong>: Vapor pressure of fluid (Pa)</li>
-              <li><strong>Hs</strong>: Suction head (positive = below pump, negative = above pump)</li>
+              <li><strong>Hf</strong>: Suction-line friction head loss (m)</li>
+              <li><strong>Pvap</strong>: Vapor pressure of fluid (Pa)</li>
+              <li><strong>Z</strong>: Liquid surface elevation relative to the pump inlet (positive above, negative below)</li>
             </ul>
           </div>
         </div>
@@ -3532,7 +3532,7 @@
           <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
             <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-3">NPSH Available Formula</h4>
             <div class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
-              <p><strong>NPSH Available = (Psurf - Pvap)/(ρ×g) - Z - Hf</strong></p>
+              <p><strong>NPSH Available = (Psurf - Pvap)/(ρ×g) + Z - Hf</strong></p>
               <p>• Psurf: Surface pressure = Patm + Pres (Pa)</p>
               <p>• Pvap: Vapor pressure (Pa)</p>
               <p>• ρ: Liquid density (kg/m³)</p>

@@ -36,8 +36,8 @@ export default function Page({ params }: { params: { locale: string } }) {
     {
       q: L("4대보험 중 본인이 내는 비율은 얼마인가요?", "What share of the four insurances do I pay?"),
       a: L(
-        "국민연금 약 4.5%, 건강보험 약 3.545%, 장기요양보험(건강보험료의 2026년 건강보험료의 13.14%), 고용보험 약 0.9%를 본인이 부담합니다(요율은 연도별로 미세 조정됨). 나머지 절반은 회사가 부담합니다.",
-        "Roughly 4.5% national pension, 3.545% health insurance, long-term care at 13.14% of the health premium for 2026, and 0.9% employment insurance — the employer matches about half (rates adjust slightly each year).",
+        "2026년 직장가입자 본인 부담률은 국민연금 4.75%, 건강보험 3.595%입니다. 장기요양보험료는 건강보험료의 약 13.14%이며, 고용보험 실업급여 보험료는 근로자 기준 0.9%입니다.",
+        "In 2026, employees pay 4.75% for the national pension and 3.595% for health insurance. The long-term care premium is about 13.14% of the health insurance premium. The employee rate for the unemployment benefit portion of employment insurance is 0.9%.",
       ),
     },
     {
@@ -84,7 +84,7 @@ export default function Page({ params }: { params: { locale: string } }) {
         <ProseSection title={L("4대보험 공제 구조", "How the four insurances work")}>
           <ul className="list-disc pl-5 space-y-2">
             <li>{L("국민연금: 2026년 근로자 부담률은 기준소득월액의 4.75%이며, 회사도 같은 비율을 부담합니다. 상·하한액이 있어 초고소득자는 정액에 수렴합니다.", "National pension: for 2026, employees and employers each pay 4.75% of standard monthly income. Caps mean very high earners converge to a flat amount.")}</li>
-            <li>{L("건강보험·장기요양: 건강보험료율에 장기요양보험료(2026년 건강보험료의 13.14%)가 얹힙니다. 피부양자가 있으면 본인 보험료에는 영향이 없습니다.", "Health + long-term care: the long-term-care premium (13.14% of the health premium for 2026) is added on top. Dependents do not change your own premium.")}</li>
+            <li>{L("건강보험·장기요양: 2026년 직장가입자 건강보험 본인 부담률은 3.595%이며, 장기요양보험료(건강보험료의 약 13.14%)가 추가됩니다. 피부양자가 있으면 본인 보험료에는 영향이 없습니다.", "Health + long-term care: in 2026 employees pay 3.595% for health insurance, plus a long-term care premium of about 13.14% of the health premium. Dependents do not change your own premium.")}</li>
             <li>{L("고용보험: 본인 약 0.9%. 실업급여·육아휴직급여의 재원이 되므로 체감 혜택이 큰 보험입니다.", "Employment insurance: about 0.9% from you. It funds unemployment and parental-leave benefits, so the perceived return is high.")}</li>
           </ul>
         </ProseSection>

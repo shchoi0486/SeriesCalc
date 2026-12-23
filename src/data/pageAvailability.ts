@@ -116,6 +116,14 @@ export function listingLink(
   return null;
 }
 
+/** Existing policy and service pages: use the English original if a translation is not published. */
+export const FOOTER_INFO_PATHS = ['/about', '/editorial-policy', '/contact', '/privacy-policy', '/terms-of-service'] as const;
+
+export function footerInfoLocale(path: string, locale: Locale): Locale | undefined {
+  if (!FOOTER_INFO_PATHS.some((entry) => entry === path)) return undefined;
+  return isAvailable(path, locale) ? locale : 'en';
+}
+
 /** hreflang 맵. 번역이 존재하는 로케일만, x-default 는 en. */
 export function languageAlternates(href: string): Record<string, string> {
   const path = normalize(href);
