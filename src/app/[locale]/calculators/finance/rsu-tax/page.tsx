@@ -44,10 +44,22 @@ export default function RsuTaxPage({ params }: { params: { locale: string } }) {
         <p className="text-xs text-muted-foreground mt-2">{isKo ? "N: 주식 수, P: 시가, t: 각 세율" : "N: shares, P: price, t: tax rates"}</p>
       </div>
     ),
+    workedExamples: (
+      <div className="space-y-4">
+        <ul className="list-disc pl-5 space-y-2">
+          <li>{isKo ? "베스팅 1,000주 × 시가 $50 = 과세소득 $50,000. 세율이 연방 24% + 주 5% + FICA 7.65% = 36.65%라면 세후 = $50,000 × (1 − 0.3665) = $31,675입니다." : "Vesting 1,000 shares at $50 = $50,000 of taxable income. With federal 24% + state 5% + FICA 7.65% (36.65% total), net = $50,000 × (1 − 0.3665) = $31,675."}</li>
+          <li>{isKo ? "베스팅 500주 × 시가 $120 = 과세소득 $60,000. 연방 22% + 주 0% + FICA 7.65% = 29.65%라면 세후 = $60,000 × (1 − 0.2965) = $42,210입니다." : "Vesting 500 shares at $120 = $60,000. With federal 22% + state 0% + FICA 7.65% (29.65% total), net = $60,000 × (1 − 0.2965) = $42,210."}</li>
+        </ul>
+        <p>{isKo ? "세율은 사용자가 입력하는 값입니다. 실제 회사 원천징수는 보통 보충적 임금(supplemental wages)에 연방 22%를 적용하므로(연간 보충적 임금이 100만 달러를 넘으면 37%), 위 예시와 다를 수 있습니다. 정확한 원천징수액은 급여명세서로 확인하세요." : "The rates are inputs you supply. Employers commonly withhold 22% federal on supplemental wages (37% once supplemental wages exceed $1 million in a year), so actual withholding can differ from these examples. Check your pay statement for the amount withheld."}</p>
+        <p>{isKo ? "이 계산기는 베스팅 시점의 소득만 다룹니다. 이후 주가가 오르거나 내려서 생기는 손익(자본이득·손실)과 그 세금은 포함하지 않습니다." : "This calculator covers income at vesting only. Later gains or losses from price changes, and the tax on them, are not included."}</p>
+      </div>
+    ),
     usefulTips: (
       <ul className="list-disc pl-5 space-y-1">
         <li>{isKo ? "베스팅 시점에 세금이 발생하므로 현금 유동성 계획이 필요합니다." : "Plan liquidity — tax hits at vesting regardless of selling."}</li>
         <li>{isKo ? "장기 보유 시 자본이득 세율이 낮아집니다." : "Long-term holding lowers capital-gains rates."}</li>
+        <li>{isKo ? "FICA(사회보장·메디케어)는 사회보장 과세 한도까지만 적용되고, 그 한도는 해마다 바뀝니다. 소득이 높다면 실제 FICA 부담률이 입력값보다 낮을 수 있습니다." : "FICA (Social Security and Medicare) applies only up to the annual Social Security wage base, which changes each year, so the effective FICA rate can be lower than the rate you enter."}</li>
+        <li>{isKo ? "보충적 임금 원천징수 규정은 IRS Publication 15(Circular E) 7장을 참고하세요. 이 페이지는 세무 조언이 아니며, 신고 전에는 세무 전문가나 IRS 안내를 확인하세요." : "For supplemental-wage withholding, see IRS Publication 15 (Circular E), section 7. This page is not tax advice; confirm with a tax professional or the IRS before filing."} <a className="text-primary underline" href="https://www.irs.gov/publications/p15">IRS Publication 15</a></li>
       </ul>
     ),
     faq: (<div className="space-y-4">{faq.map((f, i) => (<FaqItem key={i} q={f.q} a={f.a} />))}</div>),

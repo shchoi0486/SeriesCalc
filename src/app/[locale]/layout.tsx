@@ -5,7 +5,7 @@ import "katex/dist/katex.min.css";
 import Providers from "../providers";
 import Layout from "@/components/layout/Layout";
 import { Toaster } from "sonner";
-import { isLocale, locales, defaultLocale, localeMeta, type Locale } from "@/i18n/config";
+import { isLocale, locales, defaultLocale, localeMeta, isIndexedLocale, type Locale } from "@/i18n/config";
 import { getShellDict } from "@/i18n/dictionaries";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { notFound } from "next/navigation";
@@ -72,6 +72,11 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
       title,
       description,
     },
+    // 색인 대상 언어가 아니면(현재 ja·es) 검색 노출만 막는다. 페이지는 그대로 동작한다.
+    // 근거: src/i18n/config.ts 의 indexedLocales 주석.
+    robots: isIndexedLocale(locale)
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
   };
 }
 

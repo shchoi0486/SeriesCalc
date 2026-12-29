@@ -1,4 +1,4 @@
-import { locales, marketLocale, type Locale, type Market } from '@/i18n/config';
+import { locales, marketLocale, isIndexedLocale, type Locale, type Market } from '@/i18n/config';
 
 export type { Market };
 import { isTranslatedPath } from '@/i18n/translatedPages';
@@ -116,13 +116,24 @@ export function listingLink(
   return null;
 }
 
-/** hreflang 맵. 번역이 존재하는 로케일만, x-default 는 en. */
+/** hreflang 맵. 색인 대상 언어 중 번역이 존재하는 로케일만, x-default 는 en. */
 export function languageAlternates(href: string): Record<string, string> {
   const path = normalize(href);
   const languages: Record<string, string> = {};
   for (const l of availableLocales(path)) {
+    if (!isIndexedLocale(l)) continue;
     languages[l] = `/${l}${path === '/' ? '' : path}`;
   }
   languages['x-default'] = `/en${path === '/' ? '' : path}`;
   return languages;
+}
+
+/**
+ * 색인 여부: 이 로케일의 이 페이지를 검색엔진에 노출할지 결정한다.
+ * 시장·번역 판정은 isAvailable 과 같고, 여기에 색인 언어 제한을 한 겹 더 둔다.
+ * (자세한 배경은 src/i18n/config.ts 의 indexedLocales 주석 참고)
+ */
+export function isIndexable(href: string, locale: Locale): boolean {
+  if (!isIndexedLocale(locale)) return false;
+  return isAvailable(href, locale);
 }

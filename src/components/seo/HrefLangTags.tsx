@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { locales, localeMeta, defaultLocale, isLocale } from "@/i18n/config";
+import { locales, localeMeta, defaultLocale, isLocale, isIndexedLocale } from "@/i18n/config";
 import { availableLocales } from "@/data/pageAvailability";
 
 const SITE_URL =
@@ -33,7 +33,7 @@ export default function HrefLangTags() {
     <>
       <link rel="canonical" href={canonical} />
       {locales
-        .filter((l) => published.includes(l))
+        .filter((l) => isIndexedLocale(l) && published.includes(l))
         .map((l) => (
           <link
             key={l}

@@ -12,6 +12,24 @@ export const defaultLocale: Locale = 'en';
 export const baseLocales = ['en', 'ko'] as const;
 export type BaseLocale = (typeof baseLocales)[number];
 
+// 색인(index) 대상 언어.
+//
+// ja·es 는 계산기 페이지만 번역되어 있고, 영어·한국어 페이지보다 본문이 훨씬 짧다
+// (2026-12 측정: 계산기 페이지 본문 중간값 en 706단어·ko 595단어, es 369단어, ja 107단어).
+// 애드센스가 지적한 '가치가 별로 없는 콘텐츠' 판정에는 이런 얇은 번역 페이지가
+// 사이트 전체 품질 신호로 잡히므로, 번역을 보강할 때까지 ja·es 는
+//   - 사이트맵에서 제외
+//   - hreflang(alternate)에서 제외
+//   - noindex, follow 로 색인만 막고 링크는 유지
+// 한다. 페이지 자체와 언어 전환 기능은 그대로 동작한다(삭제 아님).
+// 보강이 끝난 언어는 이 목록에 추가하면 사이트맵·hreflang·색인이 한 번에 되살아난다.
+export const indexedLocales = ['en', 'ko'] as const;
+export type IndexedLocale = (typeof indexedLocales)[number];
+
+export function isIndexedLocale(value: string): value is IndexedLocale {
+  return (indexedLocales as readonly string[]).includes(value);
+}
+
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
