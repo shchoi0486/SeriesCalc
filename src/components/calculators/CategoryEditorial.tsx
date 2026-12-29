@@ -235,6 +235,7 @@ const CONTENT: Record<string, { ko: Editorial; en: Editorial }> = {
       intro: [
         'DPS, 기대 피해량, 확률처럼 게임 플레이와 밸런싱 판단에 필요한 숫자를 계산하는 도구 모음입니다. 스펙업 우선순위를 정하거나 공략 글을 검증할 때 감 대신 수치로 비교하세요.',
         'SeriesCalc 게임 계산기는 DPS 시뮬레이션과 확률 계산을 제공합니다. 패치로 계수가 바뀌면 입력값만 갱신하면 되므로, 즐겨찾는 게임의 스펙 비교용으로 반복 사용하기 좋습니다.',
+        '같은 장비라도 공격속도와 치명타 확률·피해량의 조합에 따라 기대 피해량 순서가 뒤바뀝니다. 강화·뽑기처럼 확률이 붙는 이벤트는 기대값과 함께 시도 횟수별 성공 확률을 보면 “몇 번에 한 번”이라는 감각을 숫자로 바꿀 수 있습니다. 결과는 세팅 간 상대 비교에 쓰고, 실제 전투 로그와 크게 다르면 입력 계수를 먼저 의심하세요.',
       ],
       bullets: [
         { title: 'DPS', body: '공격력·공속·치명타를 입력해 초당 피해량을 비교하고 세팅 우선순위를 정하세요.' },
@@ -244,12 +245,14 @@ const CONTENT: Record<string, { ko: Editorial; en: Editorial }> = {
       faqs: [
         { q: 'DPS 계산기는 어떤 게임에 쓸 수 있나요?', a: '공격력·공격속도·치명타 구조가 있는 대부분의 RPG에 응용할 수 있습니다. 게임별 고유 계수(방어력 공식 등)는 입력 전에 확인하세요.' },
         { q: '계산 결과가 실제와 다를 수 있나요?', a: '네. 실전에는 버프 타이밍, 적 방어력, 네트워크 지연 같은 변수가 개입합니다. 계산기는 세팅 간 상대 비교용으로 활용하세요.' },
+        { q: '패치 후 무엇을 먼저 고쳐야 하나요?', a: '계수(공격력 계수·방어 공식)를 먼저 확인하고, 그다음 장비 옵션을 갱신하세요. 계수가 바뀐 상태에서 이전 장비 값을 그대로 쓰면 비교 자체가 틀어집니다.' },
       ],
     },
     en: {
       intro: [
         'Numbers for play and balance decisions — DPS, expected damage, probabilities. Compare builds and verify guide claims with figures instead of feelings when setting upgrade priorities.',
         'SeriesCalc game calculators offer DPS simulation and probability math. When a patch changes coefficients, just update the inputs — handy for repeated build comparisons in your favorite games.',
+        'Two builds with the same item level can rank differently once attack speed, crit chance and crit damage are combined. For enhancement or gacha events, look at the expected value next to the chance of success across a number of attempts — that turns a vague feeling of "one in however many" into a number. Use the output for relative comparison, and if it diverges sharply from your combat log, check the coefficients you entered first.',
       ],
       bullets: [
         { title: 'DPS', body: 'Enter attack, attack speed and crit to compare damage per second and prioritize gear.' },
@@ -259,6 +262,7 @@ const CONTENT: Record<string, { ko: Editorial; en: Editorial }> = {
       faqs: [
         { q: 'Which games does the DPS calculator fit?', a: 'Most RPGs with attack, attack-speed and crit mechanics. Verify game-specific factors (like defense formulas) before entering values.' },
         { q: 'Can results differ from real gameplay?', a: 'Yes — buff timing, enemy defense and network latency all intervene. Use the calculator for relative build comparison.' },
+        { q: 'After a patch, what should I update first?', a: 'Update the coefficients (attack scaling, defense formula) before item values. Comparing new coefficients against old item numbers gives a wrong ranking.' },
       ],
     },
   },
@@ -267,6 +271,7 @@ const CONTENT: Record<string, { ko: Editorial; en: Editorial }> = {
       intro: [
         '난수·문자열 생성, QR·인보이스, 서브넷·IP 조회, 속도 측정처럼 분류하기 애매하지만 자주 필요한 실용 도구를 모았습니다. 필요할 때 검색으로 찾아 바로 쓰는 것이 가장 빠릅니다.',
         '생성된 값은 새로고침하면 사라지는 일회성(BMI 같은 기록형과 달리)이므로, 필요한 결과는 그 자리에서 복사·저장하세요. 네트워크 정보 조회 결과는 대략의 위치·회선 추정치이며 법적 증빙용이 아닙니다.',
+        '개발·운영 작업에서는 테스트 데이터가 필요할 때가 많습니다. 임의 문자열·이메일·JSON을 만들 때 실제 사용자 정보를 쓰지 말고 이 도구로 대체하면 개인정보가 테스트 환경에 남는 일을 줄일 수 있습니다. 인보이스·QR처럼 실제 업무에 쓰는 도구는 생성 후 값을 다시 확인하고, 금액·세금은 발행 전에 한 번 더 대조하세요.',
       ],
       bullets: [
         { title: '생성기', body: '난수·문자열·이메일·비밀번호·QR·인보이스 생성으로 테스트 데이터와 실물을 빠르게 만드세요.' },
@@ -276,12 +281,14 @@ const CONTENT: Record<string, { ko: Editorial; en: Editorial }> = {
       faqs: [
         { q: '생성된 비밀번호는 안전한가요?', a: '브라우저 내 난수로 생성되며 서버에 전송되지 않습니다. 다만 중요한 계정은 12자 이상·문자 종류 혼합을 권장합니다.' },
         { q: 'IP 조회 결과는 정확한가요?', a: 'IP 기반 위치·통신사 정보는 대략의 추정치이며 VPN·프록시 사용 시 실제와 다를 수 있습니다.' },
+        { q: '생성한 데이터가 서버에 저장되나요?', a: '아니요. 생성·변환은 브라우저 안에서 처리되며 서버로 전송되지 않습니다. 다만 생성 결과를 다른 서비스에 붙여넣으면 그 서비스의 정책이 적용됩니다.' },
       ],
     },
     en: {
       intro: [
         'Practical tools that defy categories but get used often — random and string generators, QR codes, invoices, subnet and IP lookups, speed tests. Searching and using on the spot is fastest.',
         'Generated values are one-off (unlike record-type tools): copy or save results immediately because a refresh clears them. Network lookup results are rough location and line estimates, not legal evidence.',
+        'Development and operations work often needs test data. Instead of borrowing real user details, generate placeholder strings, emails and JSON here — it keeps personal data out of test environments. For tools with real business use, such as invoices and QR codes, re-read the output and double-check amounts and taxes before issuing anything.',
       ],
       bullets: [
         { title: 'Generators', body: 'Spin up test data and real artifacts fast — random numbers, strings, emails, passwords, QR codes, invoices.' },
@@ -291,6 +298,7 @@ const CONTENT: Record<string, { ko: Editorial; en: Editorial }> = {
       faqs: [
         { q: 'Are generated passwords safe?', a: 'They are generated with in-browser randomness and never sent to a server. Still, use 12+ characters with mixed character types for important accounts.' },
         { q: 'How accurate is IP lookup?', a: 'IP-based location and ISP data are rough estimates and can differ from reality behind VPNs or proxies.' },
+        { q: 'Is generated data stored on a server?', a: 'No. Generation and conversion run in your browser and are not sent to us. If you paste a result into another service, that service\'s policy applies.' },
       ],
     },
   },
