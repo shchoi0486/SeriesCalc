@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { en } from "@/i18n/dictionaries/en";
 import { getDictionary } from "@/i18n/dictionaries";
-import { isLocale, defaultLocale, localeMeta, type Locale } from "@/i18n/config";
+import { isLocale, defaultLocale, localeMeta, isIndexedLocale, type Locale } from "@/i18n/config";
 import { languageAlternates } from "@/data/pageAvailability";
 
 type DictShape = typeof en;
@@ -784,6 +784,14 @@ function alternatesFor(calcPath: string) {
   return { languages: languageAlternates(calcPath) };
 }
 
+// 색인 대상이 아닌 언어(현재 ja·es)의 페이지는 noindex, follow 로 내보낸다.
+// 링크·기능은 그대로 두고 검색 노출만 막는다.
+function robotsFor(locale: Locale): Metadata["robots"] {
+  return isIndexedLocale(locale)
+    ? { index: true, follow: true }
+    : { index: false, follow: true };
+}
+
 export function buildCalculatorMetadata(
   locale: string,
   calcPath: string,
@@ -820,6 +828,7 @@ export function buildCalculatorMetadata(
       canonical: `/${loc}${calcPath}`,
       ...alternatesFor(calcPath),
     },
+    robots: robotsFor(loc),
     openGraph: openGraphFor(locale, calcPath, title, description),
   };
 }
@@ -850,6 +859,7 @@ export function buildCategoryMetadata(
       canonical: `/${loc}/calculators/${category}`,
       languages: languageAlternates(`/calculators/${category}`),
     },
+    robots: robotsFor(loc),
     openGraph: openGraphFor(
       locale,
       `/calculators/${category}`,

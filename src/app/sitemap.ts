@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { locales } from "@/i18n/config";
+import { indexedLocales } from "@/i18n/config";
 import { calculatorCategories } from "@/data/calculators";
 import { isAvailable, languageAlternates } from "@/data/pageAvailability";
 import { US_STATES_2026 } from "@/data/usStates2026";
@@ -71,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators/finance/capital-gains-tax",
   ]);
 
-  for (const locale of locales) {
+  for (const locale of indexedLocales) {
     for (const path of new Set([...staticPaths, ...calcHrefs, ...guidePaths])) {
       if (isAvailable(path, locale)) {
         const languages = Object.fromEntries(
