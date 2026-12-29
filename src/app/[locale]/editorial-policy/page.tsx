@@ -11,7 +11,7 @@ export function generateMetadata({
 }): Metadata {
   const isKo = params.locale === "ko";
   return {
-    title: isKo ? "편집 정책 | SeriesCalc" : "Editorial Policy | SeriesCalc",
+    title: isKo ? "편집 정책" : "Editorial Policy",
     description: isKo
       ? "SeriesCalc가 계산기와 가이드 콘텐츠를 작성·검토·수정하는 기준을 공개합니다."
       : "How SeriesCalc writes, reviews and updates calculator pages and guides.",
@@ -98,8 +98,42 @@ export default function EditorialPolicyPage({
         </p>
       </ProseSection>
 
+      <ProseSection title={isKo ? "6. 근거 자료" : "6. Sources"}>
+        {isKo ? (
+          <ul className="list-disc list-inside space-y-2">
+            <li>법령·세율·요율·기한은 <strong>법령 원문과 정부·공공기관 고시</strong>를 우선 근거로 사용합니다.</li>
+            <li>공학·과학 계산은 ISO, ASME, API, IEEE처럼 공개된 표준 문서와 교과서 수준의 정의를 따릅니다.</li>
+            <li>블로그·커뮤니티·요약 사이트는 근거로 쓰지 않습니다. 필요하면 원 출처를 다시 확인합니다.</li>
+            <li>기준 연도가 있는 값은 페이지에 그 연도를 표시하고, 개정이 확인되면 갱신합니다.</li>
+          </ul>
+        ) : (
+          <ul className="list-disc list-inside space-y-2">
+            <li>For statutes, tax rates, contribution rates and deadlines we rely first on <strong>primary legal text and official government or agency notices</strong>.</li>
+            <li>Engineering and science calculators follow published standards (ISO, ASME, API, IEEE) and textbook-level definitions.</li>
+            <li>Blogs, forums and aggregator sites are not used as sources; when they point at something, we go back to the original.</li>
+            <li>Where a value depends on a tax or reference year, the page states that year and is updated when a revision is confirmed.</li>
+          </ul>
+        )}
+      </ProseSection>
+
+      <ProseSection title={isKo ? "7. 도구와 자동화 사용" : "7. Tools and Automation"}>
+        <p>
+          {isKo
+            ? "수식 검증, 단위 환산 확인, 링크 점검에는 계산 도구와 스크립트를 사용합니다. 문장 작성에도 편집 도구를 쓸 수 있지만, 게시 전 사람이 내용을 읽고 근거를 확인합니다. 검증되지 않은 자동 생성 문장을 그대로 게시하지 않으며, 페이지마다 주제에 맞게 작성합니다."
+            : "We use scripts and calculation tools to verify formulas, unit conversions and links. Editing tools may assist with wording, but a person reads every page and checks its basis before it is published. Unverified auto-generated prose is not published as-is, and each page is written for its own topic."}
+        </p>
+      </ProseSection>
+
+      <ProseSection title={isKo ? "8. 갱신 주기" : "8. Update Cadence"}>
+        <p>
+          {isKo
+            ? "세율·보험료율·법정 공휴일처럼 시간에 따라 달라지는 값은 개정이 확인되는 시점에 갱신합니다. 그 밖의 페이지는 정기 점검과 오류 제보에 따라 고칩니다. 오래된 기준으로 계산한 결과를 그대로 두지 않는 것이 원칙입니다."
+            : "Values that change over time — tax rates, contribution rates, statutory holidays — are updated when a revision is confirmed. Other pages are revised through periodic checks and error reports. We do not leave results calculated on an outdated basis in place."}
+        </p>
+      </ProseSection>
+
       <p className="text-sm text-muted-foreground pt-4 border-t border-border">
-        {isKo ? "시행일자: 2026년 1월 1일" : "Effective date: January 1, 2026"}
+        {isKo ? "시행일자: 2026년 1월 1일 · 최종 개정: 2026년 12월 29일" : "Effective date: January 1, 2026 · Last revised: December 29, 2026"}
       </p>
     </ProsePage>
   );

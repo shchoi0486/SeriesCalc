@@ -10,7 +10,7 @@ export function generateMetadata({
 }): Metadata {
   const isKo = params.locale === "ko";
   return {
-    title: isKo ? "계산 가이드 모음 | SeriesCalc" : "Calculation Guides | SeriesCalc",
+    title: isKo ? "계산 가이드 모음" : "Calculation Guides",
     description: isKo
       ? "대출·연봉·복리부터 펌프·단위·퍼센트까지, 계산기를 200% 활용하는 설명 글을 모았습니다."
       : "From loans, salaries and compounding to pumps, units and percentages — guides to get the most from every calculator.",
@@ -53,11 +53,26 @@ export default function GuidesPage({ params }: { params: { locale: string } }) {
             {isKo ? "계산 가이드 모음" : "Calculation Guides"}
           </h1>
         </div>
-        <p className="mb-8 text-muted-foreground">
+        <p className="mb-4 text-muted-foreground">
           {isKo
             ? "계산기 사용법과 배경지식을 정리한 설명 글입니다. 도구를 돌리기 전에 읽으면 같은 숫자도 다르게 보입니다."
             : "Explain how to use the calculators and the background behind them. Read before you calculate — the same numbers will look different."}
         </p>
+        <div className="mb-8 space-y-3 text-sm text-muted-foreground">
+          {isKo ? (
+            <>
+              <p>가이드는 계산기 하나를 제대로 쓰기 위한 글입니다. 대개 <strong>개념 정의 → 계산 방법과 공식 → 자주 하는 실수 → 어떤 계산기로 확인하는지</strong> 순서로 구성되어, 글을 읽고 바로 해당 계산기로 넘어갈 수 있습니다.</p>
+              <p>주제는 실제로 문의가 많거나 오해가 잦은 것부터 골랐습니다. 연봉 실수령액처럼 사람마다 공제가 달라 오해가 생기는 주제, DTI·DSR처럼 규제 기준이 바뀌는 주제, NPSH·펌프 선정처럼 단위 실수가 큰 사고로 이어지는 주제가 여기에 해당합니다.</p>
+              <p>각 글에는 기준 연도와 전제가 명시되어 있습니다. 세율·요율처럼 바뀌는 값은 개정이 확인되면 갱신하며, 글에서 다루지 않은 조건은 해당 계산기 페이지의 입력값 설명과 한계 항목에서 확인하세요.</p>
+            </>
+          ) : (
+            <>
+              <p>Each guide exists to help you use one calculator properly. They generally follow the same order — <strong>define the concept, show the method and formula, cover the mistakes people make, then point to the calculator that checks it</strong> — so you can read and then go straight to the tool.</p>
+              <p>Topics are chosen from what readers actually ask about or commonly misread: take-home pay, where deductions differ per person; DTI and DSR, where regulatory thresholds change; and NPSH or pump selection, where a unit slip becomes a real failure.</p>
+              <p>Every guide states its reference year and assumptions. Values that change, such as tax and contribution rates, are updated when a revision is confirmed. Conditions a guide does not cover are listed under the input definitions and limits on the matching calculator page.</p>
+            </>
+          )}
+        </div>
         <ul className="grid w-full grid-cols-1 sm:grid-cols-2 gap-3 auto-rows-fr">
           {GUIDES.map((g) => (
             <li key={g.slug} className="w-full min-w-0">

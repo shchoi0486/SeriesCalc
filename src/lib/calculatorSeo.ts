@@ -24,6 +24,14 @@ type LocaleCopy = { title: string; description: string };
 // 주요 계산기의 메타데이터(검색 결과 노출용)를 dict 값과 무관하게 우선 적용한다.
 // UI 표시명(dict.calculatorNames)은 카테고리 페이지 등에서 재사용되므로 건드리지 않는다.
 const META_OVERRIDES: Record<string, Partial<Record<Locale, LocaleCopy>>> = {
+  anniversary: {
+    ko: { title: "기념일 계산기 - 100일·1주년·디데이 계산", description: "기준일과 오늘 날짜를 입력해 100일·200일·1주년 같은 기념일과 남은 날짜를 계산합니다." },
+    en: { title: "Anniversary Calculator - 100 Days, 1 Year and D-Days", description: "Enter a start date to find 100-day and yearly anniversaries plus the days remaining until each one." },
+  },
+  "weight-loss": {
+    ko: { title: "체중 감량 계산기 - 목표 체중까지 걸리는 기간", description: "현재 체중과 목표 체중, 하루 적자 칼로리를 입력해 감량에 걸리는 기간을 추정합니다." },
+    en: { title: "Weight Loss Calculator - Time to Reach Your Goal Weight", description: "Estimate how long it takes to reach a goal weight from your current weight and a daily calorie deficit." },
+  },
   // 국가전용 신규 계산기
   "401k": {
     ko: { title: "401(k) / Roth IRA 계산기 - 미국 은퇴 적립 시뮬레이션", description: "미국 401(k)·Roth IRA의 은퇴 적립금을 회사 매칭·수익률·세금 혜택을 반영해 계산합니다." },
@@ -89,7 +97,7 @@ const META_OVERRIDES: Record<string, Partial<Record<Locale, LocaleCopy>>> = {
     ko: {
       title: "주택담보대출 계산기 - 월 납입액·LTV·총이자",
       description:
-        "주택 가격과 대출 조건을 입력해 주닌대 월 상환액, 총 이자, LTV를 동시에 확인하세요. 고정·변동금리별 부담을 비교해 가장 유리한 대출 계획을 세워보세요.",
+        "주택 가격과 대출 조건을 입력해 주택담보대출 월 상환액, 총 이자, LTV를 동시에 확인하세요. 고정·변동금리별 부담을 비교해 가장 유리한 대출 계획을 세워보세요.",
     },
     en: {
       title: "Mortgage Calculator - Monthly Payments, LTV & Interest",
@@ -221,7 +229,7 @@ const META_OVERRIDES: Record<string, Partial<Record<Locale, LocaleCopy>>> = {
     ko: {
       title: "DTI 계산기 - 소득 대비 부채 상환 비율",
       description:
-        "연 소득과 대출 원리금 상환액으로 DTI(총부채상환비율)를 계산해 대출 가능 여부를 판단합니다. 주닌대·신용대출 심사 기준을 미리 체크해 보세요.",
+        "연 소득과 대출 원리금 상환액으로 DTI(총부채상환비율)를 계산해 대출 가능 여부를 판단합니다. 주택담보대출·신용대출 심사 기준을 미리 체크해 보세요.",
     },
     en: {
       title: "DTI Calculator - Debt-to-Income Ratio Check",
@@ -377,7 +385,7 @@ const META_OVERRIDES: Record<string, Partial<Record<Locale, LocaleCopy>>> = {
     ko: {
       title: "원리금균등 상환 계산기 - 고정 월 상환액 산출",
       description:
-        "대출 조건 입력 시 매달 동일한 원리금균등 상환액과 총 이자, 전체 상환 스케줄을 계산합니다. 주닌대·학자금 대출 플랜 설계의 기준이 되는 방식입니다.",
+        "대출 조건 입력 시 매달 동일한 원리금균등 상환액과 총 이자, 전체 상환 스케줄을 계산합니다. 주택담보대출·학자금 대출 플랜 설계의 기준이 되는 방식입니다.",
     },
     en: {
       title: "Equal Principal & Interest Calculator - Fixed Payment Plan",

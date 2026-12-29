@@ -19,11 +19,11 @@ import { CALCULATOR_COUNT } from "@/data/siteStats";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-DRNNY830QB";
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-7279511347629270";
 
-// EEA + UK: consent denied by default (requires banner). Everywhere else: granted by default.
+// EEA + UK + Switzerland: consent denied by default (requires banner). Everywhere else: granted by default.
 const EEA_REGIONS = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU',
   'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES',
-  'SE', 'IS', 'LI', 'NO', 'GB',
+  'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
 ];
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {

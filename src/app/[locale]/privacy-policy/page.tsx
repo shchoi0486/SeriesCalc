@@ -11,7 +11,7 @@ export function generateMetadata({
 }): Metadata {
   const isKo = params.locale === "ko";
   return {
-    title: isKo ? "개인정보처리방침 | SeriesCalc" : "Privacy Policy | SeriesCalc",
+    title: isKo ? "개인정보처리방침" : "Privacy Policy",
     description: isKo
       ? "SeriesCalc가 사용자의 개인정보를 어떻게 수집·이용·보호하는지 안내합니다."
       : "How SeriesCalc collects, uses, and protects your personal information.",
@@ -103,6 +103,12 @@ export default function PrivacyPolicyPage({
               에서 확인할 수 있습니다.
             </p>
             <p>사용자는 브라우저 설정을 통해 쿠키를 거부할 수 있습니다. 다만 쿠키를 거부하면 광고가 이용자의 관심사와 무관하게 표시될 수 있고, 일부 기능 이용에 제약이 있을 수 있습니다. 유럽경제지역(EEA)·영국 이용자의 경우 동의 관리 배너에서 선택하기 전까지 광고·분석 쿠키가 기본적으로 비활성화됩니다.</p>
+            <p><strong>처리위탁 및 제3자 제공</strong>: 회사는 서비스 운영을 위해 아래 업무를 외부 사업자에게 위탁하며, 위탁 목적 범위를 넘는 개인정보 처리를 요구하지 않습니다.</p>
+            <ul className="list-disc list-inside space-y-1">
+              <li><strong>Google LLC</strong> — 방문 통계 분석(Google Analytics) 및 광고 게재(Google AdSense). 위탁 항목: 쿠키·광고 식별자, 접속 기록, 기기·브라우저 정보</li>
+              <li><strong>Cloudflare, Inc.</strong> — 웹사이트 호스팅 및 콘텐츠 전송. 처리 항목: 접속 IP, 요청 기록(보안·장애 대응 목적)</li>
+            </ul>
+            <p>회사는 위 목적 외에 개인정보를 제3자에게 판매하거나 제공하지 않습니다. 법령에 따라 수사기관 등이 적법한 절차로 요청하는 경우에는 해당 법령이 정한 범위에서 제공할 수 있습니다.</p>
           </>
         ) : (
           <>
@@ -124,6 +130,12 @@ export default function PrivacyPolicyPage({
               .
             </p>
             <p>You can also refuse cookies through your browser settings. If you do, ads may be less relevant to your interests and some features may be limited. For visitors in the EEA and the UK, advertising and analytics cookies remain disabled by default until you choose otherwise in our consent banner.</p>
+            <p><strong>Processors and third parties</strong>: we entrust the following work to external providers and do not ask them to process personal information beyond the stated purpose.</p>
+            <ul className="list-disc list-inside space-y-1">
+              <li><strong>Google LLC</strong> — usage analytics (Google Analytics) and ad delivery (Google AdSense). Items: cookies and advertising identifiers, access logs, device and browser information</li>
+              <li><strong>Cloudflare, Inc.</strong> — website hosting and content delivery. Items: connection IP address, request logs (security and incident response)</li>
+            </ul>
+            <p>We do not sell or provide personal information to third parties for any other purpose. Where a court or law-enforcement agency makes a lawful request, we may disclose within the limits set by that law.</p>
           </>
         )}
       </ProseSection>
@@ -197,8 +209,50 @@ export default function PrivacyPolicyPage({
         <p className="text-foreground font-medium">{CONTACT_EMAIL}</p>
       </ProseSection>
 
+      <ProseSection title={isKo ? "11. 개인정보 보호책임자 및 권익침해 구제" : "11. Privacy Officer and Remedies"}>
+        {isKo ? (
+          <>
+            <p>개인정보 처리에 관한 업무를 총괄하는 <strong>개인정보 보호책임자</strong>는 서비스 운영자가 담당하며, 문의는 아래 이메일로 받습니다.</p>
+            <p className="text-foreground font-medium">{CONTACT_EMAIL}</p>
+            <p>개인정보 침해에 대한 상담·구제가 필요하면 아래 기관에 문의할 수 있습니다.</p>
+            <ul className="list-disc list-inside space-y-1">
+              <li>개인정보분쟁조정위원회 (kopico.go.kr) — 개인정보 분쟁 조정</li>
+              <li>개인정보침해신고센터 (privacy.kisa.or.kr) — 침해 사실 신고·상담</li>
+              <li>대검찰청 사이버수사과 (spo.go.kr), 경찰청 사이버수사국 (ecrm.police.go.kr) — 형사 사건 상담</li>
+            </ul>
+          </>
+        ) : (
+          <>
+            <p>The <strong>privacy officer</strong> responsible for personal-information processing is the service operator. Requests can be sent to:</p>
+            <p className="text-foreground font-medium">{CONTACT_EMAIL}</p>
+            <p>For consultation or redress regarding a privacy infringement, you may also contact the following bodies in Korea:</p>
+            <ul className="list-disc list-inside space-y-1">
+              <li>Personal Information Dispute Mediation Committee (kopico.go.kr) — dispute mediation</li>
+              <li>Privacy Infringement Report Center (privacy.kisa.or.kr) — reporting and consultation</li>
+              <li>Supreme Prosecutors&apos; Office Cyber Investigation (spo.go.kr), Korean National Police Agency Cyber Bureau (ecrm.police.go.kr) — criminal matters</li>
+            </ul>
+          </>
+        )}
+      </ProseSection>
+
+      <ProseSection title={isKo ? "12. 유럽·미국 거주자의 권리" : "12. Rights of EEA, UK and US Residents"}>
+        {isKo ? (
+          <>
+            <p>유럽경제지역·영국 거주자의 경우, 회사는 ① 동의, ② 서비스 제공을 위한 계약 이행, ③ 정당한 이익(서비스 보안·통계), ④ 법적 의무 준수를 처리의 법적 근거로 사용합니다. 광고·분석 쿠키는 동의를 받은 경우에만 사용합니다.</p>
+            <p>이용자는 자신의 개인정보에 대한 열람·정정·삭제·처리제한·이동·반대 권리를 행사할 수 있고, 언제든지 동의를 철회할 수 있습니다. 또한 거주지의 개인정보 감독기관에 민원을 제기할 권리가 있습니다.</p>
+            <p>미국 캘리포니아 등 일부 주 거주자의 경우, 회사는 개인정보를 <strong>판매하지 않으며</strong> 맞춤형 광고 목적의 “공유”도 수행하지 않습니다. 맞춤형 광고를 원하지 않으면 Google 광고 설정에서 중지할 수 있습니다.</p>
+          </>
+        ) : (
+          <>
+            <p>For residents of the EEA and the UK, we rely on (1) consent, (2) performance of a contract to provide the Service, (3) legitimate interests in service security and aggregate statistics, and (4) compliance with legal obligations. Advertising and analytics cookies are used only with consent.</p>
+            <p>You may exercise rights of access, rectification, erasure, restriction, portability and objection, and you may withdraw consent at any time. You also have the right to lodge a complaint with the data protection authority where you live.</p>
+            <p>For residents of California and similar US states: we do <strong>not sell</strong> personal information, and we do not share it for cross-context behavioral advertising. You can turn off personalized advertising in Google Ads Settings.</p>
+          </>
+        )}
+      </ProseSection>
+
       <p className="text-sm text-muted-foreground pt-4 border-t border-border">
-        {isKo ? "시행일자: 2026년 1월 1일" : "Effective date: January 1, 2026"}
+        {isKo ? "시행일자: 2026년 1월 1일 · 최종 개정: 2026년 12월 29일" : "Effective date: January 1, 2026 · Last revised: December 29, 2026"}
       </p>
     </ProsePage>
   );
